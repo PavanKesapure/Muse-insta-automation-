@@ -35,7 +35,7 @@ amanshakya1606/instagram-agent-skills (MIT). Renderer and templates are our own.
 ## Copy rules
 - English (@aionpaper.daily): plain, concrete, no hype numbers without source.
 - Hinglish (@kagazparai): Roman Hinglish like the reels, tech terms in English,
-  short sentences, "tum" tone. Same topic, adapted — never word-for-word translation.
+  short sentences, "tum" tone. Different topic per account (user rule 2026-12-14) — never a translation.
 - Every factual claim verified against a primary source before writing; listicle
   tools/prices/limits re-checked on the day. No invented stats, no fake urgency.
 - Dedupe: check `hidden_files/topic_log.jsonl` (30 days) across reels + carousels;
@@ -203,3 +203,14 @@ on covers, sticker/badge at rule-of-thirds intersection, negative space
 controlled (fill frame, no dead bottom), dark/light rhythm (one dark slide).
 Proof v4: goal files/carousel-proof-v4/ (cobalt-pop, QA PASS both, user
 review pending; daily uses v4 from next run).
+
+## ALAG TOPICS + ALAG DESIGN PER ACCOUNT (user rule 2026-12-14 14:11 IST)
+Supersedes same-topic/adapted-version instructions. Each account gets its OWN
+carousel topic (different pillar where possible; EN global audience, HI desi
+angles) and its OWN design: different pillar palette (never same palette both
+accounts same day; never same palette two days running per account), different
+cover composition/template variant, different mascot pose/art, different slide
+order/template mix, EN Anton/Space Grotesk vs HI Baloo 2/Hind. EN and HI must
+not look like translations. Anti-repeat ledger and improvement loop are
+per-account. Dedupe across both accounts + today's reels + 30-day log, logged
+per account.

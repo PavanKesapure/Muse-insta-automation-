@@ -86,3 +86,12 @@ First-reel data showed ~half of viewers leaving within 3 seconds. Scene 1 (first
 - Improvement pass adds check 8: asset density — count scenes with
   a named asset; below 100% = fix before validate. Self-recheck
   before publish re-verifies asset density on contact sheet.
+
+## ALAG TOPICS + ALAG DESIGN PER ACCOUNT (user rule 2026-12-14 14:11 IST)
+Separate storyboard per account for its own topic. Distinct visual identity per
+account within paper-brand family: different cover composition/layout, different
+color accent/palette (never same palette both accounts same day), different
+asset style/props/mascot pose, typography EN Anton display vs HI Baloo 2.
+Covers must not look like translations. Asset density + hook rule + pattern
+interrupt checks apply per account; self-recheck verifies topics AND design
+genuinely differ.

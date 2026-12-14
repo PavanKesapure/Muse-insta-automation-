@@ -111,3 +111,14 @@ name reveal, 3 features proof visuals ke saath, honesty catch/limit beat,
 kiske liye hai, real-question CTA. Stars/license/features repo page se
 verify karke hi likho — invent kabhi nahi. Detail:
 ~/workspace/tools/reels-system/reference_patterns.md
+
+## ALAG TOPICS + ALAG DESIGN PER ACCOUNT (user rule 2026-12-14 14:11 IST)
+Supersedes any same-topic/two-versions instruction. Each account gets its OWN
+topic per slot, different pillar where possible; scripts are written
+independently per topic — never translations of each other. Audience fit:
+English @aionpaper.daily = global AI/tech audience; Hinglish @kagazparai =
+Indian/desi angles (students, jobs, paisa, desi use-cases). Shared trend scan,
+separate selection/scoring per account. Evening GitHub trending: both accounts,
+DIFFERENT repos. Each script scored >=80 (SCRIPT_SCORING.md), hook rule both,
+separate fact maps and keyword clusters. Dedupe across both accounts + 30-day
+log, logged per account.

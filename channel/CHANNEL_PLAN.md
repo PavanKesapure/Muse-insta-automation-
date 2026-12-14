@@ -356,3 +356,16 @@ skill carousel-designer v3 section. Proof: files/carousel-proof-v3/ EN+HI
 QA PASS, NOT published — user review first. Daily carousel uses v3 from
 2026-12-15 run. Art: 3-4 textless generated images/carousel shared EN/HI,
 mascot prompt block in tokens.json, fallback approved art bank.
+
+## ALAG TOPICS + ALAG DESIGN PER ACCOUNT (user rule 2026-12-14 14:11 IST)
+Supersedes same-topic/two-versions model everywhere above. Every slot
+(morning reel, carousel, evening reel) each account gets its OWN topic and
+OWN design. EN @aionpaper.daily: global AI/tech audience, papercut, Anton
+display. HI @kagazparai: Indian/desi angles (students/jobs/paisa), paper-reel,
+Baloo 2. Evening GitHub trending both accounts, different repos. Different
+pillar + palette per account per day; covers never look like translations.
+Shared trend scan, separate selection/scoring/scripts/storyboards/SEO.
+Dedupe across both accounts + 30-day log, per-account logging, per-account
+improvement loops. Scoring gate, hook rule, locked voices, timing
+checkpoints, self-recheck (incl. topics/design differ checks) and repo-sync
+standing rule unchanged.

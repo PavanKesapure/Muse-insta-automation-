@@ -102,3 +102,14 @@ Report the commit SHA (or failure) in every run report.
 Full-bleed AI cover art mandatory (plain cover banned by lint), Paper Robot
 mascot every carousel, art on >=half slides, one dark-drama slide, poster
 typography, anti-repeat cover ledger. See skills/carousel-designer v3 section.
+
+## ALAG TOPICS + ALAG DESIGN PER ACCOUNT (user rule 2026-12-14 14:11 IST)
+Supersedes one-topic/both-versions above. Every slot each account gets its
+OWN topic and OWN design: EN @aionpaper.daily global audience, papercut,
+Anton; HI @kagazparai desi angles (students/jobs/paisa), paper-reel, Baloo 2.
+Evening GitHub trending both accounts, different repos. Different pillar and
+palette per account per day; covers/carousels never look like translations.
+Shared trend scan, separate selection/scoring/scripts/storyboards/SEO;
+dedupe across both accounts + 30-day log, per-account logging and
+improvement loops. Scoring gate, hook rule, voices, timing, self-recheck
+(incl. differ checks), repo-sync unchanged.

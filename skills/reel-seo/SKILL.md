@@ -68,3 +68,9 @@ happens only after user approval of exact reel + caption + cover.
 - [ ] 3-5 hashtags: broad + niche + branded, no dead tags
 - [ ] Caption matches visual/spoken content exactly
 - [ ] Real question CTA, no bait; facts verified only
+
+## ALAG TOPICS + ALAG DESIGN PER ACCOUNT (user rule 2026-12-14 14:11 IST)
+Separate topic per account = separate keyword cluster, caption, hashtags and
+alt-text per account, matched to audience (EN global, HI desi/Hindi search
+phrases). Never reuse the other account's caption structure with translated
+words; each caption is written for its own topic and search intent.
