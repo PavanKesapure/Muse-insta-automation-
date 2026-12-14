@@ -281,6 +281,19 @@ publish outcome: check profile before any retry, never blind-retry.
 After publishing, report to user with live links, preview files, and what
 was checked. Earlier approval-gate lines above are superseded by this.
 
+System approval card note (checked 2026-12-14 15:14 IST, user asked why
+approval is asked during upload): cron bodies never ask chat approval —
+publish is direct after self-recheck. The card is the Muse platform's
+connector permission for instagram publish (content.publish), not Muse
+asking. It cannot be pre-approved (preapprove returns not_preapprovable).
+Each scheduled job needs ONE tap on "Allow for this scheduled task" the
+first time it publishes; after that the grant is durable and uploads go
+direct with no card. Morning reels + carousel already have the durable
+grant (2026-12-14); evening reels gets its first card at its first
+publish — user taps "Allow for this scheduled task" once, then direct
+forever. Never instruct a run to wait for chat approval; if a card is
+pending, the run waits on the platform card only.
+
 ## Reels upgrade (user feedback 2026-12-14 09:10 IST)
 Videos good, but: varied topics, script scoring, reference-based
 scripts, more assets, daily improvement. Implemented:
