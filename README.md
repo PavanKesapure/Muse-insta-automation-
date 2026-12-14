@@ -1,0 +1,103 @@
+# Muse Insta Automation
+
+Complete end-to-end Instagram AI/tech content system for Muse: two accounts,
+twice-daily reels + daily carousel, script scoring, locked voices, hook rule,
+daily improvement loops, self-recheck auto-publish.
+
+Clone this repo into a fresh Muse account, follow the bootstrap below (or paste
+[BOOTSTRAP_PROMPT.md](BOOTSTRAP_PROMPT.md) to Muse), and the same system
+continues running with the same schedules.
+
+## What runs every day (Asia/Kolkata)
+
+| Production | Publish | What |
+|---|---|---|
+| 05:00 | 07:00 | Morning reel, both accounts (varied pillar) |
+| 12:00 | 13:00 | Carousel, both accounts (paper-brand) |
+| 17:00 | 19:00 | Evening reel, both accounts (GitHub trending repos format) |
+
+Accounts (locked mapping, never swap):
+- **@aionpaper.daily** (English) = papercut-explainer style
+- **@kagazparai** (Hinglish) = paper-reel style
+
+Full rules: [LOCKED_RULES.md](LOCKED_RULES.md). Channel plan:
+[channel/CHANNEL_PLAN.md](channel/CHANNEL_PLAN.md).
+
+## Repo layout
+
+- `skills/` — 6 custom Muse skills (paper-reel, papercut-explainer,
+  reel-script-writer, reel-storyboard, reel-seo, carousel-designer)
+- `reels-system/` — pipeline.py, voice.py, carousel renderer, script scoring
+  rubric, reference patterns, templates
+- `channel/` — channel plan
+- `schedules/` — exact cron job definitions to recreate
+- `state/` — topic log (dedupe continuity), performance + improvement logs
+- `setup.sh` — idempotent installer for files/clones (inspect before running)
+
+## Bootstrap on a fresh Muse account
+
+Prereqs: Node 20+, Python 3.12, ffmpeg, git, ~12 GB free disk, 8 GB RAM
+(renders/voice run sequentially, never in parallel).
+
+1. **Clone this repo** and run `./setup.sh` (or do its steps manually). It:
+   - copies `skills/*` to `~/workspace/custom-skills/`
+   - copies `reels-system/` to `~/workspace/tools/reels-system/`
+   - clones the two style engines into `~/workspace/tools/video-studio/repos/`:
+     - https://github.com/haiderfarooq3/paper-reel (MIT)
+     - https://github.com/0xS4N4TG/papercut-explainer (MIT; uses Remotion —
+       source-available license, free for individuals/small teams, paid above
+       threshold — re-check before heavy commercial use)
+   - creates the goal workspace `~/workspace/goals/ai-tech-instagram-reels-channel/`
+     with `files/CHANNEL_PLAN.md` and `hidden_files/` state logs from `state/`
+2. **Install engine deps** per each repo's README (npm install; papercut render
+   MUST use `--concurrency=1 --image-format=png` with short-path TMPDIR).
+   Paper-reel needs a Chromium for Playwright/Puppeteer.
+3. **Voices** (locked, do not change settings):
+   - Kokoro fallback (~340 MB): `kokoro-v1.0.onnx` + `voices-v1.0.bin` from
+     https://github.com/thewh1teagle/kokoro-onnx releases into
+     `~/workspace/tools/kokoro/`; `pip install kokoro-onnx soundfile`.
+     EN voice `am_onyx`, HI voice `hm_omega`.
+   - Chatterbox default voice: clone https://github.com/resemble-ai/chatterbox
+     (MIT) into `~/workspace/tools/voice/`, create venv with torch CPU
+     (2.6.0+cpu known-good), copy `reels-system/voice/gen_sample.py` to
+     `~/workspace/tools/voice/gen_sample.py`.
+     Models from Hugging Face (ResembleAI):
+     - English: Chatterbox Multilingual V3 (~3.0 GB) →
+       `~/workspace/tools/voice/models/chatterbox-mtl-v3/`
+       Settings frozen: exaggeration 0.7, cfg 0.5, temperature 0.8.
+     - Hindi: `ResembleAI/Chatterbox-Multilingual-hi` (MIT;
+       `t3_hi.safetensors` 2.14 GB) →
+       `~/workspace/tools/voice/models/chatterbox-hi/` (shared V3 `s3gen.pt`,
+       `ve.pt`, `conds.pt`, tokenizer files alongside).
+       Settings: exaggeration 0.65, cfg 0.3, temperature 0.7.
+     Chatterbox output carries Resemble's PerTh watermark. Generation is slow
+     on CPU (~20 min per 40 s reel per language, ~5.5 GB peak RAM) — voices
+     first, renders after, never parallel. Kokoro is the timed fallback.
+4. **Antigravity CLI** (optional image assets): install from
+   https://antigravity.google/cli/install.sh to `~/workspace/tools/antigravity/agy`,
+   sign in once with Google OAuth (user completes it; never paste codes in
+   chat). Headless: `agy -p "<prompt>"`, max 2 images/account/slot, cut-paper
+   style, no text/logos in image. If unavailable, local assets fallback —
+   production never blocks on it.
+5. **Instagram accounts**: link @aionpaper.daily and @kagazparai through
+   Muse's Instagram connector (Accounts Center). Login/password/OTP are done
+   by the user via secure flow — never in chat. Verify both professional
+   accounts are connected and note their account IDs from the connector.
+6. **Recreate schedules**: create the three cron jobs exactly as in
+   `schedules/` (same ids, bodies, daily times, timezone Asia/Kolkata,
+   owner goal `ai-tech-instagram-reels-channel`). Replace
+   `<your-main-chat-id>` with the delivery chat. See
+   [schedules/README.md](schedules/README.md).
+7. **First-run checklist**: pipeline `--help` works; one Kokoro + one
+   Chatterbox sample per language; one test render per style; carousel
+   renderer produces a contact sheet; topic log present; schedules read-back
+   verified. Then let the next slot run.
+
+## Security
+
+No passwords, tokens, OTPs, emails or personal data in this repo. Accounts are
+referenced by handle only. Model binaries, rendered media and caches are
+gitignored — download models from the sources above.
+
+License: MIT (see [LICENSE](LICENSE)); third-party notes in
+[ATTRIBUTIONS.md](ATTRIBUTIONS.md).

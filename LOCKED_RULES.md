@@ -1,0 +1,85 @@
+# Locked rules — do not change without user approval
+
+## Accounts & styles (locked 2026-12-13)
+- English **@aionpaper.daily** (AI on Paper) = **papercut-explainer** style
+- Hinglish **@kagazparai** (Kagaz Par AI) = **paper-reel** style
+- Opus kinetic must NOT be used on these accounts.
+- Each slot: one topic, both language versions, separate script/voice/render/
+  caption/cover/QA per account.
+- Bios: EN "AI & tech, explained on paper ✂️ 2 reels daily, 40 seconds each.
+  7 AM • 7 PM"; HI "Roz 2 AI tech reels, Hinglish mein ✂️ Kagaz par samjhaya,
+  40 second mein. Subah 7 • Shaam 7". Creator accounts, category Education.
+
+## Schedule (Asia/Kolkata)
+- 05:00 production → 07:00 publish (morning reel, varied pillar)
+- 12:00 production → 13:00 publish (carousel, paper-brand, both accounts)
+- 17:00 production → 19:00 publish (evening reel, GitHub trending repos format)
+- Timing checkpoints: script locked ≤25 min; both voices done ~65 min;
+  QA+SEO+self-recheck ready 15 min before publish. If script not locked by
+  +35 min or first voice not done by +55 min, second language falls back to
+  Kokoro (noted in report). Voice before render, never parallel (RAM).
+
+## Voices (locked 2026-12-13)
+- Default: Chatterbox via `reels-system/voice.py --backend auto`.
+- English: Multilingual V3, exaggeration 0.7, cfg 0.5, temperature 0.8 —
+  FROZEN, approved sample settings, do not change English.
+- Hindi v2: dedicated finetune `ResembleAI/Chatterbox-Multilingual-hi`,
+  exaggeration 0.65, cfg 0.3, temperature 0.7, Devanagari say-text
+  (English tech terms Roman).
+- Kokoro fallback only on failure/timeout/slot risk, with loud warning:
+  EN `am_onyx`, HI `hm_omega`. ~20 min Chatterbox voice per 40 s reel/language.
+
+## Hook rule (approved 2026-12-13, from first-reel skip data)
+First 2 s: payoff visual + large hook text, no intro/brand opening.
+~Second 3: pattern interrupt. Visual change every 3–4 s. End: real question
+or loop. Spoken search keyword in first 5 s.
+
+## Script scoring gate (2026-12-14)
+Score both scripts before voice (reels-system/SCRIPT_SCORING.md):
+hook 20, structure 15, clarity 15, proof 15, audience pain 15, CTA 10,
+pace 5, caption-ability 5. ≥80 proceed, 65–79 revise+rescore, <65 rewrite.
+Max one revision if slot at risk; record scores in run folder + report.
+Scripts follow reference patterns (reels-system/reference_patterns.md) —
+patterns only, never copy another creator's wording/visuals.
+
+## Topics
+- 8 pillars rotate: new AI tools, AI concepts, gadgets/chips, AI news for
+  normal users, myth vs sach, free tools/repos, prompt tricks,
+  AI for students/jobs/money. Morning ≠ evening pillar; no same-company
+  model-news back-to-back; 30-day dedupe via topic log.
+- Evening reel = GitHub trending repos format (viral creator style):
+  live trending pick, verified stars/license/activity, nickname per repo,
+  star counter + repo-card visuals, FREE/trending hook, honesty catch.
+  At least one repo reel per day; repo listicles also rotate in carousel.
+- Every claim verified against primary sources. Never invent stats/stars.
+
+## Assets
+Every scene ≥1 named visual asset beyond text/background (icon, chart,
+UI mockup, counter, stamp, illustration, prop); cover + payoff richest.
+Antigravity images max 2/account/slot, cut-paper style, no text/logo/real
+person in image; local fallback always ready, never block production.
+
+## Carousel (daily 13:00)
+Paper-brand (cream/ink/yellow, torn-edge), 1080×1350, 8–11 slides,
+numbered poster cover, one idea per slide, recap save-slide,
+save/share/question CTA. Comment-keyword bait banned everywhere.
+
+## Self-recheck + auto-publish (user instruction 2026-12-14)
+Muse rechecks and approves itself; do not wait for user. ALL must pass:
+facts verified, correct account/style/language, hook rule, correct voice,
+QA lint (dimensions/duration/audio/cover; carousel overflow/contrast),
+caption SEO + no engagement bait, contact-sheet visual check, asset density,
+topic not duplicate. Any fail/uncertain: fix within slot or HOLD + report
+reason. Never publish failing content. Uncertain publish: check profile
+before retry, never blind-retry. After publish: report with live links.
+
+## Daily improvement loops
+Reels + carousel: each run checks previous posts' insights (views, watch,
+saves, shares, follows — only metrics the connector actually exposes),
+logs to performance log, applies ONE concrete improvement with hypothesis
+in improvement log, Sunday weekly summary. One variable at a time.
+
+## Safety
+No passwords/OTP/API keys in chat or repo; secure entry flow only.
+Avoid scrapers/unofficial uploaders (ban risk). Publish via Instagram
+connector only.

@@ -1,0 +1,26 @@
+# models & binaries
+*.onnx
+*.bin
+*.safetensors
+*.pt
+models/
+hf-cache/
+venv/
+node_modules/
+__pycache__/
+*.pyc
+# media & run output
+*.mp4
+*.wav
+*.mp3
+*.jpg
+*.png
+runs/
+assets/
+.tmp*/
+# caches/secrets
+.cache/
+.env
+*.env*
+*secret*
+*credential*

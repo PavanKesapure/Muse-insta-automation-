@@ -1,0 +1,132 @@
+# carousel-designer — Paper-Brand Instagram Carousels
+
+Customized for @aionpaper.daily (English) + @kagazparai (Hinglish), user-approved
+2026-12-13. Architecture informed by MIT agent skills
+[dean9703111/ig-card-generator](https://github.com/dean9703111/ig-card-generator)
+(spec + lint gate + contact sheet + cover A/B) and
+[idrsdev/instagram-carousel-generator](https://github.com/idrsdev/instagram-carousel-generator)
+(design-token JSON → HTML → PNG); Hinglish copy patterns informed by
+amanshakya1606/instagram-agent-skills (MIT). Renderer and templates are our own.
+
+## System
+- Design tokens: `~/workspace/tools/reels-system/carousel/tokens.json`
+  (cream #F6EFE3, paper #FFFDF6, ink #1A1714, yellow #EDBD2E, stamp red #C8402A;
+  Anton display, Archivo body, Noto Sans Devanagari fallback; 1080×1350 4:5).
+- Renderer: `node ~/workspace/tools/reels-system/carousel/render.mjs --spec spec.json --out dir`
+  → slide_01..NN.png + cover_variant_b.png + contact_sheet.jpg + alt_text.txt.
+  QA lint built in: overflow, contrast ≥4.5, slide count 7–10, bait check.
+  Non-zero exit = fix spec, never publish.
+- Slide templates: `cover` (kicker, headline with **marker highlight**, sub, stamp),
+  `comparison` (weak vs strong / myth vs sach), `list` (big number, headline, body,
+  example strip), `steps`, `stat` (big number payoff), `recap` (checklist — the save
+  slide), `cta` (stamp, headline, body, real question).
+
+## Slide plan (8–10 slides, one idea per slide)
+1. **Cover = poster hook**: number or concrete promise, ≤9-word headline, marker
+   highlight on the payoff words, save stamp, swipe cue. Also write coverVariantB
+   (different angle) for A/B.
+2. **Second hook**: comparison/problem slide — Instagram re-serves unfinished
+   carousels from slide 2, so it must hook on its own.
+3–7. **Value slides**: list/steps/stat, ≤38 words each, one copyable example per slide.
+8. **Recap checklist**: everything on one slide — this is what gets saved.
+9. **CTA**: save + share stamp, one action for today, real question.
+   **Never comment-keyword bait** ("comment X to get…") — banned in this system.
+
+## Copy rules
+- English (@aionpaper.daily): plain, concrete, no hype numbers without source.
+- Hinglish (@kagazparai): Roman Hinglish like the reels, tech terms in English,
+  short sentences, "tum" tone. Same topic, adapted — never word-for-word translation.
+- Every factual claim verified against a primary source before writing; listicle
+  tools/prices/limits re-checked on the day. No invented stats, no fake urgency.
+- Dedupe: check `hidden_files/topic_log.jsonl` (30 days) across reels + carousels;
+  log carousel topics there too with style `carousel-en`/`carousel-hi`.
+
+## Caption (with reel-seo skill)
+Keyword in first line, 2–3 line value summary, save/share prompt, real question,
+3–5 hashtags (broad + niche + branded). Alt text from renderer output.
+
+## Workflow
+Trend research (shared with reels) → topic dedupe → slide plan spec JSON (EN + HI)
+→ render both → QA lint PASS + view contact sheets → SEO captions →
+**show user exact slides + captions, publish only after approval** →
+publish via Instagram connector multi-file post (4:5, same aspect) → log topic.
+Never auto-publish; never retry an uncertain publish without checking the profile.
+
+## Timing
+Render is light (~20s/version). Produce midday, outside 5–7 AM / 5–7 PM reel
+production RAM windows. Proposed: produce 12:00 PM, approval, publish 1:00 PM IST
+(user to confirm slot before daily schedule is created).
+
+## Creativity layer v2 (user feedback 2026-12-13: "aur creativity add karo")
+Design judgment informed by MIT agent skills: Dragoon0x/taste-skills (hierarchy,
+visual-audit, typography systems), connerkward/ckw-design-skill (distinctive
+direction, anti-generic-AI look), wshobson/agents visual-design-foundations
+(type/spacing/icon systems); component patterns (progress bar, arrows) from
+jeevanbavandla/instagram-carousel-skill. Reference devices adapted into
+paper-brand language (not copied): nickname-per-item (@theromanknox),
+strikethrough price/word trick (@piyush.glitch), asterisk texture + tag pill
+(@techwithnandini.ai), stat/price framing cards (@bitbyybit).
+
+Rules — every carousel must pass these before showing the user:
+1. **Cover = visual metaphor, not just text**: giant ghost numeral, chat
+   mockup showing the transformation, starburst sticker badge, halftone corner.
+2. **One visual device per slide**, never the same device twice in a row
+   (renderer lint enforces): `chat` (weak ✗ / strong ✓ bubbles + AI reply),
+   `beforeafter` cards, `meter` (striped weak-vs-strong bars), `flow`
+   (node → node diagram), checklist rows, marquee strip on CTA.
+3. **Layout rhythm**: alternate card styles (paper / yellow / ink-black),
+   tilt direction, tape position; oversized outlined numeral beside headline
+   with a red nickname line ("— The Role-Setter").
+4. **Hand-drawn layer**: doodle arrows pointing at swipe, spark/asterisk
+   motifs, circled word `__word__`, strikethrough `~~word~~`, marker
+   highlight `**word**`, scissors cut-line, progress bar on every slide.
+5. **Fill the frame**: no empty bottom half — device block anchors to card
+   bottom; if a slide looks plain at contact-sheet size, redesign it.
+6. Readability is non-negotiable: contrast ≥4.5, body ≥38px, QA lint PASS,
+   and view the contact sheet yourself before reporting.
+
+## Day-by-day improvement protocol (user instruction 2026-12-13)
+Daily slot LOCKED: produce 12:00 PM IST, publish target 1:00 PM IST, both
+accounts, approval gate before every publish.
+Logs (goal hidden_files): `carousel_performance_log.jsonl` (one row per
+published carousel: date, account, topic, pillar, hook_type, cover_variant,
+slides, url, metrics) and `carousel_improvement_log.md` (one dated entry
+per day).
+Every run, BEFORE designing:
+1. Read both logs. Fetch insights-media for the most recent carousel on
+   each account (and any row with metrics still null and age >= 20h);
+   write metrics back into the performance log. Available metrics: views,
+   viewers (estimated), likes, comments, shares, saves, reposts, follows,
+   profile visits. Per-slide retention/swipe-through is NOT exposed by the
+   connector — never claim it.
+2. Diagnose: saves/views = save-worthiness, shares/views = shareability,
+   follows = profile pull, comments = question quality. Compare cover
+   variant, hook type, pillar, slide count against prior days (note age
+   differences; older posts have had longer to accumulate).
+3. Apply exactly ONE concrete improvement today (cover design/variant,
+   hook wording, visual device variety, slide count, CTA wording, pillar
+   rotation) and record hypothesis + change in the improvement log.
+4. Alternate cover A/B across days when testing; change one variable at a
+   time so the log stays interpretable.
+Weekly (Sunday run): summarize the week to the user — best/worst carousel
+per account, saves/shares trend, which improvements worked, next week's
+test plan.
+
+## Self-recheck + auto-publish (user instruction 2026-12-14 00:50 IST)
+"Tum khud recheck karke approve kar diya karo" — this REPLACES the
+user-approval gate for scheduled daily content (morning/evening reels +
+1 PM carousel, both accounts). Muse self-rechecks and publishes without
+waiting for user approval. Strict checklist, ALL must PASS before publish:
+facts verified vs primary source, no invented claims; correct
+account/style/language mapping (EN papercut @aionpaper.daily, Hinglish
+paper-reel @kagazparai, carousel paper-brand); hook rule for reels
+(payoff first 2s, pattern interrupt ~3s); voice correct (Chatterbox EN
+unchanged / Hindi v2, or noted Kokoro fallback); QA lint pass
+(dimensions, duration, audio levels, cover / carousel overflow+contrast);
+caption SEO + no engagement bait/comment-keyword; contact
+sheet/frames visually checked; topic not duplicate (30-day log).
+Any check fails/uncertain: fix within slot and recheck, else HOLD publish
+and message user with reason — never publish failing content. Uncertain
+publish outcome: check profile before any retry, never blind-retry.
+After publishing, report to user with live links, preview files, and what
+was checked. Earlier approval-gate lines above are superseded by this.
