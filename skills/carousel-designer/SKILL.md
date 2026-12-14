@@ -214,3 +214,30 @@ order/template mix, EN Anton/Space Grotesk vs HI Baloo 2/Hind. EN and HI must
 not look like translations. Anti-repeat ledger and improvement loop are
 per-account. Dedupe across both accounts + today's reels + 30-day log, logged
 per account.
+
+## ANTI-SAMENESS v5 (user feedback 2026-12-14 14:14 IST: "ye tho same bana diya bus color change kiya hai aur topic creativity kaha hai")
+Palette swap on the same template skeleton is BANNED. Different topic + different
+color with identical layout grammar = FAIL, do not show/publish.
+1. **Format family per account, rotating daily**: each carousel declares
+   `spec.format` — `case-file` (dark editorial detective: caseCover/evidence/
+   interrogation/verdict), `comic-strip` (bright panels + speech bubbles + diary:
+   comicCover/comicDay/diary/comicCta), `poster-listicle` (coverArt/hero/window/
+   darkStat/timeline/recap/ctaArt), plus visual-dictionary, split-screen, diary,
+   before-after, timeline-story as built. Renderer lint enforces skeleton matches
+   format family.
+2. **The two accounts never share a format on the same day**, and neither account
+   repeats yesterday's format. Log format + palette + cover concept per account in
+   improvement log; rotation is per-account.
+3. **Topic creativity gate**: no plain generic listicle titles. Every topic needs
+   a twist + visual metaphor driving every slide (detective case, 7-day desi story,
+   myth courtroom, time-machine diary...). If the concept could be swapped between
+   accounts by recoloring, rewrite it.
+4. **Art direction differs per account**: different scene, mascot role/costume,
+   lighting/palette world (e.g. noir evidence board vs bright kitchen comic).
+   Antigravity art per carousel; never reuse the other account's art crops.
+5. **Creativity check in self-recheck** (all must pass): format differs from other
+   account today AND from own yesterday; slide count or layout grammar differs;
+   cover concept unrelated; side-by-side contact sheets do not look like recolors.
+   Any fail = redesign before publish, hold if slot cannot fit.
+Proof v2 test: goal files/carousel-test-v2/ (EN case-file "Your AI Is Lying To
+You" 8 slides noir; HI comic-strip "Mummy Ko AI Sikhaya — 7 Din" 9 slides bright).

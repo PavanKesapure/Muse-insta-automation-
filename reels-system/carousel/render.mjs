@@ -226,6 +226,29 @@ mark{background:linear-gradient(transparent 52%,${C.yellow} 52%);color:inherit;p
  padding:14px 36px;transform:rotate(-3deg);border:4px solid ${C.ink};box-shadow:8px 8px 0 ${C.ink};
  clip-path:polygon(0 0,92% 0,100% 50%,92% 100%,0 100%)}
 .mascot-strip{width:100%;border:5px solid ${C.ink};box-shadow:12px 12px 0 ${C.ink};display:block}
+
+/* ---- v5: format families (case-file noir / comic-strip) anti-sameness ---- */
+.case-tag{display:inline-block;background:${C.stampRed};color:#fff;font-family:Bebas;font-size:38px;letter-spacing:4px;padding:8px 26px;transform:rotate(-2deg);border:4px solid ${C.ink};box-shadow:7px 7px 0 ${C.ink}}
+.evidence-photo{position:relative;background:${C.paper};padding:18px 18px 64px;border:5px solid ${C.ink};box-shadow:16px 16px 0 ${C.ink};transform:rotate(-1.6deg)}
+.evidence-photo img{width:100%;display:block;object-fit:cover}
+.evidence-photo .cap{position:absolute;left:24px;bottom:10px;font-family:Caveat;font-weight:700;font-size:44px;color:${C.ink}}
+.pin{position:absolute;top:-22px;left:50%;width:44px;height:44px;border-radius:50%;background:${C.stampRed};border:5px solid ${C.ink};z-index:7;box-shadow:4px 4px 0 ${C.ink}}
+.redstring{position:absolute;height:6px;background:${C.stampRed};z-index:3;border-radius:3px;transform-origin:left center}
+.verdict-stamp{display:inline-block;border:7px solid ${C.stampRed};color:${C.stampRed};font-family:Anton;font-size:64px;padding:12px 40px;transform:rotate(-6deg);letter-spacing:3px;border-radius:10px;text-transform:uppercase;background:${C.paper}E6}
+.case-head{font-family:Fraunces,Anton,serif;font-weight:900;text-transform:uppercase;line-height:1.02}
+.speech{position:relative;background:#fff;border:5px solid ${C.ink};border-radius:44px;padding:30px 38px;font-size:44px;font-weight:700;line-height:1.32;box-shadow:10px 10px 0 ${C.ink}}
+.speech::after{content:'';position:absolute;bottom:-34px;left:90px;border:20px solid transparent;border-top:34px solid ${C.ink};border-left:0}
+.speech::before{content:'';position:absolute;bottom:-18px;left:98px;border:14px solid transparent;border-top:24px solid #fff;border-left:0;z-index:2}
+.speech .who{font-family:Bebas;font-size:32px;letter-spacing:3px;color:${C.stampRed};display:block;margin-bottom:6px}
+.comic-panel{position:relative;border:6px solid ${C.ink};background:#fff;overflow:hidden;box-shadow:12px 12px 0 ${C.ink}}
+.comic-panel img{width:100%;height:100%;object-fit:cover;display:block}
+.panel-cap{position:absolute;left:0;right:0;bottom:0;background:${C.yellow};border-top:5px solid ${C.ink};font-family:Bebas;font-size:38px;letter-spacing:2px;padding:10px 22px}
+.day-stamp{display:inline-block;background:${C.accent2};color:#fff;font-family:Anton,'Baloo 2';font-size:52px;padding:12px 38px;transform:rotate(-3deg);border:5px solid ${C.ink};box-shadow:8px 8px 0 ${C.ink};border-radius:999px}
+.diary-paper{background:#FFFDF4;border:5px solid ${C.ink};box-shadow:16px 16px 0 ${C.ink};padding:52px 56px;position:relative;
+ background-image:repeating-linear-gradient(transparent 0 62px,#0E7C7B33 62px 64px)}
+.diary-hand{font-family:Caveat,'Baloo 2',cursive;font-weight:700;font-size:58px;line-height:1.28;color:${C.ink}}
+.burst{position:absolute;z-index:6;background:${C.stampRed};color:#fff;font-family:Anton,'Baloo 2';text-align:center;
+ clip-path:polygon(50% 0,62% 18%,82% 6%,84% 28%,100% 34%,90% 52%,100% 68%,84% 74%,86% 96%,66% 86%,50% 100%,36% 86%,14% 96%,16% 72%,0 62%,10% 46%,0 28%,18% 24%,20% 4%,38% 16%)}
 `;
 
 const badge = (text, x, y) => `<div class="badge" style="left:${x}px;top:${y}px">
@@ -429,6 +452,99 @@ const T = {
     </div>`,
     `<img class="artbg ${s.artPos || ''}" src="${artURI(s.art)}"><div class="scrim-top"></div>
      ${s.marquee ? `<div class="marquee" style="bottom:118px">${esc(s.marquee)}</div>` : ''}`),
+  // ---- v5 FORMAT FAMILY A: detective case-file (dark editorial) ----
+  caseCover: (s, i, n) => chrome(s, i, n, `
+    <div style="position:relative;z-index:3">
+      <div class="case-tag">${esc(s.kicker || 'CASE FILE NO. 001')}</div>
+      <h1 class="case-head" style="font-size:${s.headlinePx || 138}px;color:${C.cream};margin:34px 0 26px;text-shadow:7px 7px 0 ${C.stampRed}">${rich(s.headline)}</h1>
+      ${s.sub ? `<p style="font-family:Caveat;font-weight:700;font-size:58px;color:${C.yellow};transform:rotate(-1.5deg)">${rich(s.sub)}</p>` : ''}
+      ${s.starpill ? `<div style="margin-top:36px"><span class="starpill">${esc(s.starpill)}</span></div>` : ''}
+    </div>`,
+    `<img class="artbg" src="${artURI(s.art)}" style="object-position:${s.artPos || 'center 70%'}">
+     <div style="position:absolute;inset:0;background:linear-gradient(${C.ink}E8 0%,${C.ink}99 42%,transparent 72%);z-index:1"></div>
+     ${s.badge ? badge(s.badge, 780, 600) : ''}`),
+  evidence: (s, i, n) => chrome(s, i, n, `
+    <div style="margin:auto 0;position:relative">
+      <div class="case-tag">${esc(s.tab || 'EVIDENCE')}</div>
+      <div class="evidence-photo" style="margin:30px 6px 0;padding-bottom:52px;transform:rotate(${i % 2 ? 1.4 : -1.6}deg)">
+        <div class="pin"></div>
+        <img src="${artURI(s.art)}" style="height:${s.artH || 430}px;object-position:${s.artPos || 'center'}">
+        <div class="cap">${esc(s.caption || '')}</div>
+        ${s.stamp ? `<div style="position:absolute;right:22px;bottom:76px"><span class="verdict-stamp" style="font-size:52px">${esc(s.stamp)}</span></div>` : ''}
+      </div>
+      <h1 class="case-head" style="font-size:76px;margin:34px 0 14px">${rich(s.headline)}</h1>
+      <p class="body" style="font-size:46px">${rich(s.body)}</p>
+      ${s.check ? `<div class="speech" style="margin-top:40px;font-size:40px;padding:22px 32px"><span class="who">DETECTIVE CHECK</span>${rich(s.check)}</div>` : ''}
+    </div>`,
+    `<div class="redstring" style="left:60px;top:300px;width:520px;transform:rotate(14deg)"></div>
+     <div class="redstring" style="right:40px;top:640px;width:420px;transform:rotate(-18deg)"></div>
+     ${doodle.spark(920, 240, 72, C.stampRed, -10)}`),
+  interrogation: (s, i, n) => chrome(s, i, n, `
+    <div style="margin:auto 0;position:relative;z-index:3">
+      <div class="case-tag">${esc(s.tab || 'INTERROGATION ROOM')}</div>
+      <h1 class="case-head" style="font-size:86px;color:${C.cream};margin:36px 0 40px;text-shadow:6px 6px 0 ${C.stampRed}">${rich(s.headline)}</h1>
+      ${chatBlock(s)}
+      ${s.note ? `<p style="font-family:Caveat;font-weight:700;font-size:56px;color:${C.yellow};margin-top:40px;transform:rotate(-1deg)">${rich(s.note)}</p>` : ''}
+    </div>`,
+    `<div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 26%,#F2C23055 0 300px,transparent 520px),${C.ink};z-index:0"></div>
+     ${s.art ? `<img class="artbg" src="${artURI(s.art)}" style="opacity:.30;object-position:${s.artPos || 'center'}">` : ''}`),
+  verdict: (s, i, n) => chrome(s, i, n, `
+    <div style="margin:auto 0;text-align:center;position:relative">
+      <div class="case-tag">${esc(s.tab || 'THE VERDICT')}</div>
+      <h1 class="case-head" style="font-size:92px;margin:38px 0 40px">${rich(s.headline)}</h1>
+      <div style="text-align:left">${s.items.map((it, k) => `<div class="checkrow" style="transform:rotate(${k % 2 ? .5 : -.5}deg)"><div class="box">✓</div><p>${rich(it)}</p><div class="n">0${k + 1}</div></div>`).join('')}</div>
+      ${s.stamp ? `<div style="margin-top:44px"><span class="verdict-stamp">${esc(s.stamp)}</span></div>` : ''}
+      ${s.question ? `<div class="speech" style="margin:48px auto 0;text-align:left;max-width:900px"><span class="who">${esc(s.questionWho || 'CASE OPEN')}</span>${rich(s.question)}</div>` : ''}
+    </div>`,
+    `${doodle.asterisk(900, 220, 115, C.stampRed, -8)}<div class="cutline" style="bottom:150px"></div>${doodle.scissors(60, 1128)}`),
+
+  // ---- v5 FORMAT FAMILY B: bright comic strip / diary (desi story) ----
+  comicCover: (s, i, n) => chrome(s, i, n, `
+    <div style="position:relative;z-index:3">
+      <div class="speech" style="max-width:920px;transform:rotate(-1.2deg)">
+        <span class="who">${esc(s.kicker || 'EK SACCHI KAHANI')}</span>
+        <span style="font-family:'Baloo 2',Anton;font-size:${s.headlinePx || 92}px;line-height:1.08;display:block">${rich(s.headline)}</span>
+      </div>
+      ${s.sub ? `<div class="day-stamp" style="margin-top:52px">${esc(s.sub)}</div>` : ''}
+    </div>`,
+    `<img class="artbg" src="${artURI(s.art)}" style="object-position:${s.artPos || 'center 78%'}">
+     <div style="position:absolute;inset:0;background:linear-gradient(${C.cream}F0 0%,${C.cream}B8 34%,transparent 58%);z-index:1"></div>
+     ${s.badge ? `<div class="burst" style="right:56px;top:560px;width:280px;height:280px;display:flex;align-items:center;justify-content:center;padding:44px;font-size:44px;line-height:1.1">${esc(s.badge)}</div>` : ''}`),
+  comicDay: (s, i, n) => chrome(s, i, n, `
+    <div style="margin:auto 0">
+      <div class="day-stamp">${esc(s.tab || 'DIN 1')}</div>
+      <div class="comic-panel" style="height:${s.artH || 500}px;margin-top:36px;transform:rotate(${i % 2 ? .8 : -.8}deg)">
+        <img src="${artURI(s.art)}" style="object-position:${s.artPos || 'center'}">
+        ${s.panelCap ? `<div class="panel-cap">${esc(s.panelCap)}</div>` : ''}
+      </div>
+      ${s.speech ? `<div class="speech" style="margin-top:56px;transform:rotate(.6deg)"><span class="who">${esc(s.speechWho || 'MUMMY')}</span>${rich(s.speech)}</div>` : ''}
+      ${s.body ? `<p class="body" style="font-size:46px;margin-top:36px">${rich(s.body)}</p>` : ''}
+    </div>`,
+    `<div class="halftone" style="right:0;top:150px;width:280px;height:280px"></div>${doodle.spark(70, 320, 84, C.yellow, 14)}`),
+  diary: (s, i, n) => chrome(s, i, n, `
+    <div style="margin:auto 0">
+      <div class="diary-paper" style="transform:rotate(-.7deg)"><div class="tape"></div>
+        <div class="day-stamp" style="font-size:44px">${esc(s.tab || 'DIARY')}</div>
+        <h1 style="font-family:'Baloo 2',Anton;font-weight:800;font-size:80px;margin:34px 0 24px;line-height:1.08">${rich(s.headline)}</h1>
+        <p class="diary-hand">${rich(s.body)}</p>
+        ${s.items ? `<div style="margin-top:36px">${s.items.map(it => `<div class="checkrow" style="box-shadow:6px 6px 0 ${C.ink}"><div class="box">✓</div><p style="font-size:42px">${rich(it)}</p></div>`).join('')}</div>` : ''}
+      </div>
+      ${s.speech ? `<div class="speech" style="margin-top:52px;transform:rotate(.8deg)"><span class="who">${esc(s.speechWho || 'MUMMY')}</span>${rich(s.speech)}</div>` : ''}
+    </div>`,
+    `${doodle.asterisk(905, 215, 120, C.accent2)}${doodle.arrow(790, 1115, 200, 8)}`),
+  comicCta: (s, i, n) => chrome(s, i, n, `
+    <div style="position:relative;z-index:3">
+      <div class="speech" style="transform:rotate(-1deg);text-align:center">
+        <span class="who">${esc(s.kicker || 'AB TUMHARI BAARI')}</span>
+        <span style="font-family:'Baloo 2',Anton;font-size:${s.headlinePx || 88}px;line-height:1.1;display:block">${rich(s.headline)}</span>
+      </div>
+      ${s.body ? `<div class="day-stamp" style="margin-top:52px;font-size:44px">${esc(s.body)}</div>` : ''}
+      ${s.question ? `<div class="speech" style="margin-top:64px;transform:rotate(.8deg)"><span class="who">${esc(s.questionWho || 'BATAO')}</span>${rich(s.question)}</div>` : ''}
+    </div>`,
+    `<img class="artbg" src="${artURI(s.art)}" style="object-position:${s.artPos || 'center 80%'}">
+     <div style="position:absolute;inset:0;background:linear-gradient(${C.cream}F0 0%,${C.cream}AA 36%,transparent 60%);z-index:1"></div>
+     ${s.marquee ? `<div class="marquee" style="bottom:118px">${esc(s.marquee)}</div>` : ''}`),
+
 };
 
 // ---- QA lint (spec level) ----
@@ -440,12 +556,21 @@ spec.slides.forEach((s, i) => {
   if (words > 85) issues.push(`slide ${i + 1}: ${words} words (dense)`);
   if (s.type === 'cover' && s.headline.replace(/\*\*/g, '').split(/\s+/).length > tokens.rules.hookWordsMax + 3)
     issues.push(`cover headline long: "${s.headline}"`);
-  if (['coverArt','hero','ctaArt'].includes(s.type) && !s.art) issues.push(`slide ${i + 1}: ${s.type} needs art`);
-  if (i === 0 && s.type === 'cover') issues.push('cover: v3 requires coverArt (full-bleed art), plain cover banned');
+  if (['coverArt','hero','ctaArt','caseCover','evidence','comicCover','comicDay','comicCta'].includes(s.type) && !s.art) issues.push(`slide ${i + 1}: ${s.type} needs art`);
+  if (i === 0 && s.type === 'cover' && (!spec.format || spec.format==='poster-listicle')) issues.push('cover: v3 requires coverArt (full-bleed art), plain cover banned');
   if (/comment\s+\w+\s+(to|for|and)/i.test(JSON.stringify(s))) issues.push(`slide ${i + 1}: comment-keyword bait banned`);
   if (i > 0 && s.type === spec.slides[i - 1].type && s.device && s.device === spec.slides[i - 1].device)
     issues.push(`slides ${i}/${i + 1}: same template+device repeated (rhythm rule)`);
 });
+
+// anti-sameness: format family required, skeleton must match format
+const FAMILIES = { 'case-file': ['caseCover','evidence','interrogation','verdict','darkStat'],
+  'comic-strip': ['comicCover','comicDay','diary','comicCta'],
+  'poster-listicle': ['coverArt','hero','window','darkStat','timeline','recap','ctaArt','list','comparison','stat','steps','cta'] };
+if (!spec.format) issues.push('spec.format missing (anti-sameness: declare format family)');
+else if (!FAMILIES[spec.format] && !(tokens.formats||[]).includes(spec.format)) issues.push(`unknown format ${spec.format}`);
+else if (FAMILIES[spec.format]) spec.slides.forEach((s,i)=>{ if(!FAMILIES[spec.format].includes(s.type)) issues.push(`slide ${i+1}: type ${s.type} not in ${spec.format} family (skeleton mismatch)`); });
+
 function lum(hex) { const c = [1, 3, 5].map(i => parseInt(hex.substr(i, 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; }
 const contrast = (a, b) => (Math.max(lum(a), lum(b)) + .05) / (Math.min(lum(a), lum(b)) + .05);
 for (const [fg, bg] of [[C.ink, C.cream], [C.inkSoft, C.paper], [C.cream, C.ink], [C.ink, C.yellow]])

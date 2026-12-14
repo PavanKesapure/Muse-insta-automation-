@@ -113,3 +113,7 @@ Shared trend scan, separate selection/scoring/scripts/storyboards/SEO;
 dedupe across both accounts + 30-day log, per-account logging and
 improvement loops. Scoring gate, hook rule, voices, timing, self-recheck
 (incl. differ checks), repo-sync unchanged.
+
+
+## ANTI-SAMENESS v5 (2026-12-14)
+Palette swap on same skeleton banned. Different FORMAT FAMILY per account per day, rotating (case-file, comic-strip, poster-listicle, visual-dictionary, split-screen, diary, before-after, timeline-story), never same format both accounts same day, never repeat own yesterday. Topic needs twist + visual metaphor; generic listicle titles banned. Creativity check in self-recheck: side-by-side must not look like recolors.
