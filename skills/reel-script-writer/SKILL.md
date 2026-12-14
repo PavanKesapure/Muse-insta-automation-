@@ -24,8 +24,7 @@ voice, or publish.
   stats, prices, benchmarks, dates. If a claim is not verified, cut it
   or label it clearly as theory/opinion in the script.
 - Hook must be honest: payoff delivers exactly what the hook promised.
-  No bait-and-switch, no engagement bait ("comment X", "follow for
-  part 2"), no copied hook wording from another creator.
+  No bait-and-switch, no fake engagement bait (empty "comment X" with nothing delivered, "follow for part 2") — genuine comment CTA required, see Comment CTA rule below, no copied hook wording from another creator.
 - One idea per reel. Two ideas = two reels.
 
 ## Structure (35-45s, ~90-115 spoken words per version)
@@ -44,7 +43,7 @@ WATCH, tuned to this channel:
 - **C — Cash the promise:** payoff lands before the last 3 seconds,
   in the hook's own terms (same number/object the hook sold).
 - **H — Hold the loop:** final line/visual flows back into frame 1
-  (same object/number returns), plus one real question CTA tied to
+  (same object/number returns), plus a COMMENT CTA (genuine question or useful keyword, see rule below) tied to
   the topic ("Tum pehle kya badloge — lecture, podcast ya meeting?").
   Never rote "like/follow karo".
 
@@ -78,7 +77,7 @@ WATCH, tuned to this channel:
 - [ ] Hook in first 2s, layered, honest, 3 variants written
 - [ ] Muted test: on-screen text alone tells the story
 - [ ] Payoff before last 3s, in hook's terms; loop ending
-- [ ] One real question CTA, zero engagement bait
+- [ ] Comment CTA present (genuine question or useful keyword with delivery), zero fake bait
 - [ ] Every claim in fact map; nothing invented
 - [ ] 35-45s estimated; sentences short; TTS-friendly
 
@@ -93,7 +92,7 @@ First-reel data showed ~half of viewers leaving within 3 seconds. Hook line must
 - After writing, SCORE both scripts with
   `~/workspace/tools/reels-system/SCRIPT_SCORING.md` (/100: hook 20,
   structure/open-loop 15, clarity 15, proof/numbers 15, audience
-  pain 15, CTA 10 no-bait, pace 5, caption-ability 5).
+  pain 15, CTA 10 (share+loop+follow+comment CTA), pace 5, caption-ability 5).
   >=80 proceed to voice/render; 65-79 revise weak criteria and
   rescore; <65 rewrite hook/structure. Record scores + one-line
   reasons + revision history in run folder `script_score.md`.
@@ -108,7 +107,7 @@ First-reel data showed ~half of viewers leaving within 3 seconds. Hook line must
 Roz kam se kam ek reel slot GitHub-repo pillar ka hota hai (dusra slot alag
 pillar). Repo script pattern: hook = result + free pehle 2s, problem, repo
 name reveal, 3 features proof visuals ke saath, honesty catch/limit beat,
-kiske liye hai, real-question CTA. Stars/license/features repo page se
+kiske liye hai, comment CTA (keyword REPO allowed jab link caption/first comment mein diya jaye). Stars/license/features repo page se
 verify karke hi likho — invent kabhi nahi. Detail:
 ~/workspace/tools/reels-system/reference_patterns.md
 
@@ -122,3 +121,6 @@ separate selection/scoring per account. Evening GitHub trending: both accounts,
 DIFFERENT repos. Each script scored >=80 (SCRIPT_SCORING.md), hook rule both,
 separate fact maps and keyword clusters. Dedupe across both accounts + 30-day
 log, logged per account.
+
+## Comment CTA rule
+COMMENT CTA (user rule 2026-12-14 18:52 IST, applies from 2026-12-15 morning run; do not disturb 2026-12-14 evening run): every reel ends with a comment CTA — end-card visual + spoken line. Two allowed forms, pick per topic: (A) genuine question viewers can actually answer (EN: 'Tell me in the comments — would you use this?' HI: 'Comment mein batao — tum ye use karoge?'); (B) useful keyword tied to real value (e.g. 'Comment REPO' / 'Comment mein REPO likho') ONLY when we actually deliver: repo/tool link in caption + own first comment, and keyword comments get a reply with the link (DM follow-first rule still applies if they DM). No fake promises, no bait-and-switch, no 'comment X for part 2', keyword must match the promised resource. Caption repeats the same comment CTA. Script CTA score (/10) now requires: share-trigger + loop + follow-reason + comment CTA; missing comment CTA caps CTA at 5/10.

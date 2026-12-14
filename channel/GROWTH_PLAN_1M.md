@@ -116,7 +116,7 @@ Third-party studies ke ranges, direction ke liye, guarantee nahi:
 
 ### Niche format learnings (apne reference study se)
 - itsflxkzy/adilet: dense metaphor machine, hook payoff <1.5s,
-  visual change ~0.6s, keyword-CTA funnel (hum bait nahi karenge —
+  visual change ~0.6s, keyword-CTA funnel (hum genuine comment CTA karenge, fake bait nahi —
   uski jagah share-trigger ending, neeche).
 - techstackbro: desi pain topics, proof screen + score stamp,
   honesty beat, recap card, double CTA. Median likes kam, lekin
@@ -242,7 +242,7 @@ NEW levers add karo:
    intro/"start here") — profile visit → follow conversion.
    Pin app se manual hai; checklist Pavan ko.
 5. **First comment (apna):** publish ke turant baad ek value-add
-   comment (extra tip/link context), bait nahi. Comment-reply
+   comment (extra tip/link context + keyword delivery), fake bait nahi. Comment-reply
    reels tab jab comments aane lagein.
 6. **Story polls:** din mein 1 story (poll/question) agle topic par —
    audience signal + profile activity. Halka rakho, reel slot
@@ -345,3 +345,6 @@ Decision rules:
 - Repo sync: plan ka summary Muse-insta-automation repo mein
   agle regular repo-sync ke saath jayega (secret-free hai); alag
   se push abhi nahi kiya taaki parallel runs se conflict na ho.
+
+## Comment CTA rule
+COMMENT CTA (user rule 2026-12-14 18:52 IST, applies from 2026-12-15 morning run; do not disturb 2026-12-14 evening run): every reel ends with a comment CTA — end-card visual + spoken line. Two allowed forms, pick per topic: (A) genuine question viewers can actually answer (EN: 'Tell me in the comments — would you use this?' HI: 'Comment mein batao — tum ye use karoge?'); (B) useful keyword tied to real value (e.g. 'Comment REPO' / 'Comment mein REPO likho') ONLY when we actually deliver: repo/tool link in caption + own first comment, and keyword comments get a reply with the link (DM follow-first rule still applies if they DM). No fake promises, no bait-and-switch, no 'comment X for part 2', keyword must match the promised resource. Caption repeats the same comment CTA. Script CTA score (/10) now requires: share-trigger + loop + follow-reason + comment CTA; missing comment CTA caps CTA at 5/10.

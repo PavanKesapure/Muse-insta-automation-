@@ -249,7 +249,7 @@ System: ~/workspace/tools/reels-system/carousel/ (tokens.json + render.mjs,
 ~/workspace/your_files/carousel_research/RESEARCH.md. Proof (2026-12-13,
 "5 prompt tricks", EN+HI 9 slides each, QA PASS):
 files/carousel-proof/. Rules: save/share/question CTA only, no
-comment-keyword bait; approval gate same as reels; topic dedupe shared.
+fake comment bait (genuine comment CTA required, see rule); approval gate same as reels; topic dedupe shared.
 Daily schedule NOT created yet — awaiting user proof review + slot choice.
 
 Carousel update 2026-12-13 22:36 IST (user): proof v2 PUBLISHED both
@@ -273,7 +273,7 @@ paper-reel @kagazparai, carousel paper-brand); hook rule for reels
 (payoff first 2s, pattern interrupt ~3s); voice correct (Chatterbox EN
 unchanged / Hindi v2, or noted Kokoro fallback); QA lint pass
 (dimensions, duration, audio levels, cover / carousel overflow+contrast);
-caption SEO + no engagement bait/comment-keyword; contact
+caption SEO + comment CTA present, no fake bait; contact
 sheet/frames visually checked; topic not duplicate (30-day log).
 Any check fails/uncertain: fix within slot and recheck, else HOLD publish
 and message user with reason — never publish failing content. Uncertain
@@ -341,7 +341,7 @@ week), verified on repo pages; either one trending repo deep-dive or 3-5
 trending repos rapid listicle, whichever fits 35-45s and scores higher. Each
 repo: nickname + verified star count + one-line result + visual proof card
 (repo-card mockup, star counter, UI/terminal visual). Hook = number/FREE/
-trending angle in first 2s, honesty catch, real-question CTA, no comment bait.
+trending angle in first 2s, honesty catch, comment CTA (genuine question/useful keyword with delivery), no fake bait.
 Never invent stars/license/activity. Dedupe vs same-day carousel repos and
 30-day topic log. Script scoring gate, asset density, hook rule, locked
 styles/voices and self-recheck auto-publish all still apply.
@@ -450,3 +450,6 @@ decline/report. Examples:
 
 ## REPO SYNC — STRENGTHENED RULE (user 2026-12-14 15:04 IST: "jo hamara GitHub repo hai usme bhi changes kiya karo, tumhare mein jo jo karte ho vo")
 EVERY system change syncs to the GitHub repo the SAME DAY — not only after publish. Covers: skills, schedules/cron bodies, design/carousel rules, script scoring, growth/SEO/profile systems, pipeline/render code, locked rules, channel plan, state logs — including changes made in main chat outside scheduled runs. Whoever makes the change syncs it (or hands it to the next run with a clear note). Secret-scan first (no passwords/tokens/OTPs/email/DOB/account IDs; generic placeholders; no media/models/node_modules). Push via GitHub connector snapshot, verify remote, report commit SHA or failure. Sync NEVER blocks/delays a publish; on failure retry next run/day and say so in the report.
+
+## Comment CTA rule
+COMMENT CTA (user rule 2026-12-14 18:52 IST, applies from 2026-12-15 morning run; do not disturb 2026-12-14 evening run): every reel ends with a comment CTA — end-card visual + spoken line. Two allowed forms, pick per topic: (A) genuine question viewers can actually answer (EN: 'Tell me in the comments — would you use this?' HI: 'Comment mein batao — tum ye use karoge?'); (B) useful keyword tied to real value (e.g. 'Comment REPO' / 'Comment mein REPO likho') ONLY when we actually deliver: repo/tool link in caption + own first comment, and keyword comments get a reply with the link (DM follow-first rule still applies if they DM). No fake promises, no bait-and-switch, no 'comment X for part 2', keyword must match the promised resource. Caption repeats the same comment CTA. Script CTA score (/10) now requires: share-trigger + loop + follow-reason + comment CTA; missing comment CTA caps CTA at 5/10.
