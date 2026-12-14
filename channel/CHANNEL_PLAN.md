@@ -369,3 +369,58 @@ Dedupe across both accounts + 30-day log, per-account logging, per-account
 improvement loops. Scoring gate, hook rule, locked voices, timing
 checkpoints, self-recheck (incl. topics/design differ checks) and repo-sync
 standing rule unchanged.
+
+## 1M REACH GOAL (user 2026-12-14 15:00 IST — "dono accounts ke reels
+## ki reach 1M plus honi chahiye, kese lane hai tum dekho")
+Full plan: ~/workspace/goals/1m-reel-reach-on-both-instagram-accounts/files/GROWTH_PLAN_1M.md
+Goal = 1M+ Viewers (unique, estimated) ek single reel par, dono
+accounts par alag-alag. Views (loops samet) goal metric NAHI hai.
+Top ranking signals (Mosseri): watch time, likes/reach, sends/reach
+(sends non-followers ke liye zyada). Baseline 14 Dec: 2-2 followers,
+shares/saves ~0 — sabse bada gap sends hai.
+Har reel mein ab ye do cheezein mandatory (script score CTA criterion
+ke andar check karo):
+1. SHARE-TRIGGER ENDING: last beat mein specific person ko bhejne ki
+   wajah ("ye us dost ko bhejo jo..."), bina engagement bait ke.
+2. LOOP ENDING: last line hook se jude taaki replay natural ho.
+Series: EN evening GitHub trending = "Free Repo" series; HI hafte
+mein 1 "Myth vs Sach" + free-tool angle. Winner rule: reel median se
+3x viewers kare to 7-10 din mein usi format ka part 2 (fresh topic).
+Sunday weekly summary mein dashboard table dono accounts: reels,
+median/max viewers, median avg-watch %, skip rate, sends/reach,
+saves/reach, likes/reach, follows, profile visits, followers —
+pichle hafte se compare. Decision rules: format 2x median ya
+sends/reach >1.5% = double-down; pillar 4 reels median ke 50% se
+neeche + sends ~0 = 2 hafte pause; skip >40% x2 = hook formula badlo;
+avg-watch <35% = script chhota/mid open-loop; sends/reach <0.3% =
+share-trigger revise. Hafte mein ek bada variable hi badlo.
+Trial Reels 200 followers par unlock honge (abhi nahi). Cross-post
+(Shorts/X) Phase 2 mein, abhi Instagram focus. Schedule/styles/
+voices locked waise hi — ye section unhe nahi badalta.
+
+## FOLLOWERS GOAL (user 2026-12-14 15:02 IST — "goal mein min 1k
+## plus follows a week", per account)
+Full detail: GROWTH_PLAN_1M.md "Followers goal" section.
+Bar = 1,000+ naye followers/week/account, lekin ramp phased hai
+(2 followers se shuru): wk1-2 target 50-200/wk, wk3-6 200-500,
+wk7-12 500-1,000, sustained 1K+/wk jab weekly viewers ~100K+
+stable (math: 0.3-1% follows/viewers par 1K follows = 100K-330K
+weekly viewers). Bought followers/follow-bait BANNED.
+Har reel script score CTA criterion mein ab teesri cheez bhi
+mandatory: FOLLOW-REASON end line (value-based, e.g. "roz 2 free
+AI tools, 40 second mein — kal phir milega"), share-trigger +
+loop ke saath. Series reels par number ("Free Repo #N") + agle
+part ka specific vaada. Caption first 2 lines: series + follow
+reason. Apna first comment: extra tip + agla topic teaser.
+Har comment ka reply 24h mein; roz 1 story (poll/teaser/best
+reel reshare). Profile funnel: pinned intro + best reel + best
+carousel, 5 highlights logo-palette covers (pin/highlight app se
+manual, checklist user ko).
+Sunday dashboard followers block mandatory: naye followers vs
+phased target vs 1,000 bar, follows/viewers % median+best,
+profile visits, visits→follows conversion %. Diagnosis:
+follows/viewers <0.3% = conversion fix (funnel/end-card);
+conversion >0.5% lekin viewers kam = reach fix (hook/sends).
+
+## REPO SYNC — STRENGTHENED RULE (user 2026-12-14 15:04 IST: "jo hamara GitHub repo hai usme bhi changes kiya karo, tumhare mein jo jo karte ho vo")
+EVERY system change syncs to the GitHub repo the SAME DAY — not only after publish. Covers: skills, schedules/cron bodies, design/carousel rules, script scoring, growth/SEO/profile systems, pipeline/render code, locked rules, channel plan, state logs — including changes made in main chat outside scheduled runs. Whoever makes the change syncs it (or hands it to the next run with a clear note). Secret-scan first (no passwords/tokens/OTPs/email/DOB/account IDs; generic placeholders; no media/models/node_modules). Push via GitHub connector snapshot, verify remote, report commit SHA or failure. Sync NEVER blocks/delays a publish; on failure retry next run/day and say so in the report.

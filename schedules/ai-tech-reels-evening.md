@@ -1,3 +1,21 @@
+---
+id: ai-tech-reels-evening
+title: AI tech reels — shaam dono account (5 PM research, 7 PM publish)
+enabled: true
+owner: goal:ai-tech-instagram-reels-channel
+mode: task
+schedule:
+  kind: daily
+  timezone: Asia/Kolkata
+  time: 17:00:00
+timeout_secs: 7200
+delivery:
+  - chat_id: 0de02839-aea9-497d-976f-8f703156e566
+metadata:
+  tags: [cron:exact-time]
+  originating_chat_context_json: '{"chat_id":"0de02839-aea9-497d-976f-8f703156e566","origin_provider":"main","chat_kind":"direct","event_kind":"message","require_mention":false,"device_id":"e339b5a5-413e-4973-833f-849075a15c2e"}'
+  presentation_locale: en-US
+---
 Daily evening AI/tech Instagram reels for BOTH accounts, DIFFERENT topic per account (alag topics, alag design — user rule 2026-12-14 14:11 IST); GitHub trending format both accounts, different repos. LOCKED style mapping (user correction 2026-12-13): English @aionpaper.daily = papercut-explainer style; Hinglish @kagazparai = paper-reel style (box mascot, stamps, word-by-word paper captions). Opus kinetic is NOT to be used for these accounts. Read first: ~/workspace/goals/ai-tech-instagram-reels-channel/files/CHANNEL_PLAN.md, ~/workspace/tools/reels-system/README.md, ~/workspace/tools/reels-system/SCRIPT_SCORING.md, ~/workspace/tools/reels-system/reference_patterns.md, ~/workspace/custom-skills/papercut-explainer/SKILL.md, ~/workspace/custom-skills/paper-reel/SKILL.md, and the three agent skills ~/workspace/custom-skills/reel-script-writer/SKILL.md, ~/workspace/custom-skills/reel-storyboard/SKILL.md, ~/workspace/custom-skills/reel-seo/SKILL.md. Use the pipeline CLI at ~/workspace/tools/reels-system/pipeline.py for state, scoring, validation, QA, caption and publishing.
 
 Steps, starting 17:00 Asia/Kolkata, publish target 19:00:
@@ -30,3 +48,9 @@ ART STACK (no Antigravity dependency) — set up 2026-12-14, Antigravity quota e
 - Local SVG library ~/workspace/tools/reels-system/art/svg/ (mascot poses wave/point/celebrate/think, props, scenes; regenerate via ~/workspace/tools/reels-system/art/make_svg_library.py; carousel renderer supports .svg art) for mascot strips, badges, scene backdrops — zero quota, zero wait.
 - CSS devices (window/terminal/chat/meter/timeline/mockups) + Pillow padding/compositing/texture. Art bank ~/workspace/tools/reels-system/art/bank/ fallback only, different crop each time, never other account's art. Plain cover still BANNED.
 - Antigravity OPTIONAL only when quota returns — never block, never wait, never retry-loop on it. Fallback chain: Muse hero art -> SVG scene + mascot -> art bank crop. Full doc: ~/workspace/tools/reels-system/art/README.md. Report image-asset source per account (Muse native / SVG / bank / Antigravity only if actually used).
+
+## GROWTH GOALS (user 2026-12-14: 1M+ reach + min 1K follows/week, per account)
+Full plan: channel/GROWTH_PLAN_1M.md. Goal metric = 1M+ unique Viewers on ONE reel per account (not loop-inflated views). Top signals: watch time, likes/reach, sends/reach. Every reel/carousel script score CTA criterion MUST include: (1) SHARE-TRIGGER ending (specific person to send to, no bait), (2) LOOP ending (last line connects to hook), (3) FOLLOW-REASON end line (value-based, e.g. "roz 2 free AI tools, 40 second mein"). Series numbering + next-part promise; caption first 2 lines series+follow reason; own first comment = extra tip + next topic teaser. Reply every comment within 24h; 1 story/day (poll/teaser/reshare). Winner rule: reel 3x median viewers -> part 2 in 7-10 days. Sunday dashboard: median/max viewers, watch %, skip, sends/reach, saves/reach, follows, profile visits, new followers vs phased target vs 1,000/week bar (ramp: wk1-2 50-200, wk3-6 200-500, wk7-12 500-1,000, sustained 1K+ at ~100K+ weekly viewers). Decision rules in growth plan. Bought followers/follow-bait/comment bait BANNED.
+
+## REPO SYNC — STRENGTHENED RULE (user 2026-12-14 15:04 IST: "jo hamara GitHub repo hai usme bhi changes kiya karo, tumhare mein jo jo karte ho vo")
+EVERY system change syncs to the GitHub repo the SAME DAY — not only after publish. Covers: skills, schedules/cron bodies, design/carousel rules, script scoring, growth/SEO/profile systems, pipeline/render code, locked rules, channel plan, state logs — including changes made in main chat outside scheduled runs. Whoever makes the change syncs it (or hands it to the next run with a clear note). Secret-scan first (no passwords/tokens/OTPs/email/DOB/account IDs; generic placeholders; no media/models/node_modules). Push via GitHub connector snapshot, verify remote, report commit SHA or failure. Sync NEVER blocks/delays a publish; on failure retry next run/day and say so in the report.

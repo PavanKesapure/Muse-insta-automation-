@@ -156,3 +156,11 @@ improvement-loop changes, skill/rule/schedule/pipeline/design changes, and
 the state logs — is synced back to this repo after publishing (secret-scan,
 commit, push, verify). Repo sync never blocks a publish; failures are
 reported and retried next run. See LOCKED_RULES.md "Repo sync".
+
+## Growth + profile systems (2026-12-14)
+- `channel/GROWTH_PLAN_1M.md` — 1M+ unique-viewer reach goal + 1K followers/week system, share-trigger/loop/follow-reason endings, Sunday dashboard + decision rules.
+- `channel/PROFILE_SEO.md` — profile SEO/logo system (name-field keywords, bio formula, sister-account links, highlights/pinned plan).
+- `reels-system/SCRIPT_SCORING_AVATAR.md` — avatar-reel script scoring gate (reels gate: `reels-system/SCRIPT_SCORING.md`).
+
+## REPO SYNC — STRENGTHENED RULE (user 2026-12-14 15:04 IST: "jo hamara GitHub repo hai usme bhi changes kiya karo, tumhare mein jo jo karte ho vo")
+EVERY system change syncs to the GitHub repo the SAME DAY — not only after publish. Covers: skills, schedules/cron bodies, design/carousel rules, script scoring, growth/SEO/profile systems, pipeline/render code, locked rules, channel plan, state logs — including changes made in main chat outside scheduled runs. Whoever makes the change syncs it (or hands it to the next run with a clear note). Secret-scan first (no passwords/tokens/OTPs/email/DOB/account IDs; generic placeholders; no media/models/node_modules). Push via GitHub connector snapshot, verify remote, report commit SHA or failure. Sync NEVER blocks/delays a publish; on failure retry next run/day and say so in the report.
