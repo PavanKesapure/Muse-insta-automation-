@@ -332,3 +332,17 @@ trending angle in first 2s, honesty catch, real-question CTA, no comment bait.
 Never invent stars/license/activity. Dedupe vs same-day carousel repos and
 30-day topic log. Script scoring gate, asset density, hook rule, locked
 styles/voices and self-recheck auto-publish all still apply.
+
+## Repo sync — standing rule (user 2026-12-14 13:43 IST)
+"Jese jese improvement karte ho vase vase GitHub par bhi improvement karte
+raha na." After every run's daily improvement and after ANY system change
+(skill, rule, schedule, pipeline, design), sync the changed files + state
+logs (topic/performance/improvement) to the GitHub repo
+https://github.com/PavanKesapure/Muse-insta-automation- (local copy
+~/workspace/projects/claude-insta-automation/): copy into repo layout,
+secret-scan (no passwords/tokens/OTP/email/DOB/account IDs, no media or
+models), commit with a clear message, push via GitHub connector snapshot
+push, verify remote. Repo sync happens AFTER publishing and must never
+block or delay a publish; if push fails, note it in the run report and
+retry next run. Include the repo-sync result (commit SHA or failure) in
+every run report.

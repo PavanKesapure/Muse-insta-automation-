@@ -87,3 +87,13 @@ in improvement log, Sunday weekly summary. One variable at a time.
 No passwords/OTP/API keys in chat or repo; secure entry flow only.
 Avoid scrapers/unofficial uploaders (ban risk). Publish via Instagram
 connector only.
+
+## Repo sync (standing rule, user 2026-12-14)
+As improvements happen, the GitHub repo is updated too. After each run's
+daily improvement and after any system change (skill, rule, schedule,
+pipeline, design), sync changed files + state logs
+(topic/performance/improvement) into this repo: secret-scan first (no
+passwords/tokens/OTP/email/DOB/account IDs; no media/models), clear commit
+message, push, verify remote. Sync AFTER publishing; never block or delay
+a publish for repo sync. Push failure: note in run report, retry next run.
+Report the commit SHA (or failure) in every run report.

@@ -141,3 +141,10 @@ gitignored — download models from the sources above.
 
 License: MIT (see [LICENSE](LICENSE)); third-party notes in
 [ATTRIBUTIONS.md](ATTRIBUTIONS.md).
+
+## Keeping this repo current
+Standing rule (2026-12-14): every improvement to the live system — daily
+improvement-loop changes, skill/rule/schedule/pipeline/design changes, and
+the state logs — is synced back to this repo after publishing (secret-scan,
+commit, push, verify). Repo sync never blocks a publish; failures are
+reported and retried next run. See LOCKED_RULES.md "Repo sync".
