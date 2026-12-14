@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Paper-brand carousel renderer v3 (full-bleed AI art, mascot, dark-drama, poster type): spec JSON -> 1080x1350 PNG slides + QA lint + contact sheet.
+// Paper-brand carousel renderer v4 (poster typography, pillar palettes, gradient mesh, duotone art) (full-bleed AI art, mascot, dark-drama, poster type): spec JSON -> 1080x1350 PNG slides + QA lint + contact sheet.
 // Architecture informed by MIT agent skills dean9703111/ig-card-generator (DSL + lint gate
 // + contact sheet + cover A/B) and idrsdev/instagram-carousel-generator (design-token JSON
 // -> HTML -> PNG). Creativity layer (v2) informed by MIT design skills Dragoon0x/taste-skills
@@ -14,7 +14,9 @@ import { execFileSync } from 'child_process';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const tokens = JSON.parse(readFileSync(join(here, 'tokens.json'), 'utf8'));
-const C = tokens.colors;
+const spec0 = JSON.parse(readFileSync(process.argv[process.argv.indexOf('--spec') + 1], 'utf8'));
+const PAL = (tokens.palettes && tokens.palettes[spec0.palette]) || {};
+const C = { ...tokens.colors, ...PAL }; C.tape = C.yellow + '8C';
 const FONT_DIR = resolve(here, '../../assets/fonts');
 
 const args = process.argv.slice(2);
@@ -29,7 +31,9 @@ const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').re
 const rich = s => esc(s)
   .replace(/\*\*(.+?)\*\*/g, '<mark>$1</mark>')
   .replace(/__(.+?)__/g, '<span class="circled">$1</span>')
-  .replace(/~~(.+?)~~/g, '<span class="strike">$1</span>');
+  .replace(/~~(.+?)~~/g, '<span class="strike">$1</span>')
+  .replace(/\^\^(.+?)\^\^/g, '<span class="outline-word">$1</span>')
+  .replace(/\^(.+?)\^/g, '<span class="script-word">$1</span>');
 
 function chromePath() {
   const base = join(process.env.HOME, '.cache/puppeteer/chrome-headless-shell');
@@ -65,9 +69,24 @@ const css = `
 @font-face{font-family:Bebas;src:url(data:font/ttf;base64,${fontB64('BebasNeue-Regular.ttf')})}
 @font-face{font-family:Archivo;src:url(data:font/ttf;base64,${fontB64('Archivo.ttf')})}
 @font-face{font-family:'Noto Sans Devanagari';src:url(data:font/ttf;base64,${fontB64('NotoSansDevanagari.ttf')})}
+@font-face{font-family:'Archivo Black';src:url(data:font/ttf;base64,${fontB64('ArchivoBlack-Regular.ttf')})}
+@font-face{font-family:Caveat;src:url(data:font/ttf;base64,${fontB64('Caveat.ttf')});font-weight:400 700}
+@font-face{font-family:'Space Grotesk';src:url(data:font/ttf;base64,${fontB64('SpaceGrotesk.ttf')});font-weight:300 700}
+@font-face{font-family:'Baloo 2';src:url(data:font/ttf;base64,${fontB64('Baloo2.ttf')});font-weight:400 800}
+@font-face{font-family:Hind;src:url(data:font/ttf;base64,${fontB64('Hind-Regular.ttf')});font-weight:400}
+@font-face{font-family:Hind;src:url(data:font/ttf;base64,${fontB64('Hind-SemiBold.ttf')});font-weight:600}
+@font-face{font-family:Hind;src:url(data:font/ttf;base64,${fontB64('Hind-Bold.ttf')});font-weight:700}
+@font-face{font-family:Fraunces;src:url(data:font/ttf;base64,${fontB64('Fraunces.ttf')})}
+.script-word{font-family:Caveat,'Baloo 2',cursive;font-weight:700;text-transform:none;letter-spacing:0;color:${C.stampRed};font-size:1.38em;line-height:.8;display:inline-block;transform:rotate(-3deg)}
+.outline-word{color:transparent;-webkit-text-stroke:3px ${C.ink};text-shadow:none}
+.poster-frame{position:absolute;inset:18px;border:5px solid ${C.ink};z-index:5;pointer-events:none}
+.poster-frame::after{content:'';position:absolute;inset:7px;border:2px solid ${C.ink}66}
+.grain{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:.16;mix-blend-mode:multiply;background-image:radial-gradient(${C.ink} 1px,transparent 1.2px);background-size:7px 7px}
+.index-rail{position:absolute;right:27px;top:50%;transform:translateY(-50%) rotate(90deg);transform-origin:center;font-family:Bebas;font-size:26px;letter-spacing:5px;color:${C.inkSoft};z-index:5;white-space:nowrap}
 *{margin:0;padding:0;box-sizing:border-box}
 body{width:1080px;height:1350px;background:${C.cream};color:${C.ink};
- font-family:Archivo,'Noto Sans Devanagari',sans-serif;overflow:hidden;position:relative}
+ font-family:'Space Grotesk',Hind,'Noto Sans Devanagari',sans-serif;overflow:hidden;position:relative;
+ background-image:radial-gradient(circle at 12% 8%,${(C.mesh||[])[0]||C.yellow}3D 0 340px,transparent 420px),radial-gradient(circle at 92% 22%,${(C.mesh||[])[1]||C.stampRed}30 0 300px,transparent 400px),radial-gradient(circle at 78% 96%,${(C.mesh||[])[2]||C.accent2||C.yellow}2B 0 360px,transparent 460px)}
 body::before{content:'';position:absolute;inset:0;opacity:.45;z-index:0;
  background-image:radial-gradient(${C.ink}26 1.3px,transparent 1.4px);background-size:26px 26px}
 body::after{content:'';position:absolute;inset:0;z-index:0;opacity:.55;
@@ -107,7 +126,7 @@ body::after{content:'';position:absolute;inset:0;z-index:0;opacity:.55;
  box-shadow:5px 5px 0 ${C.ink}}
 .tab{display:inline-block;background:${C.stampRed};color:#fff;font-family:Bebas;font-size:36px;
  letter-spacing:3px;padding:6px 22px;transform:rotate(-2deg);border:3px solid ${C.ink};box-shadow:5px 5px 0 ${C.ink}}
-h1{font-family:Anton,'Noto Sans Devanagari',sans-serif;font-weight:400;line-height:1.03;text-transform:uppercase}
+h1{font-family:Anton,'Baloo 2','Noto Sans Devanagari',sans-serif;letter-spacing:.2px;font-weight:400;line-height:1.03;text-transform:uppercase}
 mark{background:linear-gradient(transparent 52%,${C.yellow} 52%);color:inherit;padding:0 6px}
 .circled{position:relative;padding:0 10px;white-space:nowrap}
 .circled::after{content:'';position:absolute;inset:-6px -4px;border:6px solid ${C.stampRed};
@@ -115,10 +134,10 @@ mark{background:linear-gradient(transparent 52%,${C.yellow} 52%);color:inherit;p
 .strike{position:relative;color:${C.inkSoft}}
 .strike::after{content:'';position:absolute;left:-4px;right:-4px;top:52%;height:8px;
  background:${C.stampRed};transform:rotate(-3deg);border-radius:4px}
-.body{font-size:45px;line-height:1.42;color:${C.inkSoft};font-weight:500}
+.body{font-size:46px;line-height:1.4;letter-spacing:.1px;color:${C.inkSoft};font-weight:500}
 .body b{color:${C.ink}}
 .nickname{font-family:Bebas;font-size:40px;letter-spacing:3px;color:${C.stampRed};text-transform:uppercase}
-.num{font-family:Anton;font-size:235px;line-height:.88;color:${C.yellow};
+.num{font-family:'Archivo Black',Anton;font-size:235px;line-height:.88;color:${C.yellow};
  -webkit-text-stroke:6px ${C.ink};text-shadow:10px 10px 0 ${C.ink}}
 .stamp{display:inline-block;border:5px solid ${C.stampRed};color:${C.stampRed};font-family:Anton;
  font-size:42px;padding:10px 30px;transform:rotate(-4deg);letter-spacing:2px;border-radius:8px;
@@ -171,13 +190,13 @@ mark{background:linear-gradient(transparent 52%,${C.yellow} 52%);color:inherit;p
  font-family:Bebas;font-size:40px;letter-spacing:4px;padding:12px 0;transform:rotate(-1.6deg);z-index:3;
  white-space:nowrap;overflow:hidden}
 /* ---- v3: full-bleed art, poster type, dark drama, mockups ---- */
-.artbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.artbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;filter:saturate(1.15) contrast(1.05)}
 .artbg.pos-top{object-position:center 18%}.artbg.pos-bottom{object-position:center 82%}
 .scrim-top{position:absolute;left:0;right:0;top:0;height:56%;z-index:1;
  background:linear-gradient(${C.cream}F2 0%,${C.cream}D9 55%,transparent 100%)}
 .scrim-bottom{position:absolute;left:0;right:0;bottom:0;height:52%;z-index:1;
  background:linear-gradient(transparent 0%,${C.ink}CC 62%,${C.ink}F2 100%)}
-.poster{font-family:Anton,'Noto Sans Devanagari',sans-serif;text-transform:uppercase;line-height:.98;
+.poster{font-family:Anton,'Baloo 2','Noto Sans Devanagari',sans-serif;text-transform:uppercase;line-height:.98;
  letter-spacing:.5px;text-shadow:6px 6px 0 ${C.yellow}}
 .poster .hl{color:${C.stampRed};text-shadow:6px 6px 0 ${C.ink}}
 .poster-light{color:${C.cream};text-shadow:7px 7px 0 ${C.stampRed}}
@@ -185,7 +204,8 @@ mark{background:linear-gradient(transparent 52%,${C.yellow} 52%);color:inherit;p
  font-family:Bebas;font-size:44px;letter-spacing:3px;padding:10px 30px;border:4px solid ${C.ink};
  box-shadow:7px 7px 0 ${C.stampRed};transform:rotate(-1.5deg)}
 .artstrip{position:relative;border:5px solid ${C.ink};box-shadow:14px 14px 0 ${C.ink};overflow:hidden;background:${C.paper}}
-.artstrip img{width:100%;height:100%;object-fit:cover;display:block}
+.artstrip img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.18) contrast(1.06)}
+.artstrip::after{content:'';position:absolute;inset:0;background:linear-gradient(160deg,${C.accent2||C.yellow}2E,transparent 45%,${C.stampRed}26);mix-blend-mode:multiply;pointer-events:none}
 .artstrip .tape{z-index:6}
 .window{background:${C.paper};border:5px solid ${C.ink};box-shadow:16px 16px 0 ${C.ink};overflow:hidden}
 .window .bar{background:${C.ink};color:${C.cream};display:flex;align-items:center;gap:14px;
@@ -196,11 +216,11 @@ mark{background:linear-gradient(transparent 52%,${C.yellow} 52%);color:inherit;p
  line-height:1.5;padding:32px 36px;border:5px solid ${C.ink};box-shadow:14px 14px 0 ${C.stampRed}}
 .terminal .prompt{color:${C.yellow}}
 .timeline{position:relative;margin-left:44px;padding-left:64px;border-left:7px dashed ${C.ink}}
-.timeline .tev{position:relative;margin-bottom:32px}
+.timeline .tev{position:relative;margin-bottom:24px}
 .timeline .tev::before{content:'';position:absolute;left:-97px;top:6px;width:52px;height:52px;border-radius:50%;
  background:${C.yellow};border:5px solid ${C.ink};box-shadow:5px 5px 0 ${C.stampRed}}
-.timeline .tev h3{font-family:Anton;font-size:54px;text-transform:uppercase}
-.timeline .tev p{font-size:42px;color:${C.inkSoft};line-height:1.38}
+.timeline .tev h3{font-family:Anton,'Baloo 2';font-size:50px;text-transform:uppercase}
+.timeline .tev p{font-size:40px;color:${C.inkSoft};line-height:1.38}
 .darkslide{background:${C.ink};color:${C.cream}}
 .pricetag{display:inline-block;background:${C.stampRed};color:#fff;font-family:Anton;font-size:52px;
  padding:14px 36px;transform:rotate(-3deg);border:4px solid ${C.ink};box-shadow:8px 8px 0 ${C.ink};
@@ -216,7 +236,7 @@ function chrome(s, i, n, inner, decor = '') {
   const dots = Array.from({ length: n }, (_, k) => `<div class="dot${k === i ? ' on' : ''}"></div>`).join('');
   const pct = Math.round(((i + 1) / n) * 100);
   return `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body>
-  ${decor}
+  ${decor}<div class="grain"></div><div class="poster-frame"></div><div class="index-rail">${esc(spec.palette||'PAPER BRAND')} ✂ ${i+1} — ${n}</div>
   <div class="frame">
     <div class="progress"><i style="width:${pct}%"></i></div>
     <div class="top"><div class="handle">${esc(spec.handle)}</div><div class="count">${i + 1} / ${n}</div></div>

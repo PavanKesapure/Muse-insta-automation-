@@ -173,3 +173,33 @@ V3 rules (renderer tokens v3, QA lint enforces plain cover ban):
    bank, never publish plain cover.
 Proof v3: goal files/carousel-proof-v3/ (EN+HI, QA PASS, user review pending
 before first v3 publish; daily schedule uses v3 from 2026-12-15).
+
+## Design system v4 (user feedback 2026-12-14: "fonts and colors mai aur improvement, creativity as professional Canva designer and poster designer")
+Informed by MIT design skills ArnavPuri/designskills (poster-design/social-media-graphic: composition, type hierarchy, safe zones), yanliudesign/mono-color-skill (one/two-ink editorial, duotone, halftone, active negative space, 5-12x type scale jump, ≤3 type voices), howardz27/poster-generator-skill (visual grammar cards, hierarchy extraction, decorative restraint).
+
+Typography (all OFL, google/fonts; setup.sh downloads):
+- Display: Anton (condensed poster) + Archivo Black (giant numerals/names)
+- Body/UI: Space Grotesk (tech grotesk) / Archivo alt; Label: Bebas Neue
+- Script accent: Caveat via `^word^` (max 1 per slide, human marker note)
+- Serif accent: Fraunces (editorial pull-quotes); Outline type: `^^word^^`
+- Devanagari: Baloo 2 display (bold rounded, matches Anton energy) + Hind body
+  (Indian Type Foundry), Noto Sans Devanagari fallback.
+- Scale: cover 148 / poster 104 / headline 88 / body 46 / label 36;
+  5-12x jump cover vs body; max 3 type voices per slide; tight leading
+  (.98-1.03 display, 1.4 body), letter-spacing labels 2-3px.
+
+Color: pillar palettes in tokens.json `palettes` (spec `palette` field),
+never same cream/yellow daily, never same palette two days running:
+paper-classic (brand), cobalt-pop (GitHub/repos: cobalt+signal red two-ink),
+mint-money (money/jobs), aubergine-ai (AI concepts), terracotta-myth
+(myth/history), safety-gadget (gadgets/news), rose-student (students/prompts).
+Each: substrate, ink, accent, signal, accent2, gradient-mesh trio.
+Contrast QA ≥4.5 enforced. Paper identity thread stays: torn edge, tape,
+mascot, ink outlines, stamp badges.
+
+Composition: double poster frame + grain + side index rail on every slide,
+gradient-mesh background, duotone-tinted art strips, focal point top-third
+on covers, sticker/badge at rule-of-thirds intersection, negative space
+controlled (fill frame, no dead bottom), dark/light rhythm (one dark slide).
+Proof v4: goal files/carousel-proof-v4/ (cobalt-pop, QA PASS both, user
+review pending; daily uses v4 from next run).
