@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Paper-brand carousel renderer v2: spec JSON -> 1080x1350 PNG slides + QA lint + contact sheet.
+// Paper-brand carousel renderer v3 (full-bleed AI art, mascot, dark-drama, poster type): spec JSON -> 1080x1350 PNG slides + QA lint + contact sheet.
 // Architecture informed by MIT agent skills dean9703111/ig-card-generator (DSL + lint gate
 // + contact sheet + cover A/B) and idrsdev/instagram-carousel-generator (design-token JSON
 // -> HTML -> PNG). Creativity layer (v2) informed by MIT design skills Dragoon0x/taste-skills
@@ -15,14 +15,7 @@ import { execFileSync } from 'child_process';
 const here = dirname(fileURLToPath(import.meta.url));
 const tokens = JSON.parse(readFileSync(join(here, 'tokens.json'), 'utf8'));
 const C = tokens.colors;
-// Fonts: setup.sh downloads OFL fonts to ~/workspace/tools/assets/fonts/
-// (Anton, Bebas Neue, Archivo, Noto Sans Devanagari). Override with
-// CAROUSEL_FONT_DIR. Installed layout: tools/reels-system/carousel/render.mjs
-// -> ../../assets/fonts = tools/assets/fonts. Repo layout fallback: ./fonts.
-const FONT_DIR = [process.env.CAROUSEL_FONT_DIR,
-  resolve(here, '../../assets/fonts'), resolve(here, 'fonts')]
-  .find(d => d && existsSync(join(d, 'Anton-Regular.ttf')))
-  || resolve(here, '../../assets/fonts');
+const FONT_DIR = resolve(here, '../../assets/fonts');
 
 const args = process.argv.slice(2);
 const specPath = args[args.indexOf('--spec') + 1];
@@ -44,7 +37,7 @@ function chromePath() {
     const p = join(base, v, 'chrome-headless-shell-linux64/chrome-headless-shell');
     if (existsSync(p)) return p;
   }
-  throw new Error('chrome-headless-shell not found under ~/.cache/puppeteer — run setup.sh (npx @puppeteer/browsers install chrome-headless-shell@stable)');
+  throw new Error('chrome-headless-shell not found');
 }
 async function loadPlaywright() {
   try { return (await import('playwright-core')).chromium; }
@@ -61,6 +54,12 @@ const doodle = {
 };
 
 const fontB64 = f => readFileSync(join(FONT_DIR, f)).toString('base64');
+const specDir = dirname(resolve(specPath));
+const artCache = {};
+const artURI = (rel) => { if (!rel) return ''; if (!artCache[rel]) {
+  const fp = resolve(specDir, rel); const ext = fp.split('.').pop().toLowerCase();
+  const mime = ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : 'image/jpeg';
+  artCache[rel] = `data:${mime};base64,` + readFileSync(fp).toString('base64'); } return artCache[rel]; };
 const css = `
 @font-face{font-family:Anton;src:url(data:font/ttf;base64,${fontB64('Anton-Regular.ttf')})}
 @font-face{font-family:Bebas;src:url(data:font/ttf;base64,${fontB64('BebasNeue-Regular.ttf')})}
@@ -163,7 +162,7 @@ mark{background:linear-gradient(transparent 52%,${C.yellow} 52%);color:inherit;p
  display:flex;align-items:center;justify-content:center;flex:none;transform:rotate(-3deg);box-shadow:8px 8px 0 ${C.stampRed}}
 .bigstat{font-family:Anton;font-size:320px;line-height:.95;color:${C.stampRed};text-shadow:12px 12px 0 ${C.ink}}
 .checkrow{display:flex;gap:26px;align-items:center;background:${C.paper};border:4px solid ${C.ink};
- padding:24px 30px;margin-bottom:24px;box-shadow:8px 8px 0 ${C.ink}}
+ padding:17px 28px;margin-bottom:17px;box-shadow:8px 8px 0 ${C.ink}}
 .checkrow .box{width:58px;height:58px;border:5px solid ${C.ink};flex:none;display:flex;align-items:center;
  justify-content:center;font-family:Anton;font-size:44px;color:${C.stampRed};background:#FFF3C4;transform:rotate(-3deg)}
 .checkrow p{font-size:46px;font-weight:700;color:${C.ink}}
@@ -171,6 +170,42 @@ mark{background:linear-gradient(transparent 52%,${C.yellow} 52%);color:inherit;p
 .marquee{position:absolute;left:-20px;right:-20px;background:${C.ink};color:${C.yellow};
  font-family:Bebas;font-size:40px;letter-spacing:4px;padding:12px 0;transform:rotate(-1.6deg);z-index:3;
  white-space:nowrap;overflow:hidden}
+/* ---- v3: full-bleed art, poster type, dark drama, mockups ---- */
+.artbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.artbg.pos-top{object-position:center 18%}.artbg.pos-bottom{object-position:center 82%}
+.scrim-top{position:absolute;left:0;right:0;top:0;height:56%;z-index:1;
+ background:linear-gradient(${C.cream}F2 0%,${C.cream}D9 55%,transparent 100%)}
+.scrim-bottom{position:absolute;left:0;right:0;bottom:0;height:52%;z-index:1;
+ background:linear-gradient(transparent 0%,${C.ink}CC 62%,${C.ink}F2 100%)}
+.poster{font-family:Anton,'Noto Sans Devanagari',sans-serif;text-transform:uppercase;line-height:.98;
+ letter-spacing:.5px;text-shadow:6px 6px 0 ${C.yellow}}
+.poster .hl{color:${C.stampRed};text-shadow:6px 6px 0 ${C.ink}}
+.poster-light{color:${C.cream};text-shadow:7px 7px 0 ${C.stampRed}}
+.starpill{display:inline-flex;align-items:center;gap:14px;background:${C.ink};color:${C.yellow};
+ font-family:Bebas;font-size:44px;letter-spacing:3px;padding:10px 30px;border:4px solid ${C.ink};
+ box-shadow:7px 7px 0 ${C.stampRed};transform:rotate(-1.5deg)}
+.artstrip{position:relative;border:5px solid ${C.ink};box-shadow:14px 14px 0 ${C.ink};overflow:hidden;background:${C.paper}}
+.artstrip img{width:100%;height:100%;object-fit:cover;display:block}
+.artstrip .tape{z-index:6}
+.window{background:${C.paper};border:5px solid ${C.ink};box-shadow:16px 16px 0 ${C.ink};overflow:hidden}
+.window .bar{background:${C.ink};color:${C.cream};display:flex;align-items:center;gap:14px;
+ padding:16px 24px;font-family:Bebas;font-size:34px;letter-spacing:2px}
+.window .bar .wdot{width:22px;height:22px;border-radius:50%;border:3px solid ${C.cream}}
+.window .winbody{padding:36px 40px}
+.terminal{background:${C.ink};color:#B8F7C1;font-family:'Courier New',monospace;font-size:38px;
+ line-height:1.5;padding:32px 36px;border:5px solid ${C.ink};box-shadow:14px 14px 0 ${C.stampRed}}
+.terminal .prompt{color:${C.yellow}}
+.timeline{position:relative;margin-left:44px;padding-left:64px;border-left:7px dashed ${C.ink}}
+.timeline .tev{position:relative;margin-bottom:32px}
+.timeline .tev::before{content:'';position:absolute;left:-97px;top:6px;width:52px;height:52px;border-radius:50%;
+ background:${C.yellow};border:5px solid ${C.ink};box-shadow:5px 5px 0 ${C.stampRed}}
+.timeline .tev h3{font-family:Anton;font-size:54px;text-transform:uppercase}
+.timeline .tev p{font-size:42px;color:${C.inkSoft};line-height:1.38}
+.darkslide{background:${C.ink};color:${C.cream}}
+.pricetag{display:inline-block;background:${C.stampRed};color:#fff;font-family:Anton;font-size:52px;
+ padding:14px 36px;transform:rotate(-3deg);border:4px solid ${C.ink};box-shadow:8px 8px 0 ${C.ink};
+ clip-path:polygon(0 0,92% 0,100% 50%,92% 100%,0 100%)}
+.mascot-strip{width:100%;border:5px solid ${C.ink};box-shadow:12px 12px 0 ${C.ink};display:block}
 `;
 
 const badge = (text, x, y) => `<div class="badge" style="left:${x}px;top:${y}px">
@@ -290,7 +325,8 @@ const T = {
       <h1 style="font-size:86px;margin-bottom:42px">${rich(s.headline)}</h1>
       ${s.items.map((it, k) => `<div class="checkrow" style="transform:rotate(${k % 2 ? .6 : -.6}deg)">
         <div class="box">✓</div><p>${rich(it)}</p><div class="n">0${k + 1}</div></div>`).join('')}
-      ${s.note ? `<p class="body" style="margin-top:36px;text-align:center">${rich(s.note)}</p>` : ''}
+      ${s.art ? `<img class="mascot-strip" src="${artURI(s.art)}" style="margin-top:34px;height:${s.artH || 300}px;object-fit:cover;object-position:${s.artPos || 'center'}">` : ''}
+      ${s.note ? `<p class="body" style="margin-top:30px;text-align:center">${rich(s.note)}</p>` : ''}
     </div>`,
     `${doodle.asterisk(905, 215, 120)}${doodle.arrow(790, 1115, 200, 8)}
      <div class="cutline" style="bottom:150px"></div>${doodle.scissors(60, 1128)}`),
@@ -306,6 +342,73 @@ const T = {
     `${doodle.spark(80, 330, 92, C.yellow, -12)}${doodle.spark(905, 560, 72)}
      ${s.badge ? `<div style="transform:scale(.78);transform-origin:bottom right;position:absolute;right:18px;bottom:150px;z-index:6">${badge(s.badge,0,0).replace('position:absolute','position:relative')}</div>` : ''}
      ${s.marquee ? `<div class="marquee" style="bottom:118px">${esc(s.marquee)}</div>` : ''}`),
+  coverArt: (s, i, n) => chrome(s, i, n, `
+    <div style="position:relative;z-index:3">
+      ${s.kicker ? `<div class="kicker" style="font-size:38px">${esc(s.kicker)}</div>` : ''}
+      <h1 class="poster" style="font-size:${s.headlinePx || 148}px;margin:30px 0 24px">${rich(s.headline).replace(/<mark>/g, '<span class="hl">').replace(/<\/mark>/g, '</span>')}</h1>
+      ${s.sub ? `<p style="font-size:47px;font-weight:700;line-height:1.35;max-width:800px;background:#F6EFE3E6;border:4px solid ${C.ink};box-shadow:8px 8px 0 ${C.ink};padding:20px 28px;transform:rotate(-.6deg)">${rich(s.sub)}</p>` : ''}
+      ${s.starpill ? `<div style="margin-top:34px"><span class="starpill">★ ${esc(s.starpill)}</span></div>` : ''}
+    </div>`,
+    `<img class="artbg ${s.artPos || ''}" src="${artURI(s.art)}"><div class="scrim-top"></div>
+     ${s.badge ? badge(s.badge, 790, 560) : ''}`),
+  hero: (s, i, n) => chrome(s, i, n, `
+    <div style="margin:auto 0">
+      <div class="artstrip" style="height:${s.artH || 470}px;transform:rotate(${i % 2 ? .8 : -.8}deg)">
+        <div class="tape"></div><img src="${artURI(s.art)}" style="object-position:${s.artPos || 'center 30%'}">
+        ${s.starpill ? `<div style="position:absolute;left:26px;bottom:24px;z-index:6"><span class="starpill">★ ${esc(s.starpill)}</span></div>` : ''}
+      </div>
+      <div style="display:flex;align-items:flex-end;gap:34px;margin-top:40px">
+        <div class="num" style="font-size:200px">${esc(s.number || '')}</div>
+        <div style="padding-bottom:20px">${s.nickname ? `<div class="nickname" style="font-size:46px">${esc(s.nickname)}</div>` : ''}
+        <h1 class="poster" style="font-size:96px;margin-top:8px">${rich(s.headline)}</h1></div>
+      </div>
+      <p class="body" style="font-size:47px;margin-top:22px">${rich(s.body)}</p>
+      ${s.device ? `<div style="margin-top:30px">${deviceBlock(s)}</div>` : ''}
+    </div>`,
+    `${doodle.spark(930, 250, 80, C.yellow, -10)}<div class="cutline" style="bottom:150px"></div>${doodle.scissors(60, 1128)}`),
+  window: (s, i, n) => chrome(s, i, n, `
+    <div style="margin:auto 0">
+      ${s.tab ? `<div class="tab" style="margin-bottom:32px">${esc(s.tab)}</div>` : ''}
+      <h1 class="poster" style="font-size:88px;margin-bottom:36px">${rich(s.headline)}</h1>
+      <div class="window" style="transform:rotate(-.6deg)">
+        <div class="bar"><span class="wdot" style="background:${C.stampRed}"></span><span class="wdot" style="background:${C.yellow}"></span><span class="wdot" style="background:#7BC47F"></span><span style="margin-left:12px">${esc(s.windowTitle || 'github.com')}</span></div>
+        ${s.art ? `<img src="${artURI(s.art)}" style="width:100%;height:${s.artH || 420}px;object-fit:cover;object-position:${s.artPos || 'center'};display:block">` : ''}
+        <div class="winbody">${s.terminal ? `<div class="terminal"><span class="prompt">$</span> ${esc(s.terminal)}</div>` : ''}
+        ${s.body ? `<p class="body" style="font-size:46px;${s.terminal ? 'margin-top:28px' : ''}">${rich(s.body)}</p>` : ''}
+        ${s.starpill ? `<div style="margin-top:28px"><span class="starpill">★ ${esc(s.starpill)}</span></div>` : ''}</div>
+      </div>
+    </div>`,
+    `${doodle.asterisk(900, 220, 115)}${doodle.arrow(770, 1115, 210, 6)}`),
+  darkStat: (s, i, n) => chrome(s, i, n, `
+    <div style="margin:auto 0;text-align:center;position:relative;z-index:3">
+      ${s.kicker ? `<div class="kicker" style="font-size:38px">${esc(s.kicker)}</div>` : ''}
+      <div class="poster poster-light" style="font-size:${s.statPx || 330}px;margin:36px 0 10px">${esc(s.stat)}</div>
+      <h1 class="poster" style="font-size:84px;color:${C.yellow};text-shadow:6px 6px 0 ${C.stampRed}">${rich(s.headline)}</h1>
+      ${s.body ? `<p style="font-size:46px;line-height:1.42;color:${C.cream};margin-top:30px;font-weight:600">${rich(s.body)}</p>` : ''}
+      ${s.pricetag ? `<div style="margin-top:44px"><span class="pricetag">${esc(s.pricetag)}</span></div>` : ''}
+    </div>`,
+    `<div style="position:absolute;inset:0;background:${C.ink};z-index:0"></div>
+     <div class="halftone" style="right:0;top:140px;width:340px;height:340px;opacity:.35"></div>
+     ${doodle.spark(80, 380, 100, C.yellow, 16)}${doodle.asterisk(880, 900, 130, C.stampRed, -8)}
+     ${s.art ? `<img class="artbg" src="${artURI(s.art)}" style="opacity:.32;object-position:${s.artPos || 'center'}">` : ''}`),
+  timeline: (s, i, n) => chrome(s, i, n, `
+    <div style="margin:auto 0">
+      ${s.tab ? `<div class="tab" style="margin-bottom:30px">${esc(s.tab)}</div>` : ''}
+      <h1 class="poster" style="font-size:88px;margin-bottom:52px">${rich(s.headline)}</h1>
+      <div class="timeline">${s.events.map(e => `<div class="tev"><h3>${rich(e.title)}</h3><p>${rich(e.body)}</p></div>`).join('')}</div>
+      ${s.art ? `<img class="mascot-strip" src="${artURI(s.art)}" style="margin-top:26px;height:${s.artH || 260}px;object-fit:cover;object-position:${s.artPos || 'center'}">` : ''}
+      ${s.note ? `<p class="body" style="margin-top:24px;text-align:center">${rich(s.note)}</p>` : ''}
+    </div>`,
+    `${doodle.spark(920, 280, 78, C.yellow, -12)}<div class="ruled" style="top:420px;height:640px"></div>`),
+  ctaArt: (s, i, n) => chrome(s, i, n, `
+    <div style="position:relative;z-index:3;text-align:center">
+      <div class="stamp" style="font-size:50px">${esc(s.stamp || 'SAVE THIS')}</div>
+      <h1 class="poster" style="font-size:${s.headlinePx || 132}px;margin:40px 0 30px">${rich(s.headline).replace(/<mark>/g, '<span class="hl">').replace(/<\/mark>/g, '</span>')}</h1>
+      ${s.body ? `<p style="font-size:47px;font-weight:700;line-height:1.38;max-width:860px;margin:0 auto;background:#F6EFE3E6;border:4px solid ${C.ink};box-shadow:8px 8px 0 ${C.ink};padding:20px 28px">${rich(s.body)}</p>` : ''}
+      ${s.question ? `<div class="bubble ai" style="margin:44px auto 0;text-align:left;max-width:900px"><span class="who">${esc(s.questionWho || 'YOUR TURN')}</span>${rich(s.question)}</div>` : ''}
+    </div>`,
+    `<img class="artbg ${s.artPos || ''}" src="${artURI(s.art)}"><div class="scrim-top"></div>
+     ${s.marquee ? `<div class="marquee" style="bottom:118px">${esc(s.marquee)}</div>` : ''}`),
 };
 
 // ---- QA lint (spec level) ----
@@ -317,6 +420,8 @@ spec.slides.forEach((s, i) => {
   if (words > 85) issues.push(`slide ${i + 1}: ${words} words (dense)`);
   if (s.type === 'cover' && s.headline.replace(/\*\*/g, '').split(/\s+/).length > tokens.rules.hookWordsMax + 3)
     issues.push(`cover headline long: "${s.headline}"`);
+  if (['coverArt','hero','ctaArt'].includes(s.type) && !s.art) issues.push(`slide ${i + 1}: ${s.type} needs art`);
+  if (i === 0 && s.type === 'cover') issues.push('cover: v3 requires coverArt (full-bleed art), plain cover banned');
   if (/comment\s+\w+\s+(to|for|and)/i.test(JSON.stringify(s))) issues.push(`slide ${i + 1}: comment-keyword bait banned`);
   if (i > 0 && s.type === spec.slides[i - 1].type && s.device && s.device === spec.slides[i - 1].device)
     issues.push(`slides ${i}/${i + 1}: same template+device repeated (rhythm rule)`);
@@ -359,7 +464,7 @@ for (let i = 0; i < n; i++) {
 if (spec.coverVariantB) {
   const b = { ...spec.slides[0], ...spec.coverVariantB };
   const f = join(outDir, 'cover_variant_b.png');
-  await shoot(T.cover(b, 0, n), f);
+  await shoot(T[b.type || 'cover'](b, 0, n), f);
   console.log(`cover B -> ${f}`);
 }
 await browser.close();

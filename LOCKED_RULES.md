@@ -97,3 +97,8 @@ passwords/tokens/OTP/email/DOB/account IDs; no media/models), clear commit
 message, push, verify remote. Sync AFTER publishing; never block or delay
 a publish for repo sync. Push failure: note in run report, retry next run.
 Report the commit SHA (or failure) in every run report.
+
+## Carousel v3 art-first (2026-12-14)
+Full-bleed AI cover art mandatory (plain cover banned by lint), Paper Robot
+mascot every carousel, art on >=half slides, one dark-drama slide, poster
+typography, anti-repeat cover ledger. See skills/carousel-designer v3 section.

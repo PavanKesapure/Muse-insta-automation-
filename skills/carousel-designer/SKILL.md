@@ -130,3 +130,46 @@ and message user with reason — never publish failing content. Uncertain
 publish outcome: check profile before any retry, never blind-retry.
 After publishing, report to user with live links, preview files, and what
 was checked. Earlier approval-gate lines above are superseded by this.
+
+## Creativity layer v3 (user feedback 2026-12-14: "carousels pasand nahi aa rahe, creative nahi hai, khatarnak level ke improve karo")
+Gap vs references (@bitbyybit full-bleed AI hero art + mascot, @theromanknox dark
+drama + poster type, @techwithnandini.ai avatar brand, @piyush.glitch minimal
+poster): v2 was flat CSS text cards, no real imagery, repetitive layout, weak
+cover. V3 fixes with ART-FIRST design. Additional design patterns adapted
+(attribution): patrick-fu/frontend-harness-slides (MIT, style recipes/kinetic
+type), nexu-io/openmotion (Apache-2.0, paper-collage composition 6-8 pieces),
+agentara/skills torn-paper-collage-poster (MIT, style DNA), diaryofamademan/skills
+mascot-system (MIT, mascot bible + drift gate), iifzx/design-garden (MIT,
+anti-repeat ledger), ArnavPuri/designskills (MIT, contact-sheet critique loop).
+
+V3 rules (renderer tokens v3, QA lint enforces plain cover ban):
+1. **Cover = full-bleed AI art** (`coverArt` template): generated cut-paper hero
+   illustration fills the slide, poster headline ≥118px Anton on top with red
+   highlight word + yellow offset shadow, sub on paper pill, star-pill proof
+   (stars/number), starburst badge. Plain text cover is BANNED (lint fails).
+2. **Mascot every carousel**: Paper Robot (boxy cream paper robot, glowing
+   yellow lightbulb antenna, ink outlines, yellow+red chest panels). Locked
+   prompt block in tokens.json `mascot.promptBlock`; reuse approved art,
+   generate fresh scene art per topic (Antigravity/media gen, textless art,
+   HTML type on top). Drift check: bulb, boxy head, palette — regenerate
+   failures, never patch.
+3. **Art on ≥half the slides**: `hero` (art strip + giant number + poster
+   name), `window` (browser/GitHub mockup + terminal), `ctaArt` (full-bleed
+   celebration art). Alternate art crops/positions; never same crop twice.
+4. **One dark-drama slide** (`darkStat`): ink-black bg, giant stat ($0/₹0),
+   yellow poster headline, price-tag strikethrough — rhythm break like
+   @theromanknox/@bitbyybit dark covers.
+5. **Layout variety mandatory**: coverArt → darkStat → hero → window → hero →
+   timeline → window → recap → ctaArt is the proven v3 rhythm; vary order by
+   topic but never two identical layouts in a row, never all-card slides.
+6. **Poster typography**: headlines ≥84px Anton uppercase with offset shadow,
+   nickname line, star-pill proof on every list item, body ≥45px.
+7. **Anti-repeat ledger**: log cover layout family + metaphor + dominant art
+   in improvement log; do not repeat same cover family two days running.
+8. Art generation: 3-4 textless images per carousel max (cover hero, scene,
+   mascot poses, CTA), shared EN/HI. Prompt: topic metaphor + mascot bible +
+   promptBlock, empty cream space where headline sits. Verify art visually
+   (no garbled text/logos) before render; fallback to previous approved art
+   bank, never publish plain cover.
+Proof v3: goal files/carousel-proof-v3/ (EN+HI, QA PASS, user review pending
+before first v3 publish; daily schedule uses v3 from 2026-12-15).

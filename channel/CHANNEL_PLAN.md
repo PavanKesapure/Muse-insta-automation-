@@ -346,3 +346,13 @@ push, verify remote. Repo sync happens AFTER publishing and must never
 block or delay a publish; if push fails, note it in the run report and
 retry next run. Include the repo-sync result (commit SHA or failure) in
 every run report.
+
+Carousel v3 upgrade 2026-12-14 13:50 IST (user: carousels not creative enough,
+"khatarnak level" improve): art-first design — full-bleed AI cover art
+(coverArt, plain cover banned by lint), Paper Robot mascot every carousel,
+art on >=half slides (hero/window/ctaArt), one dark-drama darkStat slide,
+poster typography >=84px, anti-repeat cover ledger. Renderer/tokens v3,
+skill carousel-designer v3 section. Proof: files/carousel-proof-v3/ EN+HI
+QA PASS, NOT published — user review first. Daily carousel uses v3 from
+2026-12-15 run. Art: 3-4 textless generated images/carousel shared EN/HI,
+mascot prompt block in tokens.json, fallback approved art bank.
