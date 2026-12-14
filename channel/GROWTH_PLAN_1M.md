@@ -182,6 +182,15 @@ followers roz/account. Followers reach se aate hain, hawa se nahi:
    (value-add, sawal ka jawab). Achha sawal = comment-reply reel
    (Phase 2 se weekly, pehle jab comments aayein). Apna first
    comment har reel par: extra tip + series ka agla topic teaser.
+4b. **DM follow-first (user 2026-12-14):** har DM reply ki pehli
+   line polite follow ask (value: roz 2 reels 7 AM/7 PM, miss na ho),
+   phir sawal ka pura jawab usi message mein — gatekeeping nahi.
+   EN: "First, hit follow so you don't miss our 2 daily AI reels
+   (7 AM & 7 PM IST) ✂️ Now your question — ..."
+   HI: "Pehle follow kar lo, roz subah 7 aur shaam 7 baje AI reels
+   aati hain, miss ho jayengi warna 🙏 Ab tumhare sawal par — ..."
+   Requests accept+reply; sensitive/collab DM user ko pehle batao;
+   spam/scam par reply nahi.
 5. **Story follow prompts:** roz 1 story — topic poll, kal ki reel
    ka teaser, ya best reel reshare with "roz ke liye follow"
    sticker. Halka rakho; reel production disturb na ho.

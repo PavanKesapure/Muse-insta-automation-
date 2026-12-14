@@ -435,5 +435,18 @@ profile visits, visits→follows conversion %. Diagnosis:
 follows/viewers <0.3% = conversion fix (funnel/end-card);
 conversion >0.5% lekin viewers kam = reach fix (hook/sends).
 
+## DM HANDLING — FOLLOW-FIRST RULE (user 2026-12-14 15:23 IST: "Koi bhi DM kare to pehle follow karo aise bolna")
+Har DM reply (dono accounts) ki PEHLI line mein politely follow ask,
+value-based: roz 2 reels 7 AM / 7 PM, follow karoge to miss nahi hoga.
+Phir unke sawal ka pura jawab usi message mein — gatekeeping/rude
+nahi, jawab follow par atka nahi; follow ask + jawab saath-saath,
+ask pehle. Message requests accept karke reply; bada/sensitive/
+collab/paid DM ho to pehle user ko batao. Spam/scam DM: reply nahi,
+decline/report. Examples:
+- EN: "Hey! First, hit follow so you don't miss our 2 daily AI reels
+  (7 AM & 7 PM IST) ✂️ Now your question — ..."
+- HI: "Hii! Pehle follow kar lo, roz subah 7 aur shaam 7 baje AI
+  reels aati hain, miss ho jayengi warna 🙏 Ab tumhare sawal par — ..."
+
 ## REPO SYNC — STRENGTHENED RULE (user 2026-12-14 15:04 IST: "jo hamara GitHub repo hai usme bhi changes kiya karo, tumhare mein jo jo karte ho vo")
 EVERY system change syncs to the GitHub repo the SAME DAY — not only after publish. Covers: skills, schedules/cron bodies, design/carousel rules, script scoring, growth/SEO/profile systems, pipeline/render code, locked rules, channel plan, state logs — including changes made in main chat outside scheduled runs. Whoever makes the change syncs it (or hands it to the next run with a clear note). Secret-scan first (no passwords/tokens/OTPs/email/DOB/account IDs; generic placeholders; no media/models/node_modules). Push via GitHub connector snapshot, verify remote, report commit SHA or failure. Sync NEVER blocks/delays a publish; on failure retry next run/day and say so in the report.
