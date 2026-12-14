@@ -250,3 +250,17 @@ CSS devices. Full workflow/verdicts: `~/workspace/tools/reels-system/art/README.
 Antigravity is OPTIONAL only when quota returns — never block, never wait.
 Prompt: subject in lower half, empty cream top for headline; view every
 image before use; Pillow-pad top if subject too high. Plain cover still banned.
+
+## ANIMATED COVER (user idea 2026-12-14: "carousel ke first slide gif bana sakte hai")
+Feasible: Instagram carousels accept MP4 video slides mixed with images (same
+aspect/size 1080x1350; every video needs a --cover image). GIF files are NOT
+uploadable — animated cover = short looping MP4. Tool:
+`python3 ~/workspace/tools/reels-system/carousel/animate_cover.py --cover slide_01.png
+--out cover_animated.mp4 [--gif preview.gif]` (~27s CPU, 4s/30fps/muted/H.264,
+~3MB). Animation: first frame = exact static cover (grid thumbnail), breathing
+zoom + parallax drift, SWIPE starburst sticker slap-in, sparkles, seamless loop.
+Publish: post-feed --file cover_animated.mp4 --cover slide_01.png --file slide_02.png...
+(cover order follows videos). Use as daily improvement option (alternate days /
+A-B vs static, log in improvement log); fallback static cover if animation QA
+fails — never block publish. QA: ffprobe 1080x1350/4s, frames contact check,
+headline readable throughout, loop smooth.
