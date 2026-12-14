@@ -32,27 +32,28 @@ Installed 2026-12-13 from https://github.com/haiderfarooq3/paper-reel (MIT; vend
 - No whisper-cli on this VM. Word times are estimated by `tools/voice.mjs`
   (letter-count spread inside each line). That was good enough for chips/stamps in
   the proof. For exact sync, install whisper.cpp + ggml model later, or align with
-  faster-whisper from `~/workspace/video_edit/venv` and rewrite `voice.json`.
+  faster-whisper from a local venv (`pip install faster-whisper`) and rewrite `voice.json`.
 - macOS fonts (SuperClarendon/Avenir/Chalkduster) are absent; kit falls back to
   serif/sans on Linux and still looks right (see proof stills).
 
 ## Workflow
 1. Copy starter: `cp -R ~/workspace/tools/video-studio/repos/paper-reel/templates/starter <project>`
    (or `bin/reel new <project>`; `--from khan-skill` for the worked example).
-2. Script: 6 lines in `voice/script.json`, one scene per line, hook first, CTA last.
-   `text` = Roman Hinglish (this is what caption chips show); `say` = Devanagari
-   (what Kokoro Hindi speaks). Keep numbers spoken-style. Line id cannot be `voice`.
-3. Voice (Kokoro Hindi, offline, free) with the studio venv:
+2. Script: 6 lines in `voice/script.json`, one scene per line, payoff hook
+   first (first 2s), pattern interrupt ~3s, real-question CTA last
+   (comment-keyword bait BANNED). `text` = Roman Hinglish (caption chips);
+   `say` = Devanagari (English tech terms may stay Roman). Keep numbers
+   spoken-style. Line id cannot be `voice`.
+3. Voice: LOCKED default is Chatterbox Hindi v2 (dedicated finetune,
+   exaggeration 0.65 / cfg 0.3 / temperature 0.7) via
+   `~/workspace/tools/reels-system/voice.py --backend auto`, split per line
+   into `voice/<id>.wav`, set "file" in script.json, then:
    ```bash
-   ~/workspace/tools/video-venv/bin/python - <<'PY'   # per line: k.create(say, voice='hm_omega', speed=1.08, lang='hi')
-   # model: ~/workspace/tools/kokoro/kokoro-v1.0.onnx + voices-v1.0.bin; write voice/<id>.wav, set "file" in script.json
-   PY
    node ~/workspace/tools/video-studio/repos/paper-reel/tools/voice.mjs <project>
    ```
-   `hm_omega` = Hindi male, `hf_alpha` = Hindi female. For the user's approved deep
-   cinematic voice, drop ElevenLabs/Muse TTS takes as `voice/<id>.wav` instead and
-   run the same `voice.mjs`. Do NOT use repo `kokoro_lines.py` as-is for Hindi: it
-   hardcodes `lang='en-us'` and English voices.
+   Kokoro `hm_omega` (model ~/workspace/tools/kokoro/kokoro-v1.0.onnx +
+   voices-v1.0.bin) is ONLY the timed fallback. Do NOT use repo
+   `kokoro_lines.py` as-is for Hindi: it hardcodes `lang='en-us'`.
 4. Scenes: edit `src/scenes.js`, one `SCENES.<lineId>` per line. Fingerprint per
    scene: full-bleed wall colour (change every scene), `prSign('HEADLINE', {kicker:'SERIES NAME'})`
    (default kicker is "SKILL SPOTLIGHT" - always override), one hero prop cued on a

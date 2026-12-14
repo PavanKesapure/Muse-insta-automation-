@@ -25,3 +25,7 @@ Voices (downloaded at setup, not vendored):
 
 Image generation (optional): Antigravity CLI (Google) — own terms/quota;
 re-check commercial-use terms before monetization.
+
+## Carousel fonts (downloaded by setup.sh, not vendored)
+Anton, Bebas Neue, Archivo, Noto Sans Devanagari — SIL Open Font License 1.1,
+from the official google/fonts repository (ofl/ families, OFL.txt alongside).

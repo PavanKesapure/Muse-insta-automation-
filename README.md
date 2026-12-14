@@ -49,18 +49,34 @@ Prereqs: Node 20+, Python 3.12, ffmpeg, git, ~12 GB free disk, 8 GB RAM
        threshold — re-check before heavy commercial use)
    - creates the goal workspace `~/workspace/goals/ai-tech-instagram-reels-channel/`
      with `files/CHANNEL_PLAN.md` and `hidden_files/` state logs from `state/`
-2. **Install engine deps** per each repo's README (npm install; papercut render
-   MUST use `--concurrency=1 --image-format=png` with short-path TMPDIR).
-   Paper-reel needs a Chromium for Playwright/Puppeteer.
+2. **Install engine deps**: `npm install` in paper-reel; papercut episodes
+   scaffold via its `new_episode.sh` (per-episode node_modules ~484MB,
+   reuse with `DONOR=`; render MUST use `--concurrency=1
+   --image-format=png`, short-path `TMPDIR=~/workspace/.tmp-pc`, and
+   `--browser-executable` pointing at the chrome-headless-shell that
+   setup.sh installed under `~/.cache/puppeteer/` — resolve the version
+   dir dynamically, never hardcode it). setup.sh also downloads the
+   carousel OFL fonts (Anton/Bebas Neue/Archivo/Noto Sans Devanagari)
+   to `~/workspace/tools/assets/fonts/` and installs playwright-core +
+   chrome-headless-shell for the carousel renderer.
 3. **Voices** (locked, do not change settings):
    - Kokoro fallback (~340 MB): `kokoro-v1.0.onnx` + `voices-v1.0.bin` from
      https://github.com/thewh1teagle/kokoro-onnx releases into
      `~/workspace/tools/kokoro/`; `pip install kokoro-onnx soundfile`.
      EN voice `am_onyx`, HI voice `hm_omega`.
    - Chatterbox default voice: clone https://github.com/resemble-ai/chatterbox
-     (MIT) into `~/workspace/tools/voice/`, create venv with torch CPU
-     (2.6.0+cpu known-good), copy `reels-system/voice/gen_sample.py` to
-     `~/workspace/tools/voice/gen_sample.py`.
+     (MIT) into `~/workspace/tools/voice/chatterbox`, copy
+     `reels-system/voice/gen_sample.py` to `~/workspace/tools/voice/`, then
+     exact venv commands (CPU-only, known-good):
+     ```bash
+     python3 -m venv ~/workspace/tools/voice/venv
+     ~/workspace/tools/voice/venv/bin/pip install --upgrade pip
+     ~/workspace/tools/voice/venv/bin/pip install torch==2.6.0 torchaudio==2.6.0 \
+       --index-url https://download.pytorch.org/whl/cpu
+     ~/workspace/tools/voice/venv/bin/pip install -e ~/workspace/tools/voice/chatterbox
+     ~/workspace/tools/voice/venv/bin/pip install soundfile librosa
+     ```
+     Verify: `~/workspace/tools/voice/venv/bin/python -c "import torch, chatterbox; print(torch.__version__)"`.
      Models from Hugging Face (ResembleAI):
      - English: Chatterbox Multilingual V3 (~3.0 GB) →
        `~/workspace/tools/voice/models/chatterbox-mtl-v3/`
@@ -75,23 +91,47 @@ Prereqs: Node 20+, Python 3.12, ffmpeg, git, ~12 GB free disk, 8 GB RAM
      first, renders after, never parallel. Kokoro is the timed fallback.
 4. **Antigravity CLI** (optional image assets): install from
    https://antigravity.google/cli/install.sh to `~/workspace/tools/antigravity/agy`,
-   sign in once with Google OAuth (user completes it; never paste codes in
-   chat). Headless: `agy -p "<prompt>"`, max 2 images/account/slot, cut-paper
-   style, no text/logos in image. If unavailable, local assets fallback —
-   production never blocks on it.
+   sign in once with Google OAuth (user completes it via secure flow; never
+   paste codes in chat; start `agy login --no-browser` only when the user
+   is ready immediately — OAuth URLs expire). Headless: `agy -p "<prompt>"`,
+   max 2 images/account/slot, cut-paper style, no text/logos in image.
+   **Generated images are saved under
+   `~/.gemini/antigravity-cli/brain/<session-id>/`, not the working
+   directory** — after each generation, copy the newest image from there
+   into the run's `assets/` folder and verify dimensions/style. If
+   unavailable, local assets fallback — production never blocks on it.
 5. **Instagram accounts**: link @aionpaper.daily and @kagazparai through
    Muse's Instagram connector (Accounts Center). Login/password/OTP are done
    by the user via secure flow — never in chat. Verify both professional
-   accounts are connected and note their account IDs from the connector.
-6. **Recreate schedules**: create the three cron jobs exactly as in
+   accounts are connected and resolve their account IDs from the connector
+   by handle (never hardcode IDs). Accounts already exist with name/bio/DP;
+   DP images are not in this repo — only regenerate (paper-brand style) if
+   recreating accounts from scratch.
+6. **Create the goal first, then schedules**: create the goal/tracked item
+   `ai-tech-instagram-reels-channel` (the cron owner must exist before the
+   jobs), then create the three cron jobs exactly as in
    `schedules/` (same ids, bodies, daily times, timezone Asia/Kolkata,
    owner goal `ai-tech-instagram-reels-channel`). Replace
    `<your-main-chat-id>` with the delivery chat. See
    [schedules/README.md](schedules/README.md).
-7. **First-run checklist**: pipeline `--help` works; one Kokoro + one
-   Chatterbox sample per language; one test render per style; carousel
-   renderer produces a contact sheet; topic log present; schedules read-back
-   verified. Then let the next slot run.
+7. **First-run verification checklist** (all must pass before first slot):
+   - `pipeline.py --help`, `voice.py --help`, `bash -n setup.sh`,
+     `node --check reels-system/carousel/render.mjs` clean
+   - fonts present in `~/workspace/tools/assets/fonts/` (4 TTFs);
+     chrome-headless-shell present under `~/.cache/puppeteer/`
+   - one Kokoro + one Chatterbox sample per language, levels sane
+     (~-14 LUFS, no clipping); EN settings frozen 0.7/0.5/0.8
+   - one short test render per style (papercut concurrency=1/PNG),
+     frames checked across the whole clip
+   - carousel renderer test spec -> slides + contact sheet, QA lint PASS
+   - `pipeline.py publish --run <test-run> --self-recheck-passed --dry-run`
+     resolves BOTH accounts by handle correctly
+   - Antigravity test image found in `~/.gemini/antigravity-cli/brain/*/`
+     (or fallback confirmed working)
+   - topic/performance logs present in goal hidden_files; schedules
+     read-back verified (05:00/12:00/17:00 Asia/Kolkata)
+   Then let the next slot run. Carousel note: publish DIRECTLY at 13:00 —
+   Instagram scheduling via connector returns HTTP 403.
 
 ## Security
 

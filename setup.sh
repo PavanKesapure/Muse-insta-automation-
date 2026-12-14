@@ -19,7 +19,7 @@ mkdir -p "$WS/tools/reels-system/carousel" "$WS/tools/reels-system/templates" "$
 cp "$REPO_DIR/reels-system/pipeline.py" "$REPO_DIR/reels-system/voice.py" \
    "$REPO_DIR/reels-system/README.md" "$REPO_DIR/reels-system/SCRIPT_SCORING.md" \
    "$REPO_DIR/reels-system/reference_patterns.md" "$WS/tools/reels-system/"
-cp "$REPO_DIR/reels-system/carousel/render.mjs" "$REPO_DIR/reels-system/carousel/tokens.json" \
+cp "$REPO_DIR/reels-system/carousel/render.mjs" "$REPO_DIR/reels-system/carousel/tokens.json" "$REPO_DIR/reels-system/carousel/package.json" \
    "$WS/tools/reels-system/carousel/"
 cp "$REPO_DIR/reels-system/templates/storyboard.example.json" "$WS/tools/reels-system/templates/"
 cp "$REPO_DIR/reels-system/voice/gen_sample.py" "$WS/tools/voice/gen_sample.py"
@@ -40,10 +40,25 @@ for f in topic_log.jsonl reels_performance_log.jsonl carousel_performance_log.js
   [ -f "$GOAL/hidden_files/$f" ] || cp "$REPO_DIR/state/$f" "$GOAL/hidden_files/$f"
 done
 
+echo "== Carousel fonts (OFL, Google Fonts) -> $WS/tools/assets/fonts/"
+mkdir -p "$WS/tools/assets/fonts"
+GF="https://github.com/google/fonts/raw/main/ofl"
+dl() { [ -f "$WS/tools/assets/fonts/$1" ] || curl -fsSL -o "$WS/tools/assets/fonts/$1" "$2"; }
+dl Anton-Regular.ttf      "$GF/anton/Anton-Regular.ttf"
+dl BebasNeue-Regular.ttf  "$GF/bebasneue/BebasNeue-Regular.ttf"
+dl Archivo.ttf            "$GF/archivo/Archivo%5Bwdth%2Cwght%5D.ttf"
+dl NotoSansDevanagari.ttf "$GF/notosansdevanagari/NotoSansDevanagari%5Bwdth%2Cwght%5D.ttf"
+# OFL license texts ship with each family in the google/fonts repo (ofl/<family>/OFL.txt)
+
+echo "== Carousel renderer deps (playwright-core + chrome-headless-shell)"
+(cd "$WS/tools/reels-system/carousel" && npm install --no-audit --no-fund)
+npx -y @puppeteer/browsers install chrome-headless-shell@stable --path "$HOME/.cache/puppeteer"
+
 cat <<'NEXT'
 
 Files installed. Remaining manual steps (see README.md):
-1. npm install in both engine repos; Chromium for paper-reel.
+1. npm install in both engine repos (paper-reel Chromium comes from the
+   chrome-headless-shell installed above; symlink if its README asks).
 2. Kokoro + Chatterbox models download (sources/sizes in README).
 3. Antigravity CLI install + Google sign-in (user, secure flow).
 4. Link Instagram accounts via Muse connector (user login).

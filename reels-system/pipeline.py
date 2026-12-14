@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
-"""AI tech reels pipeline: research -> script -> storyboard -> render -> QA
--> approval -> publish. State lives in each run folder's state.json so a
-restarted run resumes instead of repeating work (incl. never double-posting).
+"""AI tech reels pipeline: research -> script (scored) -> storyboard ->
+voice -> render -> QA -> self-recheck -> auto-publish (both accounts).
+State lives in each run folder's state.json so a restarted run resumes
+instead of repeating work (incl. never double-posting).
+Locked mapping: English @aionpaper.daily = papercut-explainer;
+Hinglish @kagazparai = paper-reel. Opus kinetic is banned on these accounts.
 """
 import argparse, json, re, subprocess, sys
 from datetime import date, datetime, timedelta
@@ -11,7 +14,15 @@ ROOT = Path.home() / "workspace/goals/ai-tech-instagram-reels-channel"
 FILES = ROOT / "files"
 LOG = ROOT / "hidden_files/topic_log.jsonl"
 IG_CLI = "/opt/hatch/bin/instagram-cli"
-STYLES = {"morning": "papercut-explainer", "evening": "opus-kinetic"}
+ACCOUNTS = {
+    "en": {"handle": "aionpaper.daily", "style": "papercut-explainer",
+           "video": "video_en_papercut.mp4", "cover": "cover_en.jpg",
+           "caption": "caption_en.txt"},
+    "hi": {"handle": "kagazparai", "style": "paper-reel",
+           "video": "video_hi_paperreel.mp4", "cover": "cover_hi.jpg",
+           "caption": "caption_hi.txt"},
+}
+SLOTS = {"morning": "07:00", "evening": "19:00"}
 BAIT = ["comment karo", "comment kar", "tag karo", "share karo warna",
         "comment the word", "comment x", "follow karo warna"]
 
@@ -35,20 +46,22 @@ def cmd_init(a):
     rd = run_dir(a.date, a.slot, a.root); rd.mkdir(parents=True, exist_ok=True)
     if (rd / "state.json").exists() and not a.force:
         print(f"run exists, resuming: {rd}"); print(json.dumps(load(rd/'state.json'), indent=2)); return
-    save(rd / "state.json", {"date": a.date, "slot": a.slot, "style": STYLES[a.slot],
-        "category": "AI/tech", "language": "Hinglish", "publish_target":
-        "07:00" if a.slot == "morning" else "19:00", "state": "research",
+    save(rd / "state.json", {"date": a.date, "slot": a.slot,
+        "styles": {k: v["style"] for k, v in ACCOUNTS.items()},
+        "accounts": {k: v["handle"] for k, v in ACCOUNTS.items()},
+        "category": "AI/tech", "languages": ["en", "hi"],
+        "publish_target": SLOTS[a.slot], "state": "research",
         "created_at": now(), "history": [{"state": "research", "at": now(), "note": "init"}]})
     (rd / "research.md").write_text(
         "# Trend research\nSources: Instagram trends, X trends, primary-source verification.\n"
         "Candidates go in topics.json: title, angle, trend, fit, visual, confidence, evergreen (0-5 each), sources[].\n")
     save(rd / "topics.json", [])
-    (rd / "script.md").write_text("# Script (35-45s Hinglish, hook in first 2s)\n")
+    (rd / "script.md").write_text("# Scripts EN + Hinglish (35-45s each, payoff hook in first 2s, pattern interrupt ~3s)\n# Score both with SCRIPT_SCORING.md before voice: >=80 proceed, 65-79 revise, <65 rewrite. Record in script_score.md\n")
     save(rd / "storyboard.json", {"title": "", "hook": "", "payoff": "",
         "cta_question": "", "scenes": []})
-    (rd / "caption.txt").write_text("")
-    print(f"run ready: {rd} style={STYLES[a.slot]} publish_target="
-          f"{'07:00' if a.slot=='morning' else '19:00'} IST")
+    for lang in ACCOUNTS: (rd / ACCOUNTS[lang]["caption"]).write_text("")
+    print(f"run ready: {rd} EN=papercut-explainer HI=paper-reel "
+          f"publish_target={SLOTS[a.slot]} IST")
 
 def tokens(s): return set(re.findall(r"[a-z0-9]+", s.lower())) - {
     "ai", "the", "a", "in", "mein", "ka", "ki", "ke", "hai", "kya", "aur"}
@@ -93,6 +106,9 @@ def cmd_validate(a):
             errs.append(f"scene {i+1} on-screen text >5 words")
         if not s.get("visual"): errs.append(f"scene {i+1} has no visual")
         if not s.get("voice"): errs.append(f"scene {i+1} has no voice line")
+        if not s.get("asset"): errs.append(f"scene {i+1} has no named visual asset (asset-density rule)")
+        if i == 1 and not s.get("pattern_interrupt"):
+            warns.append("scene 2 should be marked pattern_interrupt (~3s)")
     if not 30 <= total <= 50: errs.append(f"total {total:.0f}s outside 30-50s")
     for w_ in warns: print("WARN:", w_)
     for e in errs: print("ERROR:", e)
@@ -131,55 +147,89 @@ def cmd_caption(a):
     print(cap)
 
 def cmd_publish(a):
+    """Self-recheck auto-publish BOTH accounts (user instruction 2026-12-14:
+    "Tum khud recheck karke approve kar diya karo"). No user-approval gate.
+    Caller must have run the strict self-recheck checklist (LOCKED_RULES.md)
+    and pass --self-recheck-passed; this command re-verifies files, bait,
+    duplicate state and account mapping before posting."""
     rd = Path(a.run); st = load(rd / "state.json", {})
     if st.get("state") == "published":
-        print("REFUSED: already published", st.get("published_url", "")); sys.exit(1)
-    video, cover, cap_file = rd / "video.mp4", rd / "cover.jpg", rd / "caption.txt"
-    for f in (video, cover, cap_file):
-        if not f.exists(): print("MISSING:", f); sys.exit(1)
-    caption = cap_file.read_text().strip()
-    if any(b in caption.lower() for b in BAIT): print("REFUSED: engagement bait"); sys.exit(1)
-    if not a.approved_by_user:
-        set_state(rd, "awaiting_approval")
-        print("AWAITING APPROVAL: show user exact video+caption+cover first."); return
-    acc = json.loads(subprocess.run([IG_CLI, "accounts"], capture_output=True, text=True).stdout)
-    accounts = acc.get("accounts", [])
+        print("REFUSED: already published", st.get("published_urls", "")); sys.exit(1)
+    if not a.self_recheck_passed:
+        print("REFUSED: run the self-recheck checklist first, then pass "
+              "--self-recheck-passed. Failing/uncertain content is HELD, "
+              "never published."); sys.exit(1)
+    langs = ["en", "hi"] if a.lang == "both" else [a.lang]
+    jobs = []
+    for lang in langs:
+        acc = ACCOUNTS[lang]
+        video, cover, cap_file = rd / acc["video"], rd / acc["cover"], rd / acc["caption"]
+        for f in (video, cover, cap_file):
+            if not f.exists(): print("MISSING:", f); sys.exit(1)
+        caption = cap_file.read_text().strip()
+        if not caption: print("MISSING caption text:", cap_file); sys.exit(1)
+        if any(b in caption.lower() for b in BAIT):
+            print("REFUSED: engagement bait in", cap_file); sys.exit(1)
+        jobs.append((lang, acc, video, cover, caption))
+    acc_json = json.loads(subprocess.run([IG_CLI, "accounts"],
+                          capture_output=True, text=True).stdout)
+    accounts = acc_json.get("accounts", [])
     if not accounts:
         print("NOT UPLOADED: no Instagram account linked. Connect via Meta Accounts Center first.")
-        set_state(rd, "approved_not_uploaded", "account not linked"); return
-    if len(accounts) > 1 and not a.account_id:
-        print("REFUSED: multiple accounts linked; pass --account-id for the chosen one."); sys.exit(1)
-    account_id = a.account_id or accounts[0].get("user_fbid") or accounts[0].get("id")
-    cmd = [IG_CLI, "post-feed", "--account-id", str(account_id), "--file", str(video),
-           "--cover", str(cover), "--caption", caption]
-    if a.dry_run: print("DRY RUN:", " ".join(cmd[:3]), "... --file", video, "--cover", cover); return
-    set_state(rd, "publishing")
-    r = subprocess.run(cmd, capture_output=True, text=True)
-    print(r.stdout[-2000:]); print(r.stderr[-1000:], file=sys.stderr)
-    if r.returncode == 0:
-        st = set_state(rd, "published"); st["publish_result"] = r.stdout[-1000:]; save(rd / "state.json", st)
-        print("PUBLISHED")
-    else:
-        set_state(rd, "publish_uncertain", "check Instagram before any retry")
-        print("UNCERTAIN: do not retry; check the account first."); sys.exit(1)
+        set_state(rd, "self_recheck_passed_not_uploaded", "account not linked"); return
+    def find_id(lang, handle, explicit):
+        if explicit: return explicit
+        for ac in accounts:
+            name = str(ac.get("username") or ac.get("handle") or "").lstrip("@")
+            if name == handle:
+                return ac.get("user_fbid") or ac.get("id")
+        return None
+    explicit = {"en": a.account_id_en, "hi": a.account_id_hi}
+    results = {}
+    for lang, acc, video, cover, caption in jobs:
+        account_id = find_id(lang, acc["handle"], explicit[lang])
+        if not account_id:
+            print(f"REFUSED: cannot resolve @{acc['handle']} from linked "
+                  f"accounts; pass --account-id-{lang}. Never guess the account.")
+            sys.exit(1)
+        cmd = [IG_CLI, "post-feed", "--account-id", str(account_id),
+               "--file", str(video), "--cover", str(cover), "--caption", caption]
+        if a.dry_run:
+            print(f"DRY RUN {lang} @{acc['handle']}:", " ".join(cmd[:3]),
+                  "... --file", video, "--cover", cover); continue
+        set_state(rd, "publishing", lang)
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        print(r.stdout[-2000:]); print(r.stderr[-1000:], file=sys.stderr)
+        if r.returncode != 0:
+            set_state(rd, "publish_uncertain",
+                      f"{lang}: check Instagram profile before any retry")
+            print("UNCERTAIN: do not retry; check the account first."); sys.exit(1)
+        results[lang] = r.stdout[-1000:]
+        print(f"PUBLISHED {lang} @{acc['handle']}")
+    if not a.dry_run:
+        st = set_state(rd, "published"); st["publish_results"] = results
+        save(rd / "state.json", st)
 
 def cmd_log(a):
     LOG.parent.mkdir(parents=True, exist_ok=True)
     with LOG.open("a") as f:
-        f.write(json.dumps({"date": a.date, "slot": a.slot, "title": a.title,
-            "style": STYLES[a.slot], "url": a.url or ""}, ensure_ascii=False) + "\n")
+        entry = {"date": a.date, "slot": a.slot, "title": a.title,
+                 "style": "papercut-explainer+paper-reel", "url": a.url or ""}
+        if a.pillar: entry["pillar"] = a.pillar
+        if a.repos: entry["repos"] = [r.strip() for r in a.repos.split(",") if r.strip()]
+        f.write(json.dumps(entry, ensure_ascii=False) + "\n")
     print("logged:", a.title)
 
 def cmd_status(a):
     rows = sorted(FILES.glob("*-morning")) + sorted(FILES.glob("*-evening"))
     for rd in sorted(rows):
         st = load(rd / "state.json", {})
-        print(rd.name, st.get("style", "?"), st.get("state", "?"))
+        print(rd.name, st.get("styles", st.get("style", "?")), st.get("state", "?"))
     if not rows: print("no runs yet")
 
 def main():
     p = argparse.ArgumentParser(description=__doc__); sub = p.add_subparsers(required=True)
-    s = sub.add_parser("init-run"); s.add_argument("--slot", choices=STYLES, required=True)
+    s = sub.add_parser("init-run"); s.add_argument("--slot", choices=SLOTS, required=True)
     s.add_argument("--date", default=str(date.today())); s.add_argument("--root")
     s.add_argument("--force", action="store_true"); s.set_defaults(fn=cmd_init)
     s = sub.add_parser("score-topics"); s.add_argument("--input", required=True); s.set_defaults(fn=cmd_score)
@@ -190,11 +240,15 @@ def main():
     s.add_argument("--takeaway", required=True); s.add_argument("--tags", required=True)
     s.add_argument("--out"); s.set_defaults(fn=cmd_caption)
     s = sub.add_parser("publish"); s.add_argument("--run", required=True)
-    s.add_argument("--approved-by-user", action="store_true"); s.add_argument("--account-id")
+    s.add_argument("--self-recheck-passed", action="store_true",
+                   help="strict self-recheck checklist passed for both accounts")
+    s.add_argument("--lang", choices=["both", "en", "hi"], default="both")
+    s.add_argument("--account-id-en"); s.add_argument("--account-id-hi")
     s.add_argument("--dry-run", action="store_true"); s.set_defaults(fn=cmd_publish)
     s = sub.add_parser("log-topic"); s.add_argument("--title", required=True)
-    s.add_argument("--slot", choices=STYLES, required=True); s.add_argument("--date", default=str(date.today()))
-    s.add_argument("--url"); s.set_defaults(fn=cmd_log)
+    s.add_argument("--slot", choices=list(SLOTS)+["carousel"], required=True); s.add_argument("--date", default=str(date.today()))
+    s.add_argument("--url"); s.add_argument("--pillar"); s.add_argument("--repos")
+    s.set_defaults(fn=cmd_log)
     s = sub.add_parser("status"); s.set_defaults(fn=cmd_status)
     a = p.parse_args(); a.fn(a)
 

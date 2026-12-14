@@ -12,17 +12,21 @@ See locked mapping at the end of this file.
 05:00 / 17:00 IST cron (Muse scheduled jobs ai-tech-reels-morning/evening)
   -> trend research (Instagram + X trends, primary-source verification)
   -> pipeline.py score-topics   (weighted score + 30-day dedupe)
-  -> Hinglish script 35-45s, hook in first 2s
-  -> storyboard.json -> pipeline.py validate-storyboard (improvement gate)
+  -> EN + Hinglish scripts 35-45s, payoff hook in first 2s, pattern
+     interrupt ~3s; script scoring gate >=80 before voice (SCRIPT_SCORING.md)
+  -> storyboard.json -> pipeline.py validate-storyboard (hook + asset-density gate)
   -> image assets (Antigravity CLI `agy` if installed+authenticated;
      else fallback assets — see Image generation section)
   -> voice per account -> render (EN papercut / HI paper-reel)
   -> pipeline.py qa-video       (1080x1920, duration, audio, cover, contact sheet)
-  -> pipeline.py caption        (hook + takeaway + real question, 3-5 tags, no bait)
-  -> user approves exact video + caption + cover
-  -> pipeline.py publish --approved-by-user   (Instagram connector, duplicate-guarded)
+  -> SEO captions caption_en.txt / caption_hi.txt (keyword first line,
+     real question, 3-5 tags, no bait)
+  -> SELF-RECHECK checklist (below) — all checks PASS or HOLD
+  -> pipeline.py publish --self-recheck-passed   (both accounts, duplicate-guarded)
   -> pipeline.py log-topic      (30-day dedupe log)
-19:00 / 07:00 publish targets. No approval = no post. Uncertain publish = check, never retry.
+19:00 / 07:00 publish targets. No user-approval gate (user instruction
+2026-12-14): Muse rechecks itself and auto-publishes; any failed/uncertain
+check = HOLD + message user. Uncertain publish = check profile, never retry.
 ```
 
 Run state lives in each run folder's `state.json`
@@ -39,7 +43,7 @@ so a restarted run resumes and a published run can never post twice.
 | [pytrends](https://github.com/GeneralMills/pytrends) | Google Trends velocity/related queries, India geo | **Optional add-on** for topic scoring signal. Unofficial API, can break; never the only source. |
 | [snscrape](https://github.com/JustAnotherArchivist/snscrape) / [twscrape](https://github.com/vladkens/twscrape) / Instaloader | Scrape X/Instagram without official API | **Avoid.** Needs account cookies/rotation, breaks often, risks the channel account. Trend research uses Muse social search + web verification instead. |
 | Unofficial uploaders (instagrapi-style) | Post via private Instagram API | **Avoid.** Ban risk for a brand-new channel. Official connector only. |
-| [akra skill](https://github.com/ryuxdsgn/akra/blob/main/skills/akra/SKILL.md) | Faceless Shorts workflow: niche scout → script → storyboard → build → QA → approval → upload, episode states | **Adopted the pattern**: episode state machine, storyboard gate, approval before upload, weekly review. |
+| [akra skill](https://github.com/ryuxdsgn/akra/blob/main/skills/akra/SKILL.md) | Faceless Shorts workflow: niche scout → script → storyboard → build → QA → approval → upload, episode states | **Adopted the pattern**: episode state machine, storyboard gate, self-recheck before upload, weekly review. |
 | [youtube-agentic-ai-studio](https://github.com/raunakpatil/youtube-agentic-ai-studio) | Research→fact-check→script→voice→render→publish pipeline | Reference only; YouTube-focused, our renderers are papercut/kinetic. |
 
 ## Commands
@@ -48,19 +52,25 @@ so a restarted run resumes and a published run can never post twice.
 python3 pipeline.py init-run --slot morning
 python3 pipeline.py score-topics --input <run>/topics.json
 python3 pipeline.py validate-storyboard --storyboard <run>/storyboard.json
-python3 pipeline.py qa-video --video <run>/video.mp4 --cover <run>/cover.jpg --contact-sheet <run>/contact.jpg
-python3 pipeline.py caption --hook "..." --takeaway "...?" --tags AI,TechHindi,Hinglish --out <run>/caption.txt
-python3 pipeline.py publish --run <run>                    # marks awaiting approval
-python3 pipeline.py publish --run <run> --approved-by-user # uploads if account linked
+python3 pipeline.py qa-video --video <run>/video_en_papercut.mp4 --cover <run>/cover_en.jpg --contact-sheet <run>/contact_en.jpg
+python3 pipeline.py qa-video --video <run>/video_hi_paperreel.mp4 --cover <run>/cover_hi.jpg --contact-sheet <run>/contact_hi.jpg
+python3 pipeline.py caption --hook "..." --takeaway "...?" --tags AI,TechHindi,Hinglish --out <run>/caption_en.txt
+# after the strict self-recheck checklist passes for BOTH accounts:
+python3 pipeline.py publish --run <run> --self-recheck-passed          # both accounts
+python3 pipeline.py publish --run <run> --self-recheck-passed --dry-run # verify mapping only
 python3 pipeline.py status
 ```
 
-## Still pending (user side)
+## Accounts (already exist; fresh-machine steps)
 
-1. Instagram signup with user's email/phone + password + possible OTP.
-2. Switch to Creator account, set name/bio/DP (kit in CHANNEL_PLAN.md).
-3. Link via Meta Accounts Center so publishing works.
-4. Kinetic native-vertical template adaptation (until then padded vertical).
+@aionpaper.daily and @kagazparai already exist as Creator accounts with
+name/bio/DP set. On a fresh Muse account: link both via Meta Accounts
+Center / Instagram connector (user logs in via secure flow; never ask for
+password/OTP in chat), verify both professional accounts connected, and
+resolve account IDs from the connector by handle — never hardcode IDs.
+If recreating accounts from scratch, DP art must be regenerated in the
+paper-brand style (cream/ink/yellow, account name, scissors motif) —
+DP images are not in this repo.
 
 ## Voice stack status (2026-12-13)
 
@@ -116,7 +126,7 @@ on a 7.8GB VM).
 Each cron slot (05:00/17:00 IST, publish targets 07:00/19:00) produces
 BOTH versions of one researched topic: shared trend research (IG+X),
 primary-source verification, scoring/dedupe and storyboard core;
-separate script, voice, render, caption, cover, QA and approval per
+separate script, voice, render, caption, cover, QA and self-recheck per
 account. Run files: `video_en_papercut.mp4`, `video_hi_paperreel.mp4`,
 `cover_en.jpg`, `cover_hi.jpg`, `caption_en.txt`, `caption_hi.txt`.
 Renders sequential (RAM-tight); papercut is the long pole, start early.
@@ -125,22 +135,27 @@ Renders sequential (RAM-tight); papercut is the long pole, start early.
 
 User instruction: "Image generation ke liye tum Antigravity CLI use kar
 sakte ho." The user explicitly approved installation on 2026-12-13.
-Status on this VM: **installed, authentication pending, no test image
-yet**. Antigravity CLI **1.5.30** is at
+Status: **installed and authenticated** (verified 2026-12-14, headless
+test image generated and visually checked). On a fresh machine sign-in is
+still required once. Antigravity CLI **1.5.30** is at
 `~/workspace/tools/antigravity/agy` (not on PATH). The official
 installer was downloaded and inspected first; it supports `--dir`, but
 its final native `agy install` handoff configures shell paths/settings,
 so that handoff was not run. Instead, the installer's own manifest and
 SHA-512 verification steps were followed to place only the verified
 binary in the workspace. No shell profiles were created or edited.
-`agy --version` and `agy --help` pass. `agy login --status` reports
-not signed in; `agy login --no-browser` was started and produced a
-Google OAuth URL, but that attempt timed out after 5 minutes waiting
-for the authorization code/full callback URL, so its URL must not be
-reused. Restart `agy login --no-browser` only when the user is ready
-to complete Google sign-in immediately. Workflow remains on fallback
-until auth completes
-and a headless test image passes; do not claim Antigravity images yet.
+`agy --version`, `agy --help` and `agy login --status` pass once signed
+in. Sign-in: start `agy login --no-browser` only when the user is ready
+to complete Google sign-in immediately (OAuth URL expires; never reuse an
+old one, never ask for codes in chat — user completes it via secure flow).
+**Where generated images land (learned 2026-12-14, do not repeat the
+morning mistake):** headless `agy -p` writes image artifacts under
+`~/.gemini/antigravity-cli/brain/<session-id>/`, NOT the working
+directory. After generating, find the newest image there
+(`ls -t ~/.gemini/antigravity-cli/brain/*/ | head`), copy it into
+`<run>/assets/`, verify dimensions/style, and record prompt + source path
+in research.md. An attempt that "returned no file" usually means the file
+is in that brain folder. Quota guard stands: max 2 images/account/slot.
 
 Verified from official Google sources (antigravity.google/docs,
 checked 2026-12-13):
@@ -165,10 +180,10 @@ checked 2026-12-13):
 - Image model: Antigravity platform image generation is Nano Banana
   family (official blog: Nano Banana 3 in Antigravity, 8 Dec 2026).
   Third-party reports (Aug-Dec 2026) say a built-in `generate_image`
-  tool works headlessly after sign-in and returns an artifact file
-  path; older reports conflict (hangs/no tool). Treat headless image
-  generation as UNVERIFIED for this VM until our own test image is
-  generated and checked. Aspect ratio is a tool field per reports;
+  tool works headlessly after sign-in. VERIFIED on this system
+  2026-12-14: test image generated (cut-paper robot, 756x1344, 9:16)
+  and found under ~/.gemini/antigravity-cli/brain/<session-id>/.
+  Aspect ratio is a tool field per reports;
   request 9:16 and verify actual dimensions, crop/pad locally.
 - Cost/quota: free tier exists; Google AI Pro/Ultra raise limits;
   rate limits and AI-credit pools vary by plan/task. Exact image
@@ -186,7 +201,8 @@ Image step in every slot (after storyboard validation, before voice):
    the image (all text added locally), no real-person likeness, no
    logos. Save to `<run>/assets/`, record prompt + date + tool output
    path in research.md, verify dimensions with ffprobe/file.
-2. Fallback (current state): papercut's bundled backdrops, paper-reel
+2. Fallback (whenever agy is missing/unauthenticated/errors/off-style):
+   papercut's bundled backdrops, paper-reel
    paper assets, studio assets, and locally composed covers
    (PIL/ffmpeg, DP style). The reel must never block on Antigravity.
 3. QA contact sheet must include the generated/fallback asset frames;
@@ -211,13 +227,15 @@ First-reel data: ~half of viewers left within 3 seconds on both accounts. From 2
 carousel renderer (spec JSON -> PNG slides, QA lint, cover A/B, contact
 sheet, alt text). Skill: ~/workspace/custom-skills/carousel-designer/.
 Proof: goals/ai-tech-instagram-reels-channel/files/carousel-proof/.
-Additive only; reels workflow/schedules/voices unchanged. Daily carousel
-schedule pending user proof review + slot decision (proposed 12:00 produce
-/ 13:00 publish IST).
+Additive only; reels workflow/schedules/voices unchanged.
 Carousel daily schedule live 2026-12-13: cron ai-tech-carousel-daily,
-produce 12:00 PM IST, publish target 1:00 PM IST both accounts, approval
-gate before publish, day-by-day improvement loop (performance +
-improvement logs in goal hidden_files). Proof v2 published 2026-12-13:
+produce 12:00 PM IST, publish 1:00 PM IST both accounts, self-recheck
+auto-publish (no user-approval gate), day-by-day improvement loop
+(performance + improvement logs in goal hidden_files).
+**Publish directly at 13:00 — do NOT use Instagram scheduling:** the
+connector's scheduled-post route returned HTTP 403 on 2026-12-14 and the
+carousel went out ~23 min late. Produce by ~12:45, self-recheck, then
+publish immediately at/around 13:00. Proof v2 published 2026-12-13:
 EN https://www.instagram.com/p/Dg5YPPtExd1/ HI https://www.instagram.com/p/Dg5YXN3E6SM/
 
 ## Self-recheck + auto-publish (user instruction 2026-12-14 00:50 IST)
@@ -237,7 +255,7 @@ Any check fails/uncertain: fix within slot and recheck, else HOLD publish
 and message user with reason — never publish failing content. Uncertain
 publish outcome: check profile before any retry, never blind-retry.
 After publishing, report to user with live links, preview files, and what
-was checked. Earlier approval-gate lines above are superseded by this.
+was checked.
 
 ## Reels upgrade (user feedback 2026-12-14 09:10 IST)
 - Topic diversity: 8-pillar rotation, morning/evening pillars
@@ -250,10 +268,10 @@ was checked. Earlier approval-gate lines above are superseded by this.
   cites pattern followed; updated from own performance data.
 - Asset density: every scene >=1 named visual asset beyond
   text/background; cover+payoff richest; checked in storyboard
-  improvement pass and publish self-recheck. Antigravity verified
-  authenticated 2026-12-14 (agy login --status OK); headless image
-  attempt that morning returned no file, so local fallback remains
-  mandatory and quota guard max 2 images/account/slot stands.
+  improvement pass and publish self-recheck. Antigravity authenticated
+  and headless image generation verified 2026-12-14; images land in
+  ~/.gemini/antigravity-cli/brain/<session-id>/ (copy to run assets).
+  Local fallback remains mandatory; quota guard max 2 images/account/slot.
 - Reels daily improvement loop: previous insights ->
   goal hidden_files/reels_performance_log.jsonl -> one improvement
   + hypothesis in reels_improvement_log.md -> Sunday summary.

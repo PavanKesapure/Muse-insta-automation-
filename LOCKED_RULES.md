@@ -57,9 +57,13 @@ patterns only, never copy another creator's wording/visuals.
 Every scene ≥1 named visual asset beyond text/background (icon, chart,
 UI mockup, counter, stamp, illustration, prop); cover + payoff richest.
 Antigravity images max 2/account/slot, cut-paper style, no text/logo/real
+person; generated files land in ~/.gemini/antigravity-cli/brain/<session-id>/
+(copy newest image into run assets/, verify dimensions — not the cwd)
 person in image; local fallback always ready, never block production.
 
 ## Carousel (daily 13:00)
+Publish DIRECTLY at 13:00; Instagram scheduling via connector returns
+HTTP 403 (learned 2026-12-14) — never schedule the post itself.
 Paper-brand (cream/ink/yellow, torn-edge), 1080×1350, 8–11 slides,
 numbered poster cover, one idea per slide, recap save-slide,
 save/share/question CTA. Comment-keyword bait banned everywhere.

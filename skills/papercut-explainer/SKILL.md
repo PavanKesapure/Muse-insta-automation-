@@ -32,21 +32,34 @@ setup below is the supported path here. The repo's own 9 stage skills live in
 ## Linux setup (already proven)
 ```bash
 export PAPERCUT_LIB=$HOME/workspace/tools/video-studio/repos/papercut-explainer/library
-export PAPERCUT_PY=$HOME/workspace/tools/video-venv/bin/python   # numpy+Pillow+soundfile OK
+python3 -m venv $HOME/workspace/tools/papercut-venv   # once
+$HOME/workspace/tools/papercut-venv/bin/pip install numpy Pillow soundfile
+export PAPERCUT_PY=$HOME/workspace/tools/papercut-venv/bin/python
 export PAPERCUT_CONFIG=$HOME/workspace/projects/<proj>/papercut-config.env  # keep config local, not ~/.config
-export CHROME_PATH=$HOME/.cache/puppeteer/chrome/linux-158.0.8127.88/chrome-linux64/chrome
+# Chrome: use the puppeteer chrome-headless-shell installed by setup.sh —
+# resolve the version dir dynamically, never hardcode a version:
+export CHROME_PATH=$(ls -d $HOME/.cache/puppeteer/chrome-headless-shell/*/chrome-headless-shell-linux64/chrome-headless-shell | sort -V | tail -1)
 bash $PAPERCUT_LIB/new_episode.sh <series-dir> 01-slug CompId out-name   # npm i inside episode (~40s, 484MB)
 ```
 - Remotion's own headless-Chrome download timed out on this VM: always pass
   `--browser-executable=$CHROME_PATH` to `remotion still/render`.
-- Skip the repo Qwen3-TTS voice pipeline (4-6GB, least-tested part). Use studio
-  Kokoro Hindi or the user's approved voice takes + hand-written timing (below).
+- Skip the repo Qwen3-TTS voice pipeline (4-6GB, least-tested part). Locked
+  voice for @aionpaper.daily is Chatterbox English (Multilingual V3,
+  exaggeration 0.7 / cfg 0.5 / temperature 0.8 — frozen, never change) via
+  `~/workspace/tools/reels-system/voice.py`; Kokoro `am_onyx` is only the
+  timed fallback. Hand-written word timing (below) still applies.
 
 ## Episode workflow (proof-proven)
-Project example: `~/workspace/projects/paper_styles_demo/papercut-series/episodes/01-sentry/`
-1. `narration/script.json`: `[{"id":"l1_hook","text":"Roman Hinglish line"}, ...]`
-2. Voice takes in `narration/voice/final_narrator/<id>.wav` (Kokoro `hm_omega`,
-   `lang='hi'`, Devanagari `say` text - see `paper-reel` skill) and
+Episode scaffold bootstrap (fresh machine): clone the engine (setup.sh),
+`npm install` is done per-episode by `new_episode.sh` (~484MB
+node_modules; reuse across episodes with `DONOR=<old episode>/papercut/node_modules`).
+Keep ONE long-lived series dir (e.g.
+`~/workspace/projects/papercut-series/`) and scaffold each reel as a new
+episode inside it so node_modules/assets are reused; renders sequential.
+1. `narration/script.json`: `[{"id":"l1_hook","text":"English line"}, ...]`
+   (this style is English-only: @aionpaper.daily; Hinglish goes to paper-reel)
+2. Voice takes in `narration/voice/final_narrator/<id>.wav` (Chatterbox EN
+   via voice.py, split per line; Kokoro `am_onyx` only as fallback) and
    `narration/timing_narrator.js`:
    `const VO = {"order":[ids], "seg":{id:{"dur":s,"file":"voice/final_narrator/<id>.wav","words":[{"w","s","e"}]}}};`
    Word s/e are seconds relative to the line; estimated spread is acceptable.
@@ -54,14 +67,15 @@ Project example: `~/workspace/projects/paper_styles_demo/papercut-series/episode
    `examples/hello-reel/scenes/`): `Backdrop` name from
    `library/papercut/public/bg/backdrops/backdrops.json` (24 sets), `OrbitCamera`
    + `Depth`, `Critter` with `acc` (cap/hardhat/headphones/visor/monocle...) and
-   `tag`, `PopIn at={cue('word')}` props, `Pill` labels. CTA scene: `CtaPhoneDM`
-   with `keyword`, `typeAt={cue('comment')}`. Cue words must exist in that scene's
-   line or `cueOf` throws. Read `library/papercut/CATALOG.md` for kit props, not
+   `tag`, `PopIn at={cue('word')}` props, `Pill` labels. Final scene: payoff +
+   real-question CTA on screen (comment-keyword/DM bait is BANNED on these
+   accounts — never use `CtaPhoneDM` keyword mechanics). Cue words must exist
+   in that scene's line or `cueOf` throws. Read `library/papercut/CATALOG.md` for kit props, not
    the kit source.
 4. `papercut/episode.json`: comp/out, `bed` (e.g. `marimba-Am-120`), hook title
    (`lines`/`hot`/`hold`), `scenes` [[sceneId,lineId,0]...], `banners` per scene
    (hard fact the voice does not repeat), `cuts` (e.g. `tapePull`).
-5. Build + check + render (sequential; concurrency 2 on this VM):
+5. Build + check + render (sequential only; concurrency 1, see critical note):
    ```bash
    cd <episode>/papercut
    python3 $PAPERCUT_LIB/papercut/stubs.py
@@ -90,3 +104,5 @@ Project example: `~/workspace/projects/paper_styles_demo/papercut-series/episode
   for scaffold, audio render, still, full render).
 - Per-episode node_modules ~484MB; reuse via `DONOR=<old episode>/papercut/node_modules`
   env when scaffolding more episodes in a series.
+- Account lock: papercut-explainer = English @aionpaper.daily only.
+  Hinglish @kagazparai = paper-reel. Never swap; opus kinetic banned.

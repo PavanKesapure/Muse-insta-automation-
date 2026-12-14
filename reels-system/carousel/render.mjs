@@ -15,7 +15,14 @@ import { execFileSync } from 'child_process';
 const here = dirname(fileURLToPath(import.meta.url));
 const tokens = JSON.parse(readFileSync(join(here, 'tokens.json'), 'utf8'));
 const C = tokens.colors;
-const FONT_DIR = resolve(here, '../../assets/fonts');
+// Fonts: setup.sh downloads OFL fonts to ~/workspace/tools/assets/fonts/
+// (Anton, Bebas Neue, Archivo, Noto Sans Devanagari). Override with
+// CAROUSEL_FONT_DIR. Installed layout: tools/reels-system/carousel/render.mjs
+// -> ../../assets/fonts = tools/assets/fonts. Repo layout fallback: ./fonts.
+const FONT_DIR = [process.env.CAROUSEL_FONT_DIR,
+  resolve(here, '../../assets/fonts'), resolve(here, 'fonts')]
+  .find(d => d && existsSync(join(d, 'Anton-Regular.ttf')))
+  || resolve(here, '../../assets/fonts');
 
 const args = process.argv.slice(2);
 const specPath = args[args.indexOf('--spec') + 1];
@@ -37,7 +44,7 @@ function chromePath() {
     const p = join(base, v, 'chrome-headless-shell-linux64/chrome-headless-shell');
     if (existsSync(p)) return p;
   }
-  throw new Error('chrome-headless-shell not found');
+  throw new Error('chrome-headless-shell not found under ~/.cache/puppeteer — run setup.sh (npx @puppeteer/browsers install chrome-headless-shell@stable)');
 }
 async function loadPlaywright() {
   try { return (await import('playwright-core')).chromium; }

@@ -25,13 +25,19 @@ end-to-end recreate karo, schedules ke saath. Kuch cheezein pakki hain:
 5. Instagram accounts @aionpaper.daily aur @kagazparai connector se link
    karne mein meri madad karo (login main khud secure flow se karunga).
    Password/OTP chat mein kabhi mat mangna.
-6. schedules/ wale teeno cron jobs bilkul waise hi recreate karo: subah
+6. Pehle goal/tracked item ai-tech-instagram-reels-channel banao (cron owner
+   pehle exist karna chahiye), phir schedules/ wale teeno cron jobs bilkul
+   waise hi recreate karo: subah
    05:00 production → 07:00 publish, dopahar 12:00 carousel → 13:00 publish,
    shaam 17:00 production → 19:00 publish, timezone Asia/Kolkata.
 7. state/ ke logs goal workspace mein rakho taaki topic dedupe aur
    improvement history continue rahe.
-8. Sab verify karke report do: skills, engines, voices ke sample, carousel
-   test render, schedules read-back, accounts connected. Phir agla slot
+8. README ki first-run verification checklist poori chalao: fonts + chrome
+   present, dono voice sample, dono style test render, carousel contact
+   sheet, publish --dry-run dono account resolve kare, Antigravity test
+   image ~/.gemini/antigravity-cli/brain/ mein mili ya fallback confirm.
+   Carousel 13:00 par DIRECT publish hoga, Instagram scheduling 403 deta
+   hai. Sab verify karke report do. Phir agla slot
    apne aap chalega — tum khud recheck karke approve karke upload karna,
    jaise LOCKED_RULES.md mein likha hai.
 
