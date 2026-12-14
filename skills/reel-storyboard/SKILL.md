@@ -81,8 +81,10 @@ First-reel data showed ~half of viewers leaving within 3 seconds. Scene 1 (first
 - Cover/hook scene and payoff scene are the richest: layered assets
   (e.g. counter + stamp + prop), not a title card.
 - storyboard_notes.md lists per-scene asset + source (bundled
-  papercut/paper-reel assets, locally composed, or Antigravity image
-  gen — authenticated, max 2 images/account/slot, fallback local).
+  Muse native image gen (media.generate_image, primary hero art) +
+  local SVG library ~/workspace/tools/reels-system/art/svg/ + CSS scenes;
+  Antigravity OPTIONAL only when quota returns, never block. See
+  ~/workspace/tools/reels-system/art/README.md).
 - Improvement pass adds check 8: asset density — count scenes with
   a named asset; below 100% = fix before validate. Self-recheck
   before publish re-verifies asset density on contact sheet.

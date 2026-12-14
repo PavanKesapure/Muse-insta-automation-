@@ -89,7 +89,15 @@ Prereqs: Node 20+, Python 3.12, ffmpeg, git, ~12 GB free disk, 8 GB RAM
      Chatterbox output carries Resemble's PerTh watermark. Generation is slow
      on CPU (~20 min per 40 s reel per language, ~5.5 GB peak RAM) — voices
      first, renders after, never parallel. Kokoro is the timed fallback.
-4. **Antigravity CLI** (optional image assets): install from
+4. **Art stack (no Antigravity dependency, 2026-12-14)**: PRIMARY hero art
+   = Muse native `media.generate_image` (verified poster quality, textless,
+   mascot bible, subject in lower half, empty cream top for headline, view
+   before use, max ~2-3 per carousel/reel) + local SVG library
+   `reels-system/art/svg/` (mascot poses/props/scenes, renderer supports
+   .svg) + CSS devices + Pillow padding. Full doc:
+   `reels-system/art/README.md`. Antigravity below is OPTIONAL only when
+   quota returns — never block/wait on it.
+   **Antigravity CLI** (optional image assets): install from
    https://antigravity.google/cli/install.sh to `~/workspace/tools/antigravity/agy`,
    sign in once with Google OAuth (user completes it via secure flow; never
    paste codes in chat; start `agy login --no-browser` only when the user
@@ -126,8 +134,8 @@ Prereqs: Node 20+, Python 3.12, ffmpeg, git, ~12 GB free disk, 8 GB RAM
    - carousel renderer test spec -> slides + contact sheet, QA lint PASS
    - `pipeline.py publish --run <test-run> --self-recheck-passed --dry-run`
      resolves BOTH accounts by handle correctly
-   - Antigravity test image found in `~/.gemini/antigravity-cli/brain/*/`
-     (or fallback confirmed working)
+   - Muse native hero art test image viewed/verified textless + SVG
+     library renders in carousel spec (Antigravity only if quota available)
    - topic/performance logs present in goal hidden_files; schedules
      read-back verified (05:00/12:00/17:00 Asia/Kolkata)
    Then let the next slot run. Carousel note: publish DIRECTLY at 13:00 —

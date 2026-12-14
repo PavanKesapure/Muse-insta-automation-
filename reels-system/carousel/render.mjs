@@ -62,7 +62,7 @@ const specDir = dirname(resolve(specPath));
 const artCache = {};
 const artURI = (rel) => { if (!rel) return ''; if (!artCache[rel]) {
   const fp = resolve(specDir, rel); const ext = fp.split('.').pop().toLowerCase();
-  const mime = ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : 'image/jpeg';
+  const mime = ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : ext === 'svg' ? 'image/svg+xml' : 'image/jpeg';
   artCache[rel] = `data:${mime};base64,` + readFileSync(fp).toString('base64'); } return artCache[rel]; };
 const css = `
 @font-face{font-family:Anton;src:url(data:font/ttf;base64,${fontB64('Anton-Regular.ttf')})}

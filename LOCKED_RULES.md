@@ -56,10 +56,13 @@ patterns only, never copy another creator's wording/visuals.
 ## Assets
 Every scene ≥1 named visual asset beyond text/background (icon, chart,
 UI mockup, counter, stamp, illustration, prop); cover + payoff richest.
-Antigravity images max 2/account/slot, cut-paper style, no text/logo/real
-person; generated files land in ~/.gemini/antigravity-cli/brain/<session-id>/
-(copy newest image into run assets/, verify dimensions — not the cwd)
-person in image; local fallback always ready, never block production.
+ART STACK (no Antigravity dependency, 2026-12-14 quota exhausted):
+PRIMARY hero art = Muse native media.generate_image (verified poster
+quality, textless, mascot bible, subject lower half, empty cream top,
+view before use, max ~2-3 per carousel/reel) + local SVG library
+reels-system/art/svg/ (mascot poses/props/scenes; renderer supports .svg)
++ CSS devices + Pillow padding. Antigravity OPTIONAL only when quota
+returns — never block/wait. Full doc: reels-system/art/README.md.
 
 ## Carousel (daily 13:00)
 Publish DIRECTLY at 13:00; Instagram scheduling via connector returns

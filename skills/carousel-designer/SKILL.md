@@ -241,3 +241,12 @@ color with identical layout grammar = FAIL, do not show/publish.
    Any fail = redesign before publish, hold if slot cannot fit.
 Proof v2 test: goal files/carousel-test-v2/ (EN case-file "Your AI Is Lying To
 You" 8 slides noir; HI comic-strip "Mummy Ko AI Sikhaya — 7 Din" 9 slides bright).
+
+## ART WITHOUT ANTIGRAVITY (2026-12-14, quota exhausted)
+Primary art = Muse native `media.generate_image` (verified poster quality,
+mascot bible followed, textless, no watermark) + local SVG library
+(`~/workspace/tools/reels-system/art/svg/`: mascot poses, props, scenes) +
+CSS devices. Full workflow/verdicts: `~/workspace/tools/reels-system/art/README.md`.
+Antigravity is OPTIONAL only when quota returns — never block, never wait.
+Prompt: subject in lower half, empty cream top for headline; view every
+image before use; Pillow-pad top if subject too high. Plain cover still banned.

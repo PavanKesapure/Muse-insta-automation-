@@ -1,0 +1,10 @@
+/home/hatch/workspace/goals/ai-tech-instagram-reels-channel/files/carousel-test-repos/assets:
+en_ponytail_cover.jpg
+en_ponytail_ladder.jpg
+hi_llmfit_railway.jpg
+
+/home/hatch/workspace/goals/ai-tech-instagram-reels-channel/files/carousel-test-v2/assets:
+en_detective_cover.jpg
+en_evidence_scene.jpg
+hi_comic_cover.jpg
+hi_comic_scene.jpg
