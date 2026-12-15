@@ -31,3 +31,7 @@ jahan insights de. Jo metric na mile, invent mat karo.
 - Evening 14 Dec metrics checked 04:59 IST: EN Views 26, Viewers 14, Average watch time 11s, Reels skip rate 53.3%, Likes 1, Saves 1, Shares/Follows 0. HI Views 33, Viewers 23, Average watch time 9s, Reels skip rate 70.8%, Likes 3, Comments 1, Shares/Saves/Follows 0.
 - Read: avg watch improved vs 14 Dec morning (EN 7s->11s, HI 5s->9s) so proof-card hooks hold better, but skip still >50% and shares 0. Repo topics too niche for cold viewers.
 - Today's ONE improvement: human-pain/deadline hook in frame 0 (whole-country free AI / student free-year deadline) + comment CTA end-card (new user rule) + specific share-trigger line. Hypothesis: relatable pain + deadline cuts skip below 50% and comment CTA lifts comments from 0-1; check 16 Dec morning.
+
+## 2026-12-15 evening check (same ONE improvement, no stacking)
+- Morning metrics checked ~17:00 IST: EN Views 42, Viewers 36, Likes 3, Shares/Saves/Comments/Follows 0, Average watch time 5s, Reels skip rate 55.3%. HI Views 141, Viewers 119, Likes 1, Comments 1, Shares 8, Saves 2, Follows 0, Average watch time 6s, Reels skip rate 55.8%.
+- Read: HI human-pain/deadline + share-trigger worked (8 shares, best share count yet); skip still >55% both, avg watch low. Evening applies SAME improvement (human-pain hook frame 0 + comment CTA + specific share-trigger), no second variable: EN one-agent developer pain, HI creator voiceover pain. Hypothesis check 16 Dec morning.
