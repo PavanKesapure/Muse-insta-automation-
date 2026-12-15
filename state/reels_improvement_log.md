@@ -26,3 +26,8 @@ jahan insights de. Jo metric na mile, invent mat karo.
 - Morning metrics checked 16:56 IST: EN Views 219, Average watch time 7s, Reels skip rate 61.3%, Likes 5, Shares/Saves/Follows 0. HI Views 819, Average watch time 5s, Reels skip rate 53.2%, Likes 8, Saves 1, Shares/Follows 0.
 - Skip rate still >50% both accounts despite hook rule; avg watch low. Today's ONE improvement (set in morning: pillar rotation + script scoring >=80 + reference patterns + asset density) applied again this evening, not stacked: repo-card + star counter + payoff hero visual in frame 0-2s, pattern interrupt star counter ~3s, scored scripts EN 88 / HI 89.
 - Hypothesis: concrete repo proof (stars/card) in first 2s cuts skip rate vs abstract news hook; check 15 Dec morning.
+
+## 2026-12-15 morning check + ONE improvement
+- Evening 14 Dec metrics checked 04:59 IST: EN Views 26, Viewers 14, Average watch time 11s, Reels skip rate 53.3%, Likes 1, Saves 1, Shares/Follows 0. HI Views 33, Viewers 23, Average watch time 9s, Reels skip rate 70.8%, Likes 3, Comments 1, Shares/Saves/Follows 0.
+- Read: avg watch improved vs 14 Dec morning (EN 7s->11s, HI 5s->9s) so proof-card hooks hold better, but skip still >50% and shares 0. Repo topics too niche for cold viewers.
+- Today's ONE improvement: human-pain/deadline hook in frame 0 (whole-country free AI / student free-year deadline) + comment CTA end-card (new user rule) + specific share-trigger line. Hypothesis: relatable pain + deadline cuts skip below 50% and comment CTA lifts comments from 0-1; check 16 Dec morning.
