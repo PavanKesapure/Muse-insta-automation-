@@ -248,7 +248,36 @@ mark{background:linear-gradient(transparent 52%,${C.yellow} 52%);color:inherit;p
  background-image:repeating-linear-gradient(transparent 0 62px,#0E7C7B33 62px 64px)}
 .diary-hand{font-family:Caveat,'Baloo 2',cursive;font-weight:700;font-size:58px;line-height:1.28;color:${C.ink}}
 .burst{position:absolute;z-index:6;background:${C.stampRed};color:#fff;font-family:Anton,'Baloo 2';text-align:center;
+
  clip-path:polygon(50% 0,62% 18%,82% 6%,84% 28%,100% 34%,90% 52%,100% 68%,84% 74%,86% 96%,66% 86%,50% 100%,36% 86%,14% 96%,16% 72%,0 62%,10% 46%,0 28%,18% 24%,20% 4%,38% 16%)}
+
+/* ---- v6: visual-dictionary + khata-bahi ledger families ---- */
+.dict-tabs{position:absolute;right:0;top:250px;display:flex;flex-direction:column;gap:10px;z-index:6}
+.dict-tabs i{font-style:normal;font-family:Anton;font-size:34px;line-height:1;padding:14px 16px 14px 24px;border:4px solid ${C.ink};border-right:0;background:${C.paper};color:${C.inkSoft}}
+.dict-tabs i.on{background:${C.stampRed};color:#fff;transform:translateX(-18px);box-shadow:6px 6px 0 ${C.ink}}
+.dict-card{background:${C.paper};border:5px solid ${C.ink};box-shadow:16px 16px 0 ${C.ink};padding:34px 42px;position:relative;
+ background-image:repeating-linear-gradient(transparent 0 62px,${C.accent2||C.ink}24 66px 68px)}
+.dict-pron{font-family:Fraunces,serif;font-style:italic;font-size:42px;color:${C.inkSoft}}
+.dict-def{font-size:45px;line-height:1.32;font-weight:700;color:${C.ink}}
+.dict-pic{font-family:Caveat,cursive;font-weight:700;font-size:52px;line-height:1.15;color:${C.accent2||C.ink};transform:rotate(-1.2deg)}
+.dict-chip{display:inline-block;background:${C.accent2||C.ink};color:#fff;font-weight:800;font-size:35px;line-height:1.25;padding:12px 26px;border:4px solid ${C.ink};box-shadow:8px 8px 0 ${C.ink};transform:rotate(.8deg)}
+.dict-ex{font-family:Fraunces,serif;font-style:italic;font-size:41px;line-height:1.3;color:${C.inkSoft}}
+.cheat-row{display:flex;align-items:baseline;gap:22px;padding:15px 6px;border-bottom:4px dashed ${C.cream}55}
+.cheat-row .term{font-family:Anton;font-size:50px;color:${C.yellow};text-transform:uppercase;white-space:nowrap}
+.cheat-row .def{font-size:43px;font-weight:600;color:${C.cream};line-height:1.25}
+.ledger-paper{position:relative;border:5px solid ${C.ink};filter:drop-shadow(14px 14px 0 ${C.ink});padding:48px 44px 56px 96px;min-height:940px;display:flex;flex-direction:column;background-color:${C.paper};
+ background-image:linear-gradient(90deg,transparent 0 66px,${C.stampRed}99 66px 70px,transparent 70px),repeating-linear-gradient(transparent 0 64px,${C.accent2||C.ink}2E 64px 66px);
+ clip-path:polygon(0 0,100% 0,100% 98.6%,97% 100%,93% 98.8%,88% 100%,82% 98.7%,76% 100%,70% 98.8%,63% 100%,57% 98.7%,50% 100%,44% 98.8%,38% 100%,31% 98.7%,25% 100%,19% 98.8%,13% 100%,7% 98.7%,3% 100%,0 98.8%)}
+.ledger-paper.dark{background-color:${C.ink};color:${C.cream};
+ background-image:linear-gradient(90deg,transparent 0 66px,${C.stampRed}CC 66px 70px,transparent 70px),repeating-linear-gradient(transparent 0 64px,${C.cream}26 64px 66px)}
+.ledger-head{font-family:'Baloo 2',Anton,'Noto Sans Devanagari',sans-serif;font-weight:800;line-height:1.06}
+.ledger-head .hl{color:${C.stampRed}}
+.ledger-body{font-size:46px;line-height:1.42;font-weight:600}
+.amount-col{flex:none;width:322px;border-left:5px double ${C.stampRed};padding-left:28px;display:flex;flex-direction:column;gap:18px}
+.amount-row{font-family:Caveat,cursive;font-weight:700;font-size:45px;line-height:1.12;color:#1D4E9E;border-bottom:3px dashed ${C.ink}44;padding-bottom:10px}
+.ledger-paper.dark .amount-row{color:${C.yellow};border-bottom-color:${C.cream}55}
+.ink-note{font-family:Caveat,cursive;font-weight:700;font-size:58px;line-height:1.15;color:#1D4E9E;transform:rotate(-1.4deg)}
+.ledger-paper.dark .ink-note{color:${C.yellow}}
 `;
 
 const badge = (text, x, y) => `<div class="badge" style="left:${x}px;top:${y}px">
@@ -259,7 +288,7 @@ function chrome(s, i, n, inner, decor = '') {
   const dots = Array.from({ length: n }, (_, k) => `<div class="dot${k === i ? ' on' : ''}"></div>`).join('');
   const pct = Math.round(((i + 1) / n) * 100);
   return `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body>
-  ${decor}<div class="grain"></div><div class="poster-frame"></div><div class="index-rail">${esc(spec.palette||'PAPER BRAND')} ✂ ${i+1} — ${n}</div>
+  ${decor}<div class="grain"></div><div class="poster-frame"></div>${['visual-dictionary','khata-bahi'].includes(spec.format) ? '' : `<div class="index-rail">${esc(spec.palette||'PAPER BRAND')} ✂ ${i+1} — ${n}</div>`}
   <div class="frame">
     <div class="progress"><i style="width:${pct}%"></i></div>
     <div class="top"><div class="handle">${esc(spec.handle)}</div><div class="count">${i + 1} / ${n}</div></div>
@@ -294,6 +323,17 @@ const deviceBlock = (s) => {
     </div>`;
   return s.example ? `<div class="bubble me" style="max-width:100%;margin-top:6px"><span class="who">${esc(s.exampleWho || 'TRY THIS PROMPT')}</span>${rich(s.example)}</div>` : '';
 };
+
+
+// dictionary A-Z side tabs: letters from this spec's entry words, active = current word
+const dictTabs = (active) => {
+  const letters = [...new Set(spec.slides.filter(x => x.type === 'dictEntry' && x.word)
+    .map(x => String(x.word).trim()[0].toUpperCase()))].sort();
+  const show = letters.length ? letters : ['A','C','O','R','T'];
+  return `<div class="dict-tabs">${show.map(L =>
+    `<i class="${L === active ? 'on' : ''}">${esc(L)}</i>`).join('')}</div>`;
+};
+const posterHl = s => rich(s).replace(/<mark>/g, '<span class="hl">').replace(/<\/mark>/g, '</span>');
 
 const T = {
   cover: (s, i, n) => chrome(s, i, n, `
@@ -544,6 +584,104 @@ const T = {
     `<img class="artbg" src="${artURI(s.art)}" style="object-position:${s.artPos || 'center 80%'}">
      <div style="position:absolute;inset:0;background:linear-gradient(${C.cream}F0 0%,${C.cream}AA 36%,transparent 60%);z-index:1"></div>
      ${s.marquee ? `<div class="marquee" style="bottom:118px">${esc(s.marquee)}</div>` : ''}`),
+  // ---- v6 FORMAT FAMILY C: visual dictionary (A-Z tabs, entry cards) ----
+  dictCover: (s, i, n) => chrome(s, i, n, `
+    <div style="position:relative;z-index:3;padding-right:64px">
+      ${s.kicker ? `<div class="kicker" style="font-size:37px">${esc(s.kicker)}</div>` : ''}
+      <h1 class="poster" style="font-size:${s.headlinePx || 138}px;margin:32px 0 26px">${posterHl(s.headline)}</h1>
+      ${s.sub ? `<p style="font-family:Fraunces,serif;font-style:italic;font-size:52px;font-weight:700;line-height:1.3;max-width:760px;background:${C.paper}E6;border:4px solid ${C.ink};box-shadow:8px 8px 0 ${C.ink};padding:18px 28px;transform:rotate(-.6deg)">${rich(s.sub)}</p>` : ''}
+      ${s.starpill ? `<div style="margin-top:34px"><span class="starpill">${esc(s.starpill)}</span></div>` : ''}
+    </div>`,
+    `<img class="artbg" src="${artURI(s.art)}" style="object-position:${s.artPos || 'center 78%'}">
+     <div class="scrim-top"></div>${dictTabs(null)}
+     ${s.badge ? badge(s.badge, 720, 660) : ''}`),
+  dictEntry: (s, i, n) => {
+    const wlen = String(s.word || '').length;
+    const wpx = s.wordPx || Math.min(wlen > 11 ? 86 : wlen > 7 ? 106 : 134, s.art ? 104 : 999);
+    const next = spec.slides.slice(i + 1).find(x => x.type === 'dictEntry');
+    return chrome(s, i, n, `
+    <div style="margin:auto 0;padding-right:78px;position:relative">
+      ${s.tab ? `<div class="tab" style="margin-bottom:20px">${esc(s.tab)}</div>` : ''}
+      <h1 class="poster" style="font-size:${wpx}px">${esc(s.word || s.headline || '')}</h1>
+      ${s.pron ? `<div class="dict-pron" style="margin:10px 0 4px">/${esc(s.pron)}/</div>` : ''}
+      ${s.headline ? `<div style="font-family:Fraunces,serif;font-weight:900;font-size:56px;line-height:1.12;margin-bottom:22px">${rich(s.headline)}</div>` : ''}
+      <div class="dict-card" style="transform:rotate(${i % 2 ? .6 : -.6}deg)${s.art ? ';padding:28px 38px' : '' }"><div class="tape"></div>
+        <p class="dict-def">${rich(s.body)}</p>
+        ${s.paperPicture ? `<div class="dict-pic" style="margin-top:20px">paper picture: ${esc(s.paperPicture)}</div>` : ''}
+        ${s.chip ? `<div style="margin-top:24px"><span class="dict-chip">${esc(s.chip)}</span></div>` : ''}
+        ${s.example ? `<p class="dict-ex" style="margin-top:22px">&ldquo;${rich(s.example)}&rdquo;</p>` : ''}
+        ${next && !s.art ? `<div style="margin-top:24px;border-top:4px dashed ${C.ink}44;padding-top:16px;font-family:Bebas;font-size:36px;letter-spacing:3px;color:${C.inkSoft}">NEXT ENTRY → ${esc(next.word)}</div>` : ''}
+      </div>
+      ${s.art ? `<div class="artstrip" style="height:${Math.min(s.artH || 175, 175)}px;margin-top:24px;transform:rotate(.7deg)"><img src="${artURI(s.art)}" style="object-position:${s.artPos || 'center'}"></div>` : ''}
+    </div>`,
+    `${dictTabs(String(s.word || ' ')[0].toUpperCase())}
+     <div class="ghost" style="left:-24px;bottom:40px;font-size:400px">${esc(String(s.word || '?')[0].toUpperCase())}</div>
+     `);
+  },
+  dictCheatSheet: (s, i, n) => chrome(s, i, n, `
+    <div style="margin:auto 0;position:relative;z-index:3">
+      ${s.tab ? `<div class="tab" style="margin-bottom:30px">${esc(s.tab)}</div>` : ''}
+      <h1 class="poster poster-light" style="font-size:96px;margin-bottom:28px">${posterHl(s.headline)}</h1>
+      <div>${(s.items || []).map(it => { const [term, ...rest] = String(it).split('=');
+        return `<div class="cheat-row"><span class="term">${esc(term.trim())}</span><span class="def">${rich(rest.join('=').trim())}</span></div>`; }).join('')}</div>
+      ${s.stamp ? `<div style="margin-top:38px;text-align:center"><span class="verdict-stamp" style="font-size:52px">${esc(s.stamp)}</span></div>` : ''}
+    </div>`,
+    `<div style="position:absolute;inset:0;background:${C.ink};z-index:0"></div>${dictTabs(null)}
+     <div class="cutline" style="bottom:150px;border-top-color:${C.cream}66"></div>${doodle.scissors(60, 1128)}
+`),
+  dictCta: (s, i, n) => chrome(s, i, n, `
+    <div style="margin:auto 0;padding-right:78px;position:relative">
+      ${s.kicker ? `<div class="kicker" style="font-size:37px">${esc(s.kicker)}</div>` : ''}
+      <h1 class="poster" style="font-size:${s.headlinePx || 96}px;margin:34px 0 40px">${posterHl(s.headline)}</h1>
+      ${(s.items || []).map((it, k) => `<div class="checkrow" style="transform:rotate(${k % 2 ? .6 : -.6}deg)"><div class="box">✓</div><p>${rich(it)}</p><div class="n">0${k + 1}</div></div>`).join('')}
+      ${s.stamp ? `<div style="margin-top:40px"><span class="stamp">${esc(s.stamp)}</span></div>` : ''}
+      ${s.question ? `<div class="speech" style="margin-top:52px;transform:rotate(.7deg)"><span class="who">${esc(s.questionWho || 'YOUR TURN')}</span>${rich(s.question)}</div>` : ''}
+    </div>`,
+    `${dictTabs(null)}<div class="ghost" style="right:90px;top:150px;font-size:420px">?</div>
+`),
+
+  // ---- v6 FORMAT FAMILY D: khata-bahi ledger (red margin, amount column, ink notes) ----
+  ledgerCover: (s, i, n) => chrome(s, i, n, `
+    <div style="position:relative;z-index:3">
+      ${s.kicker ? `<div class="kicker" style="font-size:37px">${esc(s.kicker)}</div>` : ''}
+      <h1 class="ledger-head" style="font-size:${s.headlinePx || 104}px;margin:32px 0 26px;text-shadow:6px 6px 0 ${C.yellow}">${posterHl(s.headline)}</h1>
+      ${s.sub ? `<p style="font-size:47px;font-weight:700;line-height:1.35;max-width:800px;background:${C.paper}E6;border:4px solid ${C.ink};box-shadow:8px 8px 0 ${C.ink};padding:20px 28px;transform:rotate(-.6deg)">${rich(s.sub)}</p>` : ''}
+      ${s.starpill ? `<div style="margin-top:34px"><span class="starpill">${esc(s.starpill)}</span></div>` : ''}
+    </div>`,
+    `<img class="artbg" src="${artURI(s.art)}" style="object-position:${s.artPos || 'center 78%'}">
+     <div class="scrim-top"></div>
+     <div style="position:absolute;left:66px;top:0;bottom:0;width:5px;background:${C.stampRed}B3;z-index:2"></div>
+     ${s.badge ? badge(s.badge, 770, 620) : ''}`),
+  ledgerPage: (s, i, n) => chrome(s, i, n, `
+    <div style="margin:auto 0;position:relative">
+      <div class="ledger-paper${s.dark ? ' dark' : ''}" style="transform:rotate(${i % 2 ? .5 : -.5}deg)${s.art ? ';min-height:0' : ''}">
+        ${s.tab ? `<div class="tab" style="margin-bottom:28px;align-self:flex-start">${esc(s.tab)}</div>` : ''}
+        <h1 class="ledger-head" style="font-size:${s.art ? 76 : 84}px;margin-bottom:26px">${rich(s.headline)}</h1>
+        ${s.art ? `<div class="artstrip" style="height:${Math.min(s.artH || 215, 215)}px;margin-bottom:26px;transform:rotate(-.6deg)"><img src="${artURI(s.art)}" style="object-position:${s.artPos || 'center'}"></div>` : ''}
+        ${s.art && s.amountCol && s.amountCol.length ? `<div style="display:flex;gap:34px;flex-wrap:wrap;border-top:4px dashed ${C.ink}44;border-bottom:4px dashed ${C.ink}44;padding:14px 4px;margin-bottom:28px">${s.amountCol.map(a => `<span class="amount-row" style="border-bottom:0;padding-bottom:0">${esc(a)}</span>`).join('')}</div>` : ''}
+        <div style="display:flex;gap:36px;align-items:flex-start">
+          <div style="flex:1;min-width:0">
+            <p class="ledger-body" style="color:${s.dark ? C.cream : C.inkSoft}${s.art ? ';font-size:43px' : '' }">${rich(s.body)}</p>
+            ${s.inkNote ? `<div class="ink-note" style="margin-top:34px">✎ ${esc(s.inkNote)}</div>` : ''}
+          </div>
+          ${!s.art && s.amountCol && s.amountCol.length ? `<div class="amount-col">${s.amountCol.map(a => `<div class="amount-row">${esc(a)}</div>`).join('')}</div>` : ''}
+        </div>
+        ${!s.stamp && !s.art && String(s.body||'').length < 90 ? `<div style="margin-top:auto;align-self:flex-end;font-family:Anton;font-size:160px;line-height:.9;color:${C.ink};opacity:.09;padding-right:16px">₹</div>` : ''}
+        ${s.stamp ? `<div style="margin-top:auto;padding-top:40px;text-align:right"><span class="verdict-stamp" style="font-size:54px">${esc(s.stamp)}</span></div>` : ''}
+      </div>
+    </div>`,
+    `${doodle.spark(920, 260, 76, C.yellow, -10)}`),
+  ledgerCta: (s, i, n) => chrome(s, i, n, `
+    <div style="position:relative;z-index:3">
+      ${s.kicker ? `<div class="tab" style="font-size:40px">${esc(s.kicker)}</div>` : ''}
+      <h1 class="ledger-head" style="font-size:${s.headlinePx || 96}px;margin:36px 0 32px;text-shadow:6px 6px 0 ${C.yellow}">${posterHl(s.headline)}</h1>
+      ${s.body ? `<div><span class="stamp" style="font-size:46px">${esc(s.body)}</span></div>` : ''}
+      ${s.question ? `<div class="speech" style="margin-top:56px;max-width:860px;transform:rotate(.7deg)"><span class="who">${esc(s.questionWho || 'BATAO')}</span>${rich(s.question)}</div>` : ''}
+    </div>`,
+    `<img class="artbg" src="${artURI(s.art)}" style="object-position:${s.artPos || 'center 78%'}">
+     <div class="scrim-top"></div>
+     <div style="position:absolute;left:66px;top:0;bottom:0;width:5px;background:${C.stampRed}B3;z-index:2"></div>
+     ${s.marquee ? `<div class="marquee" style="bottom:118px">${esc(s.marquee)}</div>` : ''}`),
 
 };
 
@@ -551,12 +689,22 @@ const T = {
 const issues = [];
 const n = spec.slides.length;
 if (n < tokens.rules.slidesMin || n > tokens.rules.slidesMax) issues.push(`slide count ${n} outside ${tokens.rules.slidesMin}-${tokens.rules.slidesMax}`);
+// visible-word count: string values only (not JSON keys / art paths / type names).
+// Hard cap 55 incl. labels+chips; the <=38-word rule stays copy guidance for body text.
+const NON_VISIBLE = new Set(['type','art','artPos','device','cardStyle']);
+const visibleWords = (o, k) => NON_VISIBLE.has(k) ? 0
+  : typeof o === 'string' ? o.replace(/[*_~^]/g, '').split(/\s+/).filter(Boolean).length
+  : Array.isArray(o) ? o.reduce((a, x) => a + visibleWords(x), 0)
+  : o && typeof o === 'object' ? Object.entries(o).reduce((a, [kk, v]) => a + visibleWords(v, kk), 0) : 0;
+const COVER_TYPES = ['cover','coverArt','caseCover','comicCover','dictCover','ledgerCover'];
 spec.slides.forEach((s, i) => {
-  const words = JSON.stringify(s).replace(/\*\*/g, '').split(/\s+/).length;
-  if (words > 85) issues.push(`slide ${i + 1}: ${words} words (dense)`);
-  if (s.type === 'cover' && s.headline.replace(/\*\*/g, '').split(/\s+/).length > tokens.rules.hookWordsMax + 3)
-    issues.push(`cover headline long: "${s.headline}"`);
-  if (['coverArt','hero','ctaArt','caseCover','evidence','comicCover','comicDay','comicCta'].includes(s.type) && !s.art) issues.push(`slide ${i + 1}: ${s.type} needs art`);
+  const words = visibleWords(s);
+  if (words > 55) issues.push(`slide ${i + 1}: ${words} visible words (dense, cap 55)`);
+  if (!T[s.type]) issues.push(`slide ${i + 1}: unknown template type "${s.type}" (known: ${Object.keys(T).join(', ')})`);
+  if (COVER_TYPES.includes(s.type) && s.headline && s.headline.replace(/[*_~^]/g, '').split(/\s+/).filter(Boolean).length > tokens.rules.hookWordsMax)
+    issues.push(`cover headline >${tokens.rules.hookWordsMax} words: "${s.headline}"`);
+  if (['coverArt','hero','ctaArt','caseCover','evidence','comicCover','comicDay','comicCta','dictCover','ledgerCover','ledgerCta'].includes(s.type) && !s.art) issues.push(`slide ${i + 1}: ${s.type} needs art`);
+  if (s.art && !existsSync(resolve(specDir, s.art))) issues.push(`slide ${i + 1}: art file missing: ${s.art}`);
   if (i === 0 && s.type === 'cover' && (!spec.format || spec.format==='poster-listicle')) issues.push('cover: v3 requires coverArt (full-bleed art), plain cover banned');
   if (/comment\s+\w+\s+(to|for|and)/i.test(JSON.stringify(s))) issues.push(`slide ${i + 1}: comment-keyword bait banned`);
   if (i > 0 && s.type === spec.slides[i - 1].type && s.device && s.device === spec.slides[i - 1].device)
@@ -566,9 +714,13 @@ spec.slides.forEach((s, i) => {
 // anti-sameness: format family required, skeleton must match format
 const FAMILIES = { 'case-file': ['caseCover','evidence','interrogation','verdict','darkStat'],
   'comic-strip': ['comicCover','comicDay','diary','comicCta'],
-  'poster-listicle': ['coverArt','hero','window','darkStat','timeline','recap','ctaArt','list','comparison','stat','steps','cta'] };
+  'poster-listicle': ['coverArt','hero','window','darkStat','timeline','recap','ctaArt','list','comparison','stat','steps','cta'],
+  'visual-dictionary': ['dictCover','dictEntry','dictCheatSheet','dictCta'],
+  'khata-bahi': ['ledgerCover','ledgerPage','ledgerCta'] };
+// FAMILIES is the authority: a format named in tokens but not implemented here must
+// fail loudly at lint, never pass and crash on T[s.type] mid-render.
 if (!spec.format) issues.push('spec.format missing (anti-sameness: declare format family)');
-else if (!FAMILIES[spec.format] && !(tokens.formats||[]).includes(spec.format)) issues.push(`unknown format ${spec.format}`);
+else if (!FAMILIES[spec.format]) issues.push(`unknown/unimplemented format "${spec.format}" (implemented: ${Object.keys(FAMILIES).join(', ')})`);
 else if (FAMILIES[spec.format]) spec.slides.forEach((s,i)=>{ if(!FAMILIES[spec.format].includes(s.type)) issues.push(`slide ${i+1}: type ${s.type} not in ${spec.format} family (skeleton mismatch)`); });
 
 function lum(hex) { const c = [1, 3, 5].map(i => parseInt(hex.substr(i, 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; }
@@ -576,6 +728,8 @@ const contrast = (a, b) => (Math.max(lum(a), lum(b)) + .05) / (Math.min(lum(a), 
 for (const [fg, bg] of [[C.ink, C.cream], [C.inkSoft, C.paper], [C.cream, C.ink], [C.ink, C.yellow]])
   if (contrast(fg, bg) < tokens.rules.contrastMin) issues.push(`contrast ${fg} on ${bg} = ${contrast(fg, bg).toFixed(2)} < ${tokens.rules.contrastMin}`);
 
+const fatal = issues.filter(x => /unknown template type|unknown\/unimplemented format|not in .* family|art file missing/.test(x));
+if (fatal.length) { console.log('QA ISSUES (fatal, not rendered):\n- ' + issues.join('\n- ')); process.exit(1); }
 const chromium = await loadPlaywright();
 const browser = await chromium.launch({ executablePath: chromePath(), args: ['--no-sandbox', '--font-render-hinting=none'] });
 const page = await browser.newPage({ viewport: { width: 1080, height: 1350 } });
@@ -585,7 +739,7 @@ async function shoot(html, file) {
   await page.evaluate(() => document.fonts.ready);
   const overflow = await page.evaluate(() => {
     const bad = [];
-    document.querySelectorAll('p,.checkrow,.node').forEach(el => {
+    document.querySelectorAll('p,.checkrow,.node,.dict-card,.ledger-paper,.amount-row,.cheat-row').forEach(el => {
       if (el.scrollHeight > el.clientHeight + 6 || el.scrollWidth > el.clientWidth + 6)
         bad.push(el.className + ':' + el.textContent.slice(0, 40));
     });

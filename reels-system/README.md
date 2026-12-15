@@ -3,7 +3,10 @@
 Full system from schedule to upload for the two AI/tech accounts.
 LOCKED styles (2026-12-13 17:21 IST): @kagazparai (Hinglish) =
 paper-reel; @aionpaper.daily (English) = papercut-explainer. Opus
-kinetic NOT used. Each slot makes both versions of one topic.
+kinetic is BANNED on these accounts. Each slot makes a DIFFERENT topic
+and design per account (alag-topics rule, 2026-12-14; see end of file).
+Publishing is self-recheck + auto-publish (2026-12-14), NOT user
+approval per post.
 See locked mapping at the end of this file.
 
 ## Flow
@@ -18,11 +21,16 @@ See locked mapping at the end of this file.
      else fallback assets — see Image generation section)
   -> voice per account -> render (EN papercut / HI paper-reel)
   -> pipeline.py qa-video       (1080x1920, duration, audio, cover, contact sheet)
-  -> pipeline.py caption        (hook + takeaway + real question, 3-5 tags, no bait)
-  -> user approves exact video + caption + cover
-  -> pipeline.py publish --approved-by-user   (Instagram connector, duplicate-guarded)
-  -> pipeline.py log-topic      (30-day dedupe log)
-19:00 / 07:00 publish targets. No approval = no post. Uncertain publish = check, never retry.
+  -> caption (hook + takeaway + share-trigger + comment CTA + follow-reason, 3-5 tags, no fake bait)
+  -> SELF-RECHECK gate (strict checklist below; all PASS or HOLD + report)
+  -> publish via Instagram connector (duplicate-guarded)
+  -> log topic (30-day dedupe) + metrics.py register (pending metrics row)
+19:00 / 07:00 publish targets. Self-recheck fail/doubt = hold, never post.
+Uncertain publish = check profile first, never blind-retry.
+NOTE: pipeline.py still encodes the pre-2026-12-14 model (per-slot style
+incl. banned opus-kinetic, single topic, --approved-by-user gate) — do
+not use its publish/approval path; the locked process is CHANNEL_PLAN.md
++ this file until pipeline.py is rewritten (wave-1 audit P0).
 ```
 
 Run state lives in each run folder's `state.json`
@@ -39,8 +47,8 @@ so a restarted run resumes and a published run can never post twice.
 | [pytrends](https://github.com/GeneralMills/pytrends) | Google Trends velocity/related queries, India geo | **Optional add-on** for topic scoring signal. Unofficial API, can break; never the only source. |
 | [snscrape](https://github.com/JustAnotherArchivist/snscrape) / [twscrape](https://github.com/vladkens/twscrape) / Instaloader | Scrape X/Instagram without official API | **Avoid.** Needs account cookies/rotation, breaks often, risks the channel account. Trend research uses Muse social search + web verification instead. |
 | Unofficial uploaders (instagrapi-style) | Post via private Instagram API | **Avoid.** Ban risk for a brand-new channel. Official connector only. |
-| [akra skill](https://github.com/ryuxdsgn/akra/blob/main/skills/akra/SKILL.md) | Faceless Shorts workflow: niche scout → script → storyboard → build → QA → approval → upload, episode states | **Adopted the pattern**: episode state machine, storyboard gate, approval before upload, weekly review. |
-| [youtube-agentic-ai-studio](https://github.com/raunakpatil/youtube-agentic-ai-studio) | Research→fact-check→script→voice→render→publish pipeline | Reference only; YouTube-focused, our renderers are papercut/kinetic. |
+| [akra skill](https://github.com/ryuxdsgn/akra/blob/main/skills/akra/SKILL.md) | Faceless Shorts workflow: niche scout → script → storyboard → build → QA → approval → upload, episode states | **Adopted the pattern**: episode state machine, storyboard gate, weekly review. (Its approval-before-upload step is superseded here by self-recheck, 2026-12-14.) |
+| [youtube-agentic-ai-studio](https://github.com/raunakpatil/youtube-agentic-ai-studio) | Research→fact-check→script→voice→render→publish pipeline | Reference only; YouTube-focused, our renderers are papercut-explainer (EN) / paper-reel (HI). |
 
 ## Commands
 
@@ -50,17 +58,20 @@ python3 pipeline.py score-topics --input <run>/topics.json
 python3 pipeline.py validate-storyboard --storyboard <run>/storyboard.json
 python3 pipeline.py qa-video --video <run>/video.mp4 --cover <run>/cover.jpg --contact-sheet <run>/contact.jpg
 python3 pipeline.py caption --hook "..." --takeaway "...?" --tags AI,TechHindi,Hinglish --out <run>/caption.txt
-python3 pipeline.py publish --run <run>                    # marks awaiting approval
-python3 pipeline.py publish --run <run> --approved-by-user # uploads if account linked
+# pipeline.py publish is LEGACY (user-approval gate, superseded 2026-12-14
+# by self-recheck + auto-publish via the Instagram connector) — do not use.
+python3 metrics.py register --url <live-url> --kind reel --account <acct> \
+    --date <YYYY-MM-DD> --slot morning|evening --published-at <ISO+05:30> --from-runs
+python3 metrics.py due        # 24h/72h/7d checkpoint checks due now
+python3 metrics.py dashboard  # Sunday markdown dashboard
 python3 pipeline.py status
 ```
 
 ## Still pending (user side)
 
-1. Instagram signup with user's email/phone + password + possible OTP.
-2. Switch to Creator account, set name/bio/DP (kit in CHANNEL_PLAN.md).
-3. Link via Meta Accounts Center so publishing works.
-4. Kinetic native-vertical template adaptation (until then padded vertical).
+Accounts are live and linked (2026-12-13); signup/Creator/linking are
+done. Remaining manual items are tracked in CHANNEL_PLAN.md (name
+fields, category, highlights/pinned posts).
 
 ## Voice stack status (updated 2026-12-16)
 
@@ -126,10 +137,10 @@ on a 7.8GB VM).
   reel rejected on style, never publish it).
 
 Each cron slot (05:00/17:00 IST, publish targets 07:00/19:00) produces
-BOTH versions of one researched topic: shared trend research (IG+X),
-primary-source verification, scoring/dedupe and storyboard core;
-separate script, voice, render, caption, cover, QA and approval per
-account. Run files: `video_en_papercut.mp4`, `video_hi_paperreel.mp4`,
+(Superseded 2026-12-14 by alag topics/design per account — see end of
+file.) Shared trend research (IG+X) and primary-source verification;
+separate topic selection, script, voice, render, caption, cover, QA and
+self-recheck per account. Run files: `video_en_papercut.mp4`, `video_hi_paperreel.mp4`,
 `cover_en.jpg`, `cover_hi.jpg`, `caption_en.txt`, `caption_hi.txt`.
 Renders sequential (RAM-tight); papercut is the long pole, start early.
 
@@ -227,8 +238,9 @@ Additive only; reels workflow/schedules/voices unchanged. Daily carousel
 schedule pending user proof review + slot decision (proposed 12:00 produce
 / 13:00 publish IST).
 Carousel daily schedule live 2026-12-13: cron ai-tech-carousel-daily,
-produce 12:00 PM IST, publish target 1:00 PM IST both accounts, approval
-gate before publish, day-by-day improvement loop (performance +
+produce 12:00 PM IST, publish target 1:00 PM IST both accounts,
+self-recheck gate before publish (direct publish; connector scheduling
+returns 403), day-by-day improvement loop (performance +
 improvement logs in goal hidden_files). Proof v2 published 2026-12-13:
 EN https://www.instagram.com/p/Dg5YPPtExd1/ HI https://www.instagram.com/p/Dg5YXN3E6SM/
 
@@ -239,11 +251,13 @@ user-approval gate for scheduled daily content (morning/evening reels +
 waiting for user approval. Strict checklist, ALL must PASS before publish:
 facts verified vs primary source, no invented claims; correct
 account/style/language mapping (EN papercut @aionpaper.daily, Hinglish
-paper-reel @kagazparai, carousel paper-brand); hook rule for reels
-(payoff first 2s, pattern interrupt ~3s); voice correct (Chatterbox EN
-unchanged / Hindi v2, or noted Kokoro fallback); QA lint pass
+paper-reel @kagazparai, carousel per-account format/palette); hook rule
+for reels (payoff first 2s, pattern interrupt ~3s); voice correct
+(Muse built-in TTS atlas both accounts from 2026-12-16, or noted
+Chatterbox/Kokoro fallback); QA lint pass
 (dimensions, duration, audio levels, cover / carousel overflow+contrast);
-caption SEO + no engagement bait/comment-keyword; contact
+caption SEO + genuine comment CTA (question, or keyword only with the
+link really delivered in caption) + no fake bait; contact
 sheet/frames visually checked; topic not duplicate (30-day log).
 Any check fails/uncertain: fix within slot and recheck, else HOLD publish
 and message user with reason — never publish failing content. Uncertain
@@ -267,8 +281,10 @@ was checked. Earlier approval-gate lines above are superseded by this.
   attempt that morning returned no file, so local fallback remains
   mandatory and quota guard max 2 images/account/slot stands.
 - Reels daily improvement loop: previous insights ->
-  goal hidden_files/reels_performance_log.jsonl -> one improvement
-  + hypothesis in reels_improvement_log.md -> Sunday summary.
+  goal hidden_files/reels_performance_v2.jsonl via metrics.py (below) ->
+  one improvement + hypothesis in reels_improvement_log.md -> Sunday
+  dashboard. (v1 *_performance_log.jsonl files are kept read-only
+  history; do not append to them.)
 
 ## GitHub-repo content (2026-12-14)
 Daily at least one reel slot is a GitHub-repo reel (other slot different
@@ -285,3 +301,84 @@ Baloo 2; evening trending repos both accounts, different repos; carousel
 different topic+palette+cover per account). Shared scan, separate
 selection/scoring/scripts/storyboards/SEO, per-account dedupe/logging/
 improvement. All other locked rules unchanged.
+
+## Timing checkpoints + restart resilience (.done markers)
+
+Why: 3 of the first 6 slots slipped because a runtime restart killed a
+long sequential step (voice/render/publish) and the run redid or waited
+on work that was already finished (wave-1 audit, 2026-12-16). Rules:
+
+Checkpoint budget per reel slot (built-in TTS era; T = publish target
+07:00/19:00 IST, production starts T-2h):
+- Topic bank pre-picked the night before where possible (evening repo
+  shortlist especially); morning slot may be fully pre-produced overnight
+  with only a fact recheck in the morning (done 2026-12-16, biggest
+  de-risker for the 5 AM slot).
+- T-95m: scripts + script scores + storyboards locked (both accounts).
+- T-90m: both voices done (~15s each built-in TTS; fallback chain noted
+  in report if used).
+- T-90m: papercut render starts immediately (long pole); paper-reel
+  render next; renders sequential, never parallel with heavy work.
+- While renders run: captions/SEO, covers, QA contact sheets.
+- T-20m: publish-ready buffer (QA + self-recheck complete).
+- T-30m escalation: if only one account is ready, publish it first
+  (ready-first rule, user 2026-12-14) and the other follows the same
+  slot; never hold a ready reel for a late one. Warn early with a
+  revised time if the slot will slip.
+
+.done-marker protocol (every long step, per account):
+1. Write output to a temp name in the run folder, then rename atomically
+   to the final name (a restart mid-write never leaves a truncated
+   "final" file).
+2. Immediately write `<step>.done` next to it containing: step name,
+   account, finished_at (IST ISO), output filename, byte size, sha256.
+   Steps: script, storyboard, voice_en, voice_hi, render_en, render_hi,
+   cover_en, cover_hi, qa, caption_en, caption_hi, publish_en,
+   publish_hi.
+3. On resume (restart, retry, or a later run picking up the folder):
+   check markers first. A step with a .done whose sha256 still matches
+   is NEVER redone — especially voice and render. A marker whose file is
+   missing/hash-mismatched means redo that step only.
+4. state.json keeps a `history` list: append {checkpoint, at_ist, note}
+   at each checkpoint above (never overwrite history) so timing
+   forensics do not depend on file mtimes.
+5. Publish step: before any publish/retry, verify the post is not
+   already live on the profile (uncertain outcome = check, never
+   blind-retry); after publish, write publish_<acct>.done with the live
+   URL and register the metrics pending row (below).
+6. Carousel slot (12:00 produce / 13:00 publish): same markers per
+   account (spec, slides, cover, qa, caption, publish); direct publish
+   only (connector scheduling 403s).
+
+## Metrics v2 (metrics.py, added 2026-12-16)
+
+File: goal `hidden_files/reels_performance_v2.jsonl` — one row per
+(url, checkpoint), checkpoint 24h/72h/7d checked at fixed ages after
+publish (+-2h; off-window rows flagged, real age_hours kept). Reels and
+carousels share the file (`kind` field). v1 logs migrated 2026-12-16
+(22 rows -> 16 posts: 12 measured + 4 pending; placeholder/metrics
+duplicates merged, repo/score/hook/CTA joined from run folders,
+originals kept untouched). Migrated rows are `checkpoint_source:
+legacy_bucket` (checked at varying ages, bucketed to nearest checkpoint)
+and do NOT satisfy a fixed-age checkpoint — `metrics.py due` will still
+ask for the real 24h/72h/7d checks, which upsert over them.
+
+Workflow:
+- At publish: `metrics.py register --url ... --published-at <actual IST>
+  --from-runs` (pending row; joins script_score/hook/CTA/voice).
+- At each checkpoint: read insights via the connector, then
+  `metrics.py upsert --url ... --checkpoint 24h --views ... --viewers
+  ... --shares ... --saves ...` (unspecified fields keep stored values).
+  Derived rates are computed by the tool: sends/reach, saves/reach,
+  likes/reach, follows/reach, watch_ratio (avg_watch/duration);
+  reach = viewers, sends = shares.
+- Sunday: `metrics.py dashboard --week-end <Sunday>` — per-account
+  medians, previous-week comparison, CHANNEL_PLAN decision flags
+  (skip>40% x2, watch<35%, sends/reach <0.3% / >1.5%, follows/viewers,
+  pillar pause), followers block, per-post table, checkpoint coverage.
+- Minimum-n noise guard: <4 measured posts/account or median viewers
+  <100 = NOISE; flags print as "would-flag (suppressed)" and no format
+  decision is taken on that data. One variable changed per day, named in
+  the improvement log with the checkpoint date that will judge it.
+- `metrics.py validate` after any hand edit; writes are atomic
+  (tmp+rename) like the .done protocol above.

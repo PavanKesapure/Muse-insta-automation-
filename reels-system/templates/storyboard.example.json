@@ -1,1 +1,240 @@
-{"cta_question":"Tum isse pehle kis kaam mein try karoge?","hook":"Ye AI tool tumhara 2 ghante ka kaam 2 minute mein karta hai?","payoff":"Asli trick prompt nahi, workflow hai.","scenes":[{"end":2,"on_screen":"2 GHANTE → 2 MINUTE","start":0,"visual":"paper clock slaps in, hands spin","voice":"Hook line"},{"end":5,"on_screen":"ROZ KA JHANJHAT","start":2,"visual":"mascot buried in paper files","voice":"Problem"},{"end":8,"on_screen":"YE TOOL DEKHO","start":5,"visual":"phone paper cut-out rises","voice":"Tool intro"},{"end":11,"on_screen":"STEP 1","start":8,"visual":"stamp slams: STEP 1","voice":"Step one"},{"end":14,"on_screen":"STEP 2","start":11,"visual":"arrow draws across paper","voice":"Step two"},{"end":17,"on_screen":"90% TIME Bacha","start":14,"visual":"counter runs up","voice":"Result number"},{"end":20,"on_screen":"LEKIN EK CATCH","start":17,"visual":"red paper strip tears in","voice":"Catch / limit"},{"end":23,"on_screen":"YE TRICK USE KARO","start":20,"visual":"mascot swaps hat, lightbulb","voice":"Workaround"},{"end":26,"on_screen":"WORKFLOW HI ASLI MAGIC","start":23,"visual":"all paper pieces assemble","voice":"Payoff"},{"end":29,"on_screen":"2 GHANTE → 2 MINUTE","start":26,"visual":"clock returns, loop point","voice":"Loop back to hook"},{"end":32,"on_screen":"TUM KYA KAROGE?","start":29,"visual":"question mark paper scrap","voice":"Question for comments"},{"end":35,"on_screen":"KAGAZ PAR AI","start":32,"visual":"logo stamp","voice":"Channel sign-off"}],"title":"Example topic"}
+{
+  "_schema": "storyboard v2 (2026-12-16) — canonical, ek hi schema dono accounts. t:'0-3s' purana format banned. Numeric contiguous start/end 0 se; hook end <=2.5s planned; exactly ek interrupt:true start <=4s; >=1 proof:true start <=8s; scene <=5s, har 2.5s mein >=1 motion sub-beat (caption page change counts); on_screen headline <=6 words sirf hook/payoff/CTA par warna ''/chhota label; har scene named asset + >=1 sfx cue; total lane mein (morning test 24-32s / evening repo 32-42s, overall 24-45s); recipient+hook_family+primary_cta+series non-empty. Voice ke baad start/end captions.json aligned timings se re-time + re-validate. Caption safe zone 1080x1920: bottom edge >=320px from bottom, width <=860px, right 160px mein kuch critical nahi.",
+  "account": "kagazparai",
+  "style": "paper-reel",
+  "series": "Muft Tool",
+  "hook_family": "effort-contrast",
+  "recipient": "woh dost jo abhi bhi 2 ghante notes haath se banata hai",
+  "primary_cta": "send",
+  "title": "Example topic — 2 ghante ka kaam 2 minute mein",
+  "hook": "2 ghante ke notes, 2 minute mein?",
+  "payoff": "Asli trick prompt nahi, workflow hai.",
+  "cta_question": "Comment mein batao — tum pehle kis kaam mein try karoge?",
+  "scenes": [
+    {
+      "id": "l1_hook",
+      "start": 0.0,
+      "end": 2.5,
+      "voice": "2 ghante ke notes, sirf 2 minute mein?",
+      "say": "do ghante ke notes, sirf do minute mein?",
+      "on_screen": "2 GHANTE → 2 MINUTE",
+      "visual": "paper clock slaps in frame 0, hands spin, payoff notebook stamped ready",
+      "asset": "paper clock + stamped notebook (CSS scene + SVG clock)",
+      "motion": [
+        "+0.0s clock slap-in",
+        "+1.2s hands spin, stamp lands"
+      ],
+      "proof": false,
+      "interrupt": false,
+      "sfx": [
+        {
+          "type": "stamp",
+          "anchor_word": "minute",
+          "offset_ms": 0,
+          "gain_db": -14
+        }
+      ],
+      "cover": true
+    },
+    {
+      "id": "l2_interrupt",
+      "start": 2.5,
+      "end": 5.0,
+      "voice": "Roz ka yahi jhanjhat, hai na?",
+      "say": "roz ka yahi jhanjhat, hai na?",
+      "on_screen": "",
+      "visual": "pattern interrupt: mascot buried under paper files, one file tears away",
+      "asset": "mascot + paper file pile (SVG library)",
+      "motion": [
+        "+0.0s files avalanche",
+        "+1.3s tear-away reveal"
+      ],
+      "proof": false,
+      "interrupt": true,
+      "sfx": [
+        {
+          "type": "paper",
+          "anchor_word": "jhanjhat",
+          "offset_ms": 0,
+          "gain_db": -14
+        }
+      ],
+      "cover": false
+    },
+    {
+      "id": "l3_proof",
+      "start": 5.0,
+      "end": 8.0,
+      "voice": "Ye free tool ek recording se poore notes bana deta hai.",
+      "say": "ye free tool ek recording se poore notes bana deta hai.",
+      "on_screen": "1 RECORDING → NOTES",
+      "visual": "phone paper cut-out rises, waveform turns into stacked note cards",
+      "asset": "phone mockup + note cards (CSS mockup)",
+      "motion": [
+        "+0.0s phone rise",
+        "+1.4s waveform morphs to cards"
+      ],
+      "proof": true,
+      "interrupt": false,
+      "sfx": [
+        {
+          "type": "pop",
+          "anchor_word": "free",
+          "offset_ms": 0,
+          "gain_db": -14
+        }
+      ],
+      "cover": false
+    },
+    {
+      "id": "l4_step1",
+      "start": 8.0,
+      "end": 11.0,
+      "voice": "Step ek: recording upload karo.",
+      "say": "step ek: recording upload karo.",
+      "on_screen": "STEP 1",
+      "visual": "stamp slams STEP 1, upload arrow draws across paper",
+      "asset": "rubber stamp + arrow (SVG library)",
+      "motion": [
+        "+0.0s stamp slam",
+        "+1.5s arrow draw-on"
+      ],
+      "proof": false,
+      "interrupt": false,
+      "sfx": [
+        {
+          "type": "stamp",
+          "anchor_word": "ek",
+          "offset_ms": 0,
+          "gain_db": -14
+        }
+      ],
+      "cover": false
+    },
+    {
+      "id": "l5_step2",
+      "start": 11.0,
+      "end": 14.0,
+      "voice": "Step do: headings khud ban jate hain.",
+      "say": "step do: headings khud ban jate hain.",
+      "on_screen": "STEP 2",
+      "visual": "note cards stack, headings stamp themselves one by one",
+      "asset": "stacking note cards (CSS scene)",
+      "motion": [
+        "+0.0s card stack",
+        "+1.4s heading stamps"
+      ],
+      "proof": false,
+      "interrupt": false,
+      "sfx": [
+        {
+          "type": "tick",
+          "anchor_word": "headings",
+          "offset_ms": 0,
+          "gain_db": -16
+        }
+      ],
+      "cover": false
+    },
+    {
+      "id": "l6_result",
+      "start": 14.0,
+      "end": 17.0,
+      "voice": "Nabbe percent time bach gaya.",
+      "say": "nabbe percent time bach gaya.",
+      "on_screen": "90% TIME BACHA",
+      "visual": "counter runs up to 90%, clock hands rewind",
+      "asset": "counter + paper clock (CSS scene)",
+      "motion": [
+        "+0.0s counter run",
+        "+1.6s clock rewind"
+      ],
+      "proof": true,
+      "interrupt": false,
+      "sfx": [
+        {
+          "type": "tick",
+          "anchor_word": "percent",
+          "offset_ms": 0,
+          "gain_db": -16
+        }
+      ],
+      "cover": false
+    },
+    {
+      "id": "l7_catch",
+      "start": 17.0,
+      "end": 20.0,
+      "voice": "Lekin ek catch hai — recording saaf honi chahiye.",
+      "say": "lekin ek catch hai, recording saaf honi chahiye.",
+      "on_screen": "LEKIN EK CATCH",
+      "visual": "red paper strip tears in, waveform goes fuzzy then clears",
+      "asset": "red tear strip + waveform (CSS scene)",
+      "motion": [
+        "+0.0s strip tear",
+        "+1.5s waveform clears"
+      ],
+      "proof": false,
+      "interrupt": false,
+      "sfx": [
+        {
+          "type": "paper",
+          "anchor_word": "catch",
+          "offset_ms": 0,
+          "gain_db": -14
+        }
+      ],
+      "cover": false
+    },
+    {
+      "id": "l8_payoff",
+      "start": 20.0,
+      "end": 23.0,
+      "voice": "Asli trick prompt nahi, workflow hai.",
+      "say": "asli trick prompt nahi, workflow hai.",
+      "on_screen": "WORKFLOW HI MAGIC",
+      "visual": "all paper pieces assemble into stamped notebook from frame 0 (loop rhyme)",
+      "asset": "assembling paper pieces + notebook (CSS scene)",
+      "motion": [
+        "+0.0s pieces fly in",
+        "+1.5s notebook stamp"
+      ],
+      "proof": false,
+      "interrupt": false,
+      "sfx": [
+        {
+          "type": "riser",
+          "anchor_word": "workflow",
+          "offset_ms": -600,
+          "gain_db": -16
+        }
+      ],
+      "cover": false
+    },
+    {
+      "id": "l9_send_cta",
+      "start": 23.0,
+      "end": 26.5,
+      "voice": "Us dost ko bhejo jo abhi bhi haath se notes banata hai. Comment mein batao — pehle kis kaam mein try karoge?",
+      "say": "us dost ko bhejo jo abhi bhi haath se notes banata hai. comment mein batao, pehle kis kaam mein try karoge?",
+      "on_screen": "DOST KO BHEJO",
+      "visual": "end card: clock returns, send arrow + comment question card, series tag, specific follow reason",
+      "asset": "end card + send arrow (CSS scene)",
+      "motion": [
+        "+0.0s clock returns",
+        "+1.7s question card slides in"
+      ],
+      "proof": false,
+      "interrupt": false,
+      "sfx": [
+        {
+          "type": "sting",
+          "anchor_word": "bhejo",
+          "offset_ms": 0,
+          "gain_db": -14
+        }
+      ],
+      "cover": false
+    }
+  ]
+}

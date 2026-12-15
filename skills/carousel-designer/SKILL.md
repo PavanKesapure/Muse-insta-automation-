@@ -265,3 +265,36 @@ Publish: post-feed --file cover_animated.mp4 --cover slide_01.png --file slide_0
 A-B vs static, log in improvement log); fallback static cover if animation QA
 fails — never block publish. QA: ffprobe 1080x1350/4s, frames contact check,
 headline readable throughout, loop smooth.
+
+## FORMAT FAMILIES v6 (2026-12-16 overnight wave 2A — dict + ledger implemented)
+Renderer now has **5 implemented families** (lint `FAMILIES` is the authority;
+tokens `formatsImplemented` mirrors it): `case-file`, `comic-strip`,
+`poster-listicle`, `visual-dictionary`, `khata-bahi`. Names in tokens
+`formats` without a FAMILIES entry (split-screen, diary, before-after,
+timeline-story) are **planned only — lint now fails them loudly** instead of
+passing then crashing. Never declare an unimplemented format in a spec.
+- **visual-dictionary** (`dictCover/dictEntry/dictCheatSheet/dictCta`): A–Z
+  side tabs auto-built from entry words (active letter highlighted), ruled
+  entry card (word, pron/part-of-speech, Fraunces headline, definition,
+  Caveat "paper picture", fact chip, example quote, auto NEXT ENTRY footer),
+  dark cheat-sheet index (`items` as "Term = definition"), CTA checklist +
+  question (no art needed). Entry `art` renders as a ≤175px strip — keep the
+  subject centred; long words auto-shrink. Best for AI-concepts pillar,
+  glossary/volumes, save-magnet cheat sheet.
+- **khata-bahi** (`ledgerCover/ledgerPage/ledgerCta`): ruled ledger page,
+  red margin line, torn bottom edge, blue-ink Caveat `inkNote`, `amountCol`
+  side column (becomes a horizontal ink strip on art pages), PAID/CHECK
+  `stamp`, `dark:true` page = the dark-drama slide, faint ₹ ghost fills
+  short pages. Baloo 2 headlines. Best for money/dukaan/desi-practical
+  topics, step-by-step hisaab stories.
+- Lint v6: true **visible-word count** (string values only, not JSON keys;
+  hard cap 55/slide incl. labels+chips — the ≤38-word body rule stays copy
+  guidance), cover headline **≤9 words enforced on all cover types**,
+  unknown template type / unimplemented format / skeleton mismatch /
+  **missing art file** all fail fast before Chrome launches with the known
+  lists printed. Art required: dictCover, ledgerCover, ledgerCta.
+- Proof (test only, placeholder art from 2026-12-15, NOT publishable):
+  goal `files/carousel-overnight-test/rendered/{en,hi}/` + `spec_*.test.json`
+  — both 9 slides, QA PASS, contact sheets checked side by side (dictionary
+  tabs vs ledger margin = genuinely different grammars). Noon run: generate
+  fresh hero art, point spec `art` at it, re-render, then publish flow.
