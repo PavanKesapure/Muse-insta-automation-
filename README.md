@@ -59,7 +59,11 @@ Prereqs: Node 20+, Python 3.12, ffmpeg, git, ~12 GB free disk, 8 GB RAM
    carousel OFL fonts (Anton/Bebas Neue/Archivo/Noto Sans Devanagari)
    to `~/workspace/tools/assets/fonts/` and installs playwright-core +
    chrome-headless-shell for the carousel renderer.
-3. **Voices** (locked, do not change settings):
+3. **Voices** (built-in TTS primary from 2026-12-16, user instruction
+   superseding the Chatterbox lock): `voice.py --backend auto` = Muse
+   built-in TTS (/opt/hatch/bin/tts, no setup/account needed; ONE voice both accounts, user-chosen 2026-12-16: Burnished Trophy
+   `avocado_v2:atlas` EN+HI, speed 110, ~15 s/script).
+   Fallbacks below are optional resilience; install only if wanted:
    - Kokoro fallback (~340 MB): `kokoro-v1.0.onnx` + `voices-v1.0.bin` from
      https://github.com/thewh1teagle/kokoro-onnx releases into
      `~/workspace/tools/kokoro/`; `pip install kokoro-onnx soundfile`.

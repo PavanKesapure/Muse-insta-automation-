@@ -14,20 +14,21 @@
 - 05:00 production → 07:00 publish (morning reel, varied pillar)
 - 12:00 production → 13:00 publish (carousel, paper-brand, both accounts)
 - 17:00 production → 19:00 publish (evening reel, GitHub trending repos format)
-- Timing checkpoints: script locked ≤25 min; both voices done ~65 min;
-  QA+SEO+self-recheck ready 15 min before publish. If script not locked by
-  +35 min or first voice not done by +55 min, second language falls back to
-  Kokoro (noted in report). Voice before render, never parallel (RAM).
+- Timing checkpoints: script locked ≤25 min; both voices done ~30 min
+  (built-in TTS, ~15 s/language); renders start right after;
+  QA+SEO+self-recheck ready 15 min before publish. Renders sequential.
 
-## Voices (locked 2026-12-13)
-- Default: Chatterbox via `reels-system/voice.py --backend auto`.
-- English: Multilingual V3, exaggeration 0.7, cfg 0.5, temperature 0.8 —
-  FROZEN, approved sample settings, do not change English.
-- Hindi v2: dedicated finetune `ResembleAI/Chatterbox-Multilingual-hi`,
-  exaggeration 0.65, cfg 0.3, temperature 0.7, Devanagari say-text
-  (English tech terms Roman).
-- Kokoro fallback only on failure/timeout/slot risk, with loud warning:
-  EN `am_onyx`, HI `hm_omega`. ~20 min Chatterbox voice per 40 s reel/language.
+## Voices (built-in TTS primary from 2026-12-16; user instruction
+2026-12-16 00:19 IST supersedes the Chatterbox lock of 2026-12-13)
+- Default: Muse built-in TTS via `reels-system/voice.py --backend auto`
+  (auto = builtin, /opt/hatch/bin/tts, no account needed), speed 110.
+- BOTH accounts, one voice (user-chosen 2026-12-16): Burnished Trophy
+  `avocado_v2:atlas` (masculine British enthusiastic),
+  Devanagari say-text, English tech terms Roman, numbers as spoken words.
+- Fallback chain with loud warning: builtin → Chatterbox (former lock:
+  EN Multilingual V3 exagg 0.7/cfg 0.5/temp 0.8; HI dedicated finetune
+  `ResembleAI/Chatterbox-Multilingual-hi` exagg 0.65/cfg 0.3/temp 0.7)
+  → Kokoro (EN `am_onyx`, HI `hm_omega`). Report backend actually used.
 
 ## Hook rule (approved 2026-12-13, from first-reel skip data)
 First 2 s: payoff visual + large hook text, no intro/brand opening.

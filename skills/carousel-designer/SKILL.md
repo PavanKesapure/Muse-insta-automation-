@@ -120,8 +120,9 @@ waiting for user approval. Strict checklist, ALL must PASS before publish:
 facts verified vs primary source, no invented claims; correct
 account/style/language mapping (EN papercut @aionpaper.daily, Hinglish
 paper-reel @kagazparai, carousel paper-brand); hook rule for reels
-(payoff first 2s, pattern interrupt ~3s); voice correct (Chatterbox EN
-unchanged / Hindi v2, or noted Kokoro fallback); QA lint pass
+(payoff first 2s, pattern interrupt ~3s); voice correct (built-in TTS primary from 2026-12-16: Burnished Trophy avocado_v2:atlas both accounts via
+voice.py --backend auto, or noted
+Chatterbox/Kokoro fallback); QA lint pass
 (dimensions, duration, audio levels, cover / carousel overflow+contrast);
 caption SEO + no engagement bait/comment-keyword; contact
 sheet/frames visually checked; topic not duplicate (30-day log).

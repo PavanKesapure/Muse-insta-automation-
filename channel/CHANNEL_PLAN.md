@@ -453,3 +453,19 @@ EVERY system change syncs to the GitHub repo the SAME DAY — not only after pub
 
 ## Comment CTA rule
 COMMENT CTA (user rule 2026-12-14 18:52 IST, applies from 2026-12-15 morning run; do not disturb 2026-12-14 evening run): every reel ends with a comment CTA — end-card visual + spoken line. Two allowed forms, pick per topic: (A) genuine question viewers can actually answer (EN: 'Tell me in the comments — would you use this?' HI: 'Comment mein batao — tum ye use karoge?'); (B) useful keyword tied to real value (e.g. 'Comment REPO' / 'Comment mein REPO likho') ONLY when we actually deliver: repo/tool link in caption + own first comment, and keyword comments get a reply with the link (DM follow-first rule still applies if they DM). No fake promises, no bait-and-switch, no 'comment X for part 2', keyword must match the promised resource. Caption repeats the same comment CTA. Script CTA score (/10) now requires: share-trigger + loop + follow-reason + comment CTA; missing comment CTA caps CTA at 5/10.
+
+CORRECTION (2026-12-14 late, connector-verified): instagram-cli cannot create
+top-level comments, so "own first comment" is NOT possible — ignore that part
+wherever it appears in schedules/plan. Keyword delivery = link/resource in
+the CAPTION itself (mandatory). Do not promise a DM/comment reply in the
+spoken line, end-card or caption unless Pavan has approved the comment-reply
+system + exact template (decision pending as of 2026-12-14 19:09 IST offer);
+until then prefer genuine-question CTA, or keyword CTA whose caption already
+contains the full link/resource with no reply promise.
+
+## VOICE — BUILT-IN TTS PRIMARY (user instruction 2026-12-16 00:19 IST: "tumhara built-in text to speech use karo kal se"; supersedes the Chatterbox lock of 2026-12-13 everywhere above)
+- PRIMARY voice from the 2026-12-16 morning run: Muse built-in TTS via `voice.py --backend auto` (auto now = builtin; /opt/hatch/bin/tts under the hood, no account needed). ONE voice for BOTH accounts (user-chosen 2026-12-16, second male voice sample): Burnished Trophy (avocado_v2:atlas, masculine British enthusiastic) for EN @aionpaper.daily and HI @kagazparai alike; speed 110. Tested 2026-12-16 on real reel scripts: EN 84 words -> 28.7s in 12.5s generation, HI script -> 30.2s in 14.5s; transcribe-back verified (tech terms GPT-SoVITS/GPU/voiceover/clone clear). Samples: ~/workspace/your_files/voice_samples/builtin_male2_en.mp3 + builtin_male2_hi.mp3 (atlas, user-approved). Mastering unchanged (48kHz mono, ~-14 LUFS via voice.py).
+- TEXT PREP: numbers as spoken words ("nineteen thousand", "चौंसठ हज़ार"); Hindi say-text in Devanagari with English tech terms Roman (GPT-SoVITS, GitHub, stars, voiceover, GPU, clone, follow); spell tricky names phonetically if needed. One voice.py call per full script (not per line).
+- FALLBACK chain (voice.py handles, loud WARN): builtin fails -> Chatterbox (old locked settings) -> Kokoro. Report backend actually used per account; a fallback is noted, never hidden. If TTS substitutes a different voice ID, voice.py warns — check stderr and note it.
+- TIMING: voice is now ~15s per language, negligible RAM. Revised checkpoints: script+scoring+storyboard locked by +25min; both voices done by +30min; papercut render starts immediately after (long pole ~27min), paper-reel next (~6min); QA+SEO+self-recheck done 15min before publish. The old "voice eats the slot / Kokoro if first voice not done by +55min" rule is retired — use the saved ~40min for better research, art and QA, never for delaying publish. Renders still sequential.
+- Self-recheck voice item now reads: built-in TTS atlas voice both accounts (or named fallback + reason). All other rules unchanged.

@@ -1,10 +1,23 @@
-#!/usr/bin/env python3
+#!/home/hatch/workspace/tools/video-venv/bin/python
 """Voice CLI for the reels system: text + language -> mastered wav.
 
 Backends:
+  builtin   - PRIMARY since user instruction 2026-12-16 00:19 IST
+              ("tumhara built-in text to speech use karo kal se"),
+              superseding the Chatterbox lock of 2026-12-13.
+              Muse built-in TTS via /opt/hatch/bin/tts (no account
+              needed). ONE voice for BOTH accounts, user-chosen 2026-12-16:
+              Burnished Trophy (avocado_v2:atlas, masculine British
+              enthusiastic) for EN and HI alike, speed 110, ~12-15s per reel
+              script, negligible RAM. Hindi say-text in Devanagari,
+              English tech terms may stay Roman (verified 2026-12-16:
+              GPT-SoVITS/GPU/voiceover/clone pronounced clearly).
+              Numbers written as spoken words. On failure: Chatterbox,
+              then Kokoro, each with a loud WARN.
   kokoro    - studio Kokoro ONNX (EN am_onyx deep male, HI hm_omega).
               Hindi text must be Devanagari for Kokoro.
-  chatterbox- LOCKED default voice (user decision 2026-12-13 18:34 IST).
+  chatterbox- former LOCKED default (user decision 2026-12-13 18:34 IST),
+              now first fallback only.
               EN: Multilingual V3, settings exactly as the approved
               chatterbox_en_sample.wav (exaggeration 0.7, cfg 0.5,
               temperature 0.8) — do not change English.
@@ -20,13 +33,42 @@ Backends:
               with a loud WARN.
 Mastering: highpass + gentle compression + loudnorm to -14 LUFS.
 """
-import argparse, subprocess, sys, tempfile, time
+import argparse, json, subprocess, sys, tempfile, time
 from pathlib import Path
 
 KOKORO_DIR = Path.home() / "workspace/tools/kokoro"
 VOICE_DIR = Path.home() / "workspace/tools/voice"
 VOICES = {"en": "am_onyx", "hi": "hm_omega"}
 LANGS = {"en": "en-us", "hi": "hi"}
+# Built-in TTS (primary from 2026-12-16). Speed 110 tested 2026-12-16:
+# EN 84 words -> 28.7s, HI script -> 30.2s (reel pace).
+BUILTIN_TTS = "/opt/hatch/bin/tts"
+BUILTIN_VOICES = {"en": "avocado_v2:atlas", "hi": "avocado_v2:atlas"}
+BUILTIN_SPEED = 110
+
+def builtin(text, lang, voice, speed, out_raw):
+    """Muse built-in TTS. Text via stdin (never argv/shell)."""
+    want = voice or BUILTIN_VOICES[lang]
+    with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as tf:
+        mp3 = tf.name
+    r = subprocess.run([BUILTIN_TTS, "speak", "--voice", want,
+                        "--language", lang,
+                        "--speed", str(int(BUILTIN_SPEED * speed)),
+                        "--output", mp3, "--text-stdin"],
+                       input=text, capture_output=True, text=True,
+                       timeout=300)
+    if r.returncode != 0:
+        raise RuntimeError(f"tts exit {r.returncode}: {r.stderr.strip()[:300]}")
+    try:
+        got = json.loads(r.stdout.strip().splitlines()[-1]).get("voice")
+    except Exception:
+        got = None
+    if got and got != want:
+        print(f"WARN: builtin TTS substituted voice {got} for {want}",
+              file=sys.stderr)
+    # Decode mp3 -> wav for the shared mastering step.
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", mp3,
+                    "-ar", "48000", "-ac", "1", str(out_raw)], check=True)
 
 def kokoro(text, lang, voice, speed, out_raw):
     from kokoro_onnx import Kokoro
@@ -71,18 +113,34 @@ def main():
     p.add_argument("--out", required=True)
     p.add_argument("--voice")
     p.add_argument("--speed", type=float, default=1.0)
-    p.add_argument("--backend", choices=["auto", "kokoro", "chatterbox"],
+    p.add_argument("--backend",
+                   choices=["auto", "builtin", "kokoro", "chatterbox"],
                    default="auto")
     a = p.parse_args()
     backend = a.backend
     if backend == "auto":
-        # Chatterbox LOCKED by user 2026-12-13; Kokoro is fallback only.
-        backend = "chatterbox"
+        # Built-in TTS primary by user instruction 2026-12-16 00:19 IST,
+        # superseding the Chatterbox lock of 2026-12-13.
+        backend = "builtin"
     out = Path(a.out); out.parent.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tf:
         raw = tf.name
-    if backend == "chatterbox":
+    if backend == "builtin":
+        try:
+            builtin(a.text, a.lang, a.voice, a.speed, raw)
+        except Exception as e:
+            print(f"WARN: builtin TTS failed ({e}); falling back to "
+                  f"Chatterbox", file=sys.stderr)
+            try:
+                chatterbox(a.text, a.lang, raw)
+                backend = "chatterbox(fallback)"
+            except Exception as e2:
+                print(f"WARN: chatterbox failed ({e2}); falling back to "
+                      f"Kokoro", file=sys.stderr)
+                backend = "kokoro(fallback)"
+                kokoro(a.text, a.lang, a.voice, a.speed, raw)
+    elif backend == "chatterbox":
         try:
             chatterbox(a.text, a.lang, raw)
         except Exception as e:

@@ -62,12 +62,24 @@ python3 pipeline.py status
 3. Link via Meta Accounts Center so publishing works.
 4. Kinetic native-vertical template adaptation (until then padded vertical).
 
-## Voice stack status (2026-12-13)
+## Voice stack status (updated 2026-12-16)
 
-**LOCKED 2026-12-13 18:34 IST by user: Chatterbox is the default voice**
-(`voice.py --backend auto` = Chatterbox; Kokoro only as loud-WARN
-fallback on failure/timeout or when voice generation would miss the
-publish target). English is frozen exactly as approved
+**PRIMARY from 2026-12-16 morning run, user instruction 2026-12-16
+00:19 IST ("tumhara built-in text to speech use karo kal se"),
+superseding the Chatterbox lock below: Muse built-in TTS**
+(`voice.py --backend auto` = builtin via /opt/hatch/bin/tts; ONE voice both accounts, user-chosen 2026-12-16: Burnished Trophy
+avocado_v2:atlas (masculine British enthusiastic) EN+HI, speed 110;
+~12-15s generation per reel script, negligible RAM; Hindi Devanagari
+say-text, tech terms Roman, numbers as spoken words; fallback chain
+builtin -> Chatterbox -> Kokoro with loud WARN). Samples:
+builtin_tts_en_sample.mp3 / builtin_tts_hi_sample.mp3 in
+~/workspace/your_files/voice_samples/ (tested + transcribe-back
+verified 2026-12-16). Voice checkpoints shrink: both voices done
+~5min after script lock; renders start ~40min earlier than the
+Chatterbox era.
+
+Former lock (2026-12-13 18:34 IST, now first fallback only):
+Chatterbox default, English frozen exactly as approved
 (chatterbox_en_sample.wav): Multilingual V3, exaggeration 0.7,
 cfg_weight 0.5, temperature 0.8 — user: "English mat change karna,
 English badiya hai." Hindi upgraded to the dedicated Hindi finetune
