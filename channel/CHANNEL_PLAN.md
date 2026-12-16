@@ -666,3 +666,13 @@ Schedule, styles, atlas voice, topics and posting volume UNCHANGED. Official Ins
 - NO automated follow/unfollow, mass likes/comments, or cold DMs. DM replies ONLY to people who messaged first (follow-first rule stays), reasonable volume; stop immediately on any warning, action block or rate limit (429 = hard stop for that account that run).
 - Original content only: no reposting others' videos, no fake engagement, no bought followers, no misleading claims (existing fact-verification rules reinforced). Captions/hashtags stay natural: 3-5 hashtags, no repeated identical caption blocks across accounts or days.
 - Log the account-health result for BOTH accounts in every run's logs/report (healthy / held + exact error), even when everything is fine.
+
+## ENGLISH-ONLY MODE (user decision 2026-12-16 22:02 IST: "Abhi sirf English account chalao"; @kagazparai permanently disabled by Instagram 2026-12-16, appeal rejected, no further review)
+This section OVERRIDES every "both accounts / dono account / Hinglish" instruction above until Pavan explicitly says otherwise.
+- Effective 2026-12-17: produce + publish ONLY @aionpaper.daily (English, papercut-explainer, atlas voice) in existing slots (07:00 morning reel, 13:00 carousel, 19:00 evening GitHub-trending reel).
+- Do NOT produce Hinglish reel/carousel (save tokens/time), do NOT attempt @kagazparai publish/login/retry/health-check, do NOT create a new Hinglish account.
+- Health-check EN account before publish per ACCOUNT SAFETY GUARDRAILS; on restriction/403 hold + report exact error, no blind retry, no browser upload.
+- DM handling ONLY @aionpaper.daily (follow-first rule unchanged).
+- Topic dedupe/design/pillar rules now apply vs EN account's own last 7/30 days and same-day EN slots; evening GitHub trending EN only.
+- Run report includes one line: "HI paused — @kagazparai disabled, English-only mode (user decision 2026-12-16)."
+- Do NOT auto-resume Hinglish. This section is removed only on Pavan's explicit instruction (e.g. new Hinglish account approved).
