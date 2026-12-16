@@ -278,6 +278,158 @@ mark{background:linear-gradient(transparent 52%,${C.yellow} 52%);color:inherit;p
 .ledger-paper.dark .amount-row{color:${C.yellow};border-bottom-color:${C.cream}55}
 .ink-note{font-family:Caveat,cursive;font-weight:700;font-size:58px;line-height:1.15;color:#1D4E9E;transform:rotate(-1.4deg)}
 .ledger-paper.dark .ink-note{color:${C.yellow}}
+
+/* ---- v7: split-screen myth-vs-sach + ticket/receipt families ---- */
+.split-vs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-6deg);width:150px;height:150px;border-radius:50%;
+ background:${C.yellow};border:7px solid ${C.ink};box-shadow:9px 9px 0 ${C.ink};z-index:8;
+ display:flex;align-items:center;justify-content:center;font-family:Anton;font-size:64px;color:${C.ink}}
+.split-panel{position:relative;border:6px solid ${C.ink};padding:38px 44px;overflow:hidden}
+.split-panel.myth{background:${C.ink};color:${C.cream};box-shadow:14px 14px 0 ${C.stampRed};
+ clip-path:polygon(0 0,100% 0,100% 92%,96% 100%,88% 93%,79% 100%,70% 93%,61% 100%,52% 93%,43% 100%,34% 93%,25% 100%,16% 93%,8% 100%,0 92%)}
+.split-panel.myth::before{content:'';position:absolute;inset:0;opacity:.16;
+ background:repeating-linear-gradient(-45deg,${C.stampRed} 0 16px,transparent 16px 38px)}
+.split-panel.sach{background:#FFF3C4;color:${C.ink};box-shadow:14px 14px 0 ${C.ink};
+ clip-path:polygon(0 8%,8% 0,16% 7%,25% 0,34% 7%,43% 0,52% 7%,61% 0,70% 7%,79% 0,88% 7%,96% 0,100% 8%,100% 100%,0 100%)}
+.split-label{display:inline-block;font-family:Bebas;font-size:40px;letter-spacing:4px;padding:6px 24px;
+ border:4px solid ${C.ink};transform:rotate(-2deg);position:relative;z-index:2}
+.split-label.myth{background:${C.stampRed};color:#fff}
+.split-label.sach{background:${C.yellow};color:${C.ink}}
+.split-head{font-family:Anton,'Baloo 2','Noto Sans Devanagari',sans-serif;font-weight:400;text-transform:uppercase;
+ line-height:1.04;position:relative;z-index:2}
+.split-body{font-size:43px;line-height:1.36;font-weight:600;position:relative;z-index:2}
+.split-pips{display:flex;gap:12px;align-items:center;font-family:Bebas;font-size:38px;letter-spacing:3px}
+.split-pips i{width:30px;height:30px;border-radius:50%;border:4px solid ${C.ink};background:${C.paper};font-style:normal}
+.split-pips i.on{background:${C.stampRed}}
+.split-pips i.win{background:${C.yellow}}
+.score-row{display:flex;align-items:baseline;gap:22px;padding:16px 6px;border-bottom:4px dashed ${C.cream}55}
+.score-row .claim{font-family:Anton;font-size:46px;color:${C.cream};text-transform:uppercase;white-space:nowrap}
+.score-row .claim .strike{color:${C.cream}}
+.score-row .truth{font-size:42px;font-weight:700;color:${C.yellow};line-height:1.25}
+.ticket-paper{position:relative;background-color:${C.paper};border:5px solid ${C.ink};
+ filter:drop-shadow(14px 14px 0 ${C.ink});padding:38px 50px 40px;
+ background-image:radial-gradient(circle at 0 50%,${C.cream} 17px,transparent 18px),radial-gradient(circle at 100% 50%,${C.cream} 17px,transparent 18px);
+ background-size:100% 76px;background-repeat:repeat-y;
+ clip-path:polygon(0 1.4%,4% 0,8% 1.4%,12% 0,16% 1.4%,20% 0,24% 1.4%,28% 0,32% 1.4%,36% 0,40% 1.4%,44% 0,48% 1.4%,52% 0,56% 1.4%,60% 0,64% 1.4%,68% 0,72% 1.4%,76% 0,80% 1.4%,84% 0,88% 1.4%,92% 0,96% 1.4%,100% 0,100% 98.6%,96% 100%,92% 98.6%,88% 100%,84% 98.6%,80% 100%,76% 98.6%,72% 100%,68% 98.6%,64% 100%,60% 98.6%,56% 100%,52% 98.6%,48% 100%,44% 98.6%,40% 100%,36% 98.6%,32% 100%,28% 98.6%,24% 100%,20% 98.6%,16% 100%,12% 98.6%,8% 100%,4% 98.6%,0 100%)}
+.ticket-head{font-family:Anton,'Baloo 2','Noto Sans Devanagari',sans-serif;font-weight:400;text-transform:uppercase;line-height:1.04}
+.ticket-head .hl{color:${C.stampRed}}
+.receipt-meta{font-family:'Courier New',monospace;font-weight:700;font-size:36px;letter-spacing:1px;color:${C.inkSoft}}
+.receipt-row{display:flex;align-items:baseline;gap:18px;padding:8px 2px;font-size:42px;font-weight:700;color:${C.ink};line-height:1.25}
+.receipt-row .leader{flex:1;border-bottom:6px dotted ${C.ink}66;transform:translateY(-8px);min-width:40px}
+.receipt-row .val{font-family:'Courier New',monospace;font-weight:700;white-space:nowrap;color:${C.stampRed}}
+.receipt-row.dark{color:${C.cream}}.receipt-row.dark .leader{border-bottom-color:${C.cream}66}
+.receipt-row.dark .val{color:${C.yellow}}
+.receipt-total{display:flex;align-items:baseline;gap:18px;border-top:7px double ${C.ink};padding-top:22px;margin-top:14px;
+ font-family:Anton;font-size:58px;text-transform:uppercase;color:${C.ink}}
+.receipt-total .val{margin-left:auto;color:${C.stampRed};white-space:nowrap}
+.barcode{height:72px;border:4px solid ${C.ink};background:${C.paper};
+ background-image:repeating-linear-gradient(90deg,${C.ink} 0 6px,transparent 6px 12px,${C.ink} 12px 26px,transparent 26px 32px,${C.ink} 32px 38px,transparent 38px 54px,${C.ink} 54px 58px,transparent 58px 66px)}
+.tear-line{border-top:5px dashed ${C.ink}88;position:relative;margin:18px 0}
+.admit-stub{flex:none;width:196px;border-left:6px dashed ${C.ink};display:flex;flex-direction:column;
+ align-items:center;justify-content:center;gap:18px;padding:20px 10px;text-align:center}
+.admit-stub .vert{writing-mode:vertical-rl;font-family:Anton;font-size:54px;letter-spacing:6px;color:${C.stampRed};text-transform:uppercase}
+
+/* ---- v8: diary journal + before-after slider families ---- */
+.spiral{position:absolute;left:-26px;top:36px;bottom:36px;z-index:7;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.spiral i{width:58px;height:34px;border:7px solid ${C.ink};border-radius:50%;background:transparent;box-shadow:3px 3px 0 ${C.ink}44}
+.spiral.edge{left:8px;top:24px;bottom:24px}
+.diary-page{position:relative;border:5px solid ${C.ink};box-shadow:16px 16px 0 ${C.ink};padding:42px 46px 46px 92px;
+ min-height:936px;display:flex;flex-direction:column;background-color:${C.paper};
+ background-image:radial-gradient(${C.accent2||C.ink}40 3px,transparent 3.6px);background-size:38px 38px;background-position:76px 20px}
+.diary-page.night{background-color:${C.ink};color:${C.cream};box-shadow:16px 16px 0 ${C.stampRed};
+ background-image:radial-gradient(${C.cream}30 3px,transparent 3.6px)}
+.diary-date{display:flex;align-items:center;gap:26px;border-bottom:5px dashed ${C.ink}55;padding-bottom:24px}
+.diary-page.night .diary-date{border-bottom-color:${C.cream}55}
+.diary-day{font-family:Anton,'Baloo 2';font-size:92px;line-height:.9;color:${C.stampRed};text-shadow:5px 5px 0 ${C.yellow}}
+.diary-page.night .diary-day{color:${C.yellow};text-shadow:5px 5px 0 ${C.stampRed}}
+.diary-datesub{font-family:Bebas;font-size:38px;letter-spacing:3px;color:${C.inkSoft};line-height:1.15}
+.diary-page.night .diary-datesub{color:${C.cream}CC}
+.mood-dots{display:flex;gap:10px;align-items:center}
+.mood-dots i{width:30px;height:30px;border-radius:50%;border:4px solid ${C.ink};background:${C.paper};font-style:normal}
+.mood-dots i.on{background:${C.yellow}}
+.mood-dots.night i{border-color:${C.cream};background:transparent}
+.mood-dots.night i.on{background:${C.yellow}}
+.diary-head{font-family:'Baloo 2',Anton,'Noto Sans Devanagari',sans-serif;font-weight:800;line-height:1.07}
+.diary-head .hl{color:${C.stampRed}}
+.diary-hand2{font-family:Caveat,'Baloo 2',cursive;font-weight:700;line-height:1.24;color:${C.ink}}
+.diary-page.night .diary-hand2{color:${C.cream}}
+.diary-photo{position:relative;background:#fff;padding:14px 14px 52px;border:5px solid ${C.ink};box-shadow:12px 12px 0 ${C.ink}}
+.diary-photo img{width:100%;height:100%;display:block;object-fit:cover}
+.diary-photo .cap{position:absolute;left:20px;bottom:4px;font-family:Caveat;font-weight:700;font-size:42px;color:${C.ink}}
+.sticky{position:relative;background:#FFF3C4;border:4px solid ${C.ink};box-shadow:10px 10px 0 ${C.ink};padding:26px 34px;
+ font-family:Caveat,'Baloo 2',cursive;font-weight:700;font-size:54px;line-height:1.15;color:${C.ink};transform:rotate(-1.6deg)}
+.diary-check{display:flex;gap:22px;align-items:baseline;font-family:Caveat,'Baloo 2',cursive;font-weight:700;
+ font-size:54px;line-height:1.15;color:${C.ink};padding:7px 0}
+.diary-check .box{font-family:Anton;font-size:44px;color:${C.stampRed};flex:none}
+.date-badge{position:absolute;z-index:7;width:196px;height:196px;border-radius:50%;background:${C.paper};border:6px solid ${C.ink};
+ box-shadow:9px 9px 0 ${C.ink};display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(7deg);text-align:center}
+.date-badge .d{font-family:Anton;font-size:84px;line-height:.9;color:${C.stampRed}}
+.date-badge .m{font-family:Bebas;font-size:36px;letter-spacing:4px;color:${C.inkSoft}}
+.mood-trail{display:flex;gap:34px;align-items:flex-end}
+.mood-trail .col{display:flex;flex-direction:column;align-items:center;gap:12px}
+.mood-trail .dotscol{display:flex;flex-direction:column-reverse;gap:7px}
+.mood-trail .dotscol i{width:26px;height:26px;border-radius:50%;border:4px solid ${C.cream};font-style:normal}
+.mood-trail .dotscol i.on{background:${C.yellow};border-color:${C.yellow}}
+.mood-trail .lbl{font-family:Bebas;font-size:34px;letter-spacing:2px;color:${C.cream}CC}
+.recap-row{display:flex;align-items:baseline;gap:24px;padding:7px 2px;border-bottom:4px dashed ${C.cream}44}
+.recap-row .day{font-family:Anton;font-size:42px;color:${C.yellow};white-space:nowrap;text-transform:uppercase}
+.recap-row .lesson{font-family:Caveat,'Baloo 2',cursive;font-weight:700;font-size:48px;line-height:1.1;color:${C.cream}}
+.ba-frame{position:relative;border:6px solid ${C.ink};box-shadow:14px 14px 0 ${C.ink};overflow:hidden;background:${C.ink}}
+.ba-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ba-before-img{filter:grayscale(.92) sepia(.34) brightness(.8) contrast(.96)}
+.ba-after-img{filter:saturate(1.32) contrast(1.08) brightness(1.04)}
+.ba-slider-line{position:absolute;top:0;bottom:0;width:8px;background:${C.cream};border-left:3px solid ${C.ink};border-right:3px solid ${C.ink};z-index:5;transform:translateX(-50%)}
+.ba-handle{position:absolute;top:50%;width:118px;height:118px;border-radius:50%;background:${C.yellow};border:6px solid ${C.ink};
+ box-shadow:8px 8px 0 ${C.ink};z-index:6;transform:translate(-50%,-50%) rotate(-5deg);
+ display:flex;align-items:center;justify-content:center;font-family:Anton;font-size:52px;color:${C.ink};letter-spacing:2px}
+.ba-chip{position:absolute;top:24px;z-index:6;font-family:Bebas;font-size:40px;letter-spacing:4px;padding:7px 26px;border:4px solid ${C.ink}}
+.ba-chip.before{left:24px;background:${C.ink};color:${C.cream};transform:rotate(-2deg)}
+.ba-chip.after{right:24px;background:${C.yellow};color:${C.ink};transform:rotate(2deg);box-shadow:6px 6px 0 ${C.ink}}
+.ba-panels{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.ba-panel{position:relative;border:5px solid ${C.ink};padding:24px 30px;box-shadow:10px 10px 0 ${C.ink}}
+.ba-panel.before{background:${C.paper};color:${C.inkSoft};transform:rotate(-.8deg)}
+.ba-panel.after{background:#FFF3C4;color:${C.ink};transform:rotate(.8deg)}
+.ba-panel h3{font-family:Anton,'Baloo 2';font-size:44px;text-transform:uppercase;margin-bottom:10px}
+.ba-panel.before h3{color:${C.stampRed}}
+.ba-panel p{font-size:38px;line-height:1.3;font-weight:600}
+.ba-delta{display:flex;align-items:center;gap:26px;background:${C.ink};color:${C.cream};border:5px solid ${C.ink};
+ box-shadow:10px 10px 0 ${C.stampRed};padding:16px 32px}
+.ba-delta .from{font-family:Anton;font-size:48px;white-space:nowrap;color:${C.cream}B3;text-decoration:line-through;text-decoration-color:${C.stampRed};text-decoration-thickness:7px}
+.ba-delta .arr{font-family:Anton;font-size:58px;color:${C.stampRed}}
+.ba-delta .to{font-family:Anton;font-size:54px;white-space:nowrap;color:${C.yellow}}
+.ba-delta .lbl{margin-left:auto;font-family:Bebas;font-size:36px;letter-spacing:3px;color:${C.cream}CC;text-align:right}
+.ba-row{display:flex;align-items:baseline;gap:22px;padding:10px 6px;border-bottom:4px dashed ${C.cream}55;text-align:left}
+.ba-row .what{font-family:Anton;font-size:42px;color:${C.cream};text-transform:uppercase;white-space:nowrap}
+.ba-row .vals{font-size:40px;font-weight:700;color:${C.yellow};line-height:1.25}
+.ba-progress{height:30px;border:4px solid ${C.ink};background:${C.paper};overflow:hidden}
+.ba-progress i{display:block;height:100%;background:repeating-linear-gradient(-45deg,${C.yellow} 0 18px,${C.stampRed} 18px 26px)}
+/* ---- v9: timeline-story route-line journey family ---- */
+.tl-route{position:absolute;left:118px;top:210px;bottom:150px;width:14px;background:${C.ink};z-index:1;border-radius:8px}
+.tl-route::after{content:'';position:absolute;left:4px;top:0;bottom:0;width:6px;background:repeating-linear-gradient(${C.yellow} 0 34px,transparent 34px 58px)}
+.tl-route.cover{left:auto;right:118px;top:0;bottom:0;opacity:.92}
+.tl-node{position:absolute;left:92px;width:66px;height:66px;border-radius:50%;background:${C.paper};border:8px solid ${C.ink};z-index:3;box-shadow:6px 6px 0 ${C.stampRed}}
+.tl-node.on{background:${C.yellow};transform:scale(1.22)}
+.tl-node.done{background:${C.stampRed}}
+.tl-year{display:inline-block;background:${C.ink};color:${C.yellow};font-family:'Archivo Black',Anton;font-size:76px;line-height:1;padding:16px 34px;border:5px solid ${C.ink};box-shadow:9px 9px 0 ${C.stampRed};transform:rotate(-2deg)}
+.tl-era{font-family:Bebas;font-size:40px;letter-spacing:4px;color:${C.stampRed}}
+.tl-card{position:relative;background:${C.paper};border:5px solid ${C.ink};box-shadow:16px 16px 0 ${C.ink};padding:44px 48px;margin-left:150px}
+.tl-card.dark{background:${C.ink};color:${C.cream};box-shadow:16px 16px 0 ${C.stampRed}}
+.tl-head{font-family:Anton,'Baloo 2','Noto Sans Devanagari',sans-serif;font-weight:400;text-transform:uppercase;line-height:1.03}
+.tl-head .hl{color:${C.stampRed}}
+.tl-card.dark .tl-head .hl{color:${C.yellow}}
+.tl-body{font-size:45px;line-height:1.38;font-weight:600;color:${C.inkSoft}}
+.tl-card.dark .tl-body{color:${C.cream}}
+.tl-next{display:inline-flex;gap:16px;align-items:center;background:${C.yellow};border:4px solid ${C.ink};box-shadow:7px 7px 0 ${C.ink};font-family:Bebas;font-size:40px;letter-spacing:3px;padding:10px 28px;color:${C.ink}}
+.tl-stations{display:flex;align-items:center;gap:0;margin-left:150px}
+.tl-stations .seg{flex:1;height:10px;background:${C.ink}44}
+.tl-stations .seg.done{background:${C.stampRed}}
+.tl-stations i{width:34px;height:34px;border-radius:50%;border:5px solid ${C.ink};background:${C.paper};font-style:normal;flex:none}
+.tl-stations i.done{background:${C.stampRed}}
+.tl-stations i.on{background:${C.yellow};transform:scale(1.35);box-shadow:4px 4px 0 ${C.ink}}
+.tl-row{display:flex;align-items:baseline;gap:28px;padding:11px 2px 11px 64px;position:relative}
+.tl-row::before{content:'';position:absolute;left:8px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;background:${C.yellow};border:6px solid ${C.ink};z-index:2}
+.tl-row .yr{font-family:'Archivo Black',Anton;font-size:52px;color:${C.yellow};white-space:nowrap}
+.tl-row .what{font-size:43px;font-weight:700;color:${C.cream};line-height:1.25}
+.tl-terminus{display:inline-block;background:${C.stampRed};color:#fff;font-family:Anton;font-size:54px;letter-spacing:3px;padding:14px 40px;border:5px solid ${C.ink};box-shadow:9px 9px 0 ${C.ink};transform:rotate(-3deg);text-transform:uppercase}
 `;
 
 const badge = (text, x, y) => `<div class="badge" style="left:${x}px;top:${y}px">
@@ -288,7 +440,7 @@ function chrome(s, i, n, inner, decor = '') {
   const dots = Array.from({ length: n }, (_, k) => `<div class="dot${k === i ? ' on' : ''}"></div>`).join('');
   const pct = Math.round(((i + 1) / n) * 100);
   return `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body>
-  ${decor}<div class="grain"></div><div class="poster-frame"></div>${['visual-dictionary','khata-bahi'].includes(spec.format) ? '' : `<div class="index-rail">${esc(spec.palette||'PAPER BRAND')} ✂ ${i+1} — ${n}</div>`}
+  ${decor}<div class="grain"></div><div class="poster-frame"></div>${['visual-dictionary','khata-bahi','split-screen','ticket-receipt','diary','before-after','timeline-story'].includes(spec.format) ? '' : `<div class="index-rail">${esc(spec.palette||'PAPER BRAND')} ✂ ${i+1} — ${n}</div>`}
   <div class="frame">
     <div class="progress"><i style="width:${pct}%"></i></div>
     <div class="top"><div class="handle">${esc(spec.handle)}</div><div class="count">${i + 1} / ${n}</div></div>
@@ -334,6 +486,44 @@ const dictTabs = (active) => {
     `<i class="${L === active ? 'on' : ''}">${esc(L)}</i>`).join('')}</div>`;
 };
 const posterHl = s => rich(s).replace(/<mark>/g, '<span class="hl">').replace(/<\/mark>/g, '</span>');
+// receipt rows: "Label = value" strings (same convention as dict cheat-sheet items)
+const receiptRows = (items, dark = false) => (items || []).map(it => {
+  const [label, ...rest] = String(it).split('=');
+  return `<div class="receipt-row${dark ? ' dark' : ''}"><span>${rich(label.trim())}</span><span class="leader"></span><span class="val">${esc(rest.join('=').trim())}</span></div>`;
+}).join('');
+// split-screen tally pips: mythWins red, sachWins yellow, of `rounds` total
+const splitPips = (s, dark = false) => {
+  const rounds = s.rounds || 5, m = s.mythWins ?? 0, w = s.sachWins ?? 0;
+  const pip = (cls) => `<i class="${cls}"${dark ? ` style="border-color:${C.cream}"` : ''}></i>`;
+  return `<div class="split-pips"${dark ? ` style="color:${C.cream}"` : ''}><span>MYTH</span>${Array.from({ length: rounds }, (_, k) => pip(k < m ? 'on' : '')).join('')}
+    <span style="margin-left:14px">SACH</span>${Array.from({ length: rounds }, (_, k) => pip(k < w ? 'win' : '')).join('')}</div>`;
+};
+
+// diary spiral binding rings down the page's left gutter
+const spiral = (edge = false) => `<div class="spiral${edge ? ' edge' : ''}">${Array.from({ length: 11 }, () => '<i></i>').join('')}</div>`;
+// diary mood tracker: 5 dots, filled up to `mood` (1-5)
+const moodDots = (s, night = false) => s.mood ? `<div style="margin-left:auto;text-align:right;width:max-content;flex:none">
+  <div class="mood-dots${night ? ' night' : ''}">${Array.from({ length: 5 }, (_, k) => `<i class="${k < s.mood ? 'on' : ''}"></i>`).join('')}</div>
+  ${s.moodLabel ? `<div style="font-family:Caveat;font-weight:700;font-size:42px;margin-top:6px;color:${night ? C.yellow : C.stampRed}">${esc(s.moodLabel)}</div>` : ''}</div>` : '';
+// before-after slider art: SAME image both sides — left grey/sepia "before",
+// right vivid "after", clip + handle at s.slider % (default 50)
+const baSlider = (s, style, chipTop = 24, handleTop = 50) => { const p = Math.min(82, Math.max(18, s.slider ?? 50)); return `
+  <div class="ba-frame" style="${style}">
+    <img class="ba-before-img" src="${artURI(s.art)}" style="object-position:${s.artPos || 'center'}">
+    <img class="ba-after-img" src="${artURI(s.art)}" style="object-position:${s.artPos || 'center'};clip-path:inset(0 0 0 ${p}%)">
+    <div class="ba-chip before" style="top:${chipTop}px">${esc(s.beforeLabel || 'BEFORE')}</div>
+    <div class="ba-chip after" style="top:${chipTop}px">${esc(s.afterLabel || 'AFTER')}</div>
+    <div class="ba-slider-line" style="left:${p}%"></div>
+    <div class="ba-handle" style="left:${p}%;top:${handleTop}%">‹ ›</div>
+  </div>`; };
+
+// timeline-story station progress: `stops` total, `stop` = current (1-based)
+const tlStations = (s) => { const total = s.stops || 5, cur = s.stop || 1;
+  return `<div class="tl-stations">${Array.from({ length: total }, (_, k) =>
+    `${k ? `<div class="seg${k < cur ? ' done' : ''}"></div>` : ''}<i class="${k + 1 < cur ? 'done' : k + 1 === cur ? 'on' : ''}"></i>`).join('')}</div>`; };
+const tlNodes = (s, top = 300, gap = 150) => { const total = s.stops || 5, cur = s.stop || 1;
+  return Array.from({ length: total }, (_, k) =>
+    `<div class="tl-node${k + 1 < cur ? ' done' : k + 1 === cur ? ' on' : ''}" style="top:${top + k * gap}px"></div>`).join(''); };
 
 const T = {
   cover: (s, i, n) => chrome(s, i, n, `
@@ -683,6 +873,314 @@ const T = {
      <div style="position:absolute;left:66px;top:0;bottom:0;width:5px;background:${C.stampRed}B3;z-index:2"></div>
      ${s.marquee ? `<div class="marquee" style="bottom:118px">${esc(s.marquee)}</div>` : ''}`),
 
+  // ---- v7 FORMAT FAMILY E: split-screen myth vs sach (torn seam, VS medallion) ----
+  splitCover: (s, i, n) => chrome(s, i, n, `
+    <div style="position:relative;z-index:3">
+      ${s.kicker ? `<div class="case-tag">${esc(s.kicker)}</div>` : ''}
+      <h1 class="poster" style="font-size:${s.headlinePx || 128}px;margin:32px 0 26px">${posterHl(s.headline)}</h1>
+      ${s.sub ? `<p style="font-size:47px;font-weight:700;line-height:1.35;max-width:800px;background:${C.paper}E6;border:4px solid ${C.ink};box-shadow:8px 8px 0 ${C.ink};padding:20px 28px;transform:rotate(-.6deg)">${rich(s.sub)}</p>` : ''}
+      <div style="position:relative;margin-top:56px;display:flex;gap:28px">
+        <div class="split-panel myth" style="flex:1;padding:30px 36px"><span class="split-label myth">${esc(s.mythLabel || 'MYTH ✗')}</span>
+          <div class="split-head" style="font-size:52px;margin-top:18px">${rich(s.myth || '')}</div></div>
+        <div class="split-panel sach" style="flex:1;padding:30px 36px"><span class="split-label sach">${esc(s.sachLabel || 'SACH ✓')}</span>
+          <div class="split-head" style="font-size:52px;margin-top:18px">${rich(s.sach || '')}</div></div>
+        <div class="split-vs" style="width:124px;height:124px;font-size:52px">VS</div>
+      </div>
+    </div>`,
+    `<img class="artbg" src="${artURI(s.art)}" style="object-position:${s.artPos || 'center 82%'}">
+     <div class="scrim-top"></div>
+     ${s.badge ? badge(s.badge, 790, 930) : ''}`),
+  splitRound: (s, i, n) => chrome(s, i, n, `
+    <div style="margin:auto 0;position:relative">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:30px">
+        ${s.tab ? `<div class="tab">${esc(s.tab)}</div>` : '<div></div>'}${splitPips(s)}
+      </div>
+      <div style="position:relative">
+        <div class="split-panel myth" style="min-height:${s.art ? 318 : 348}px;padding-bottom:52px">
+          <span class="split-label myth">${esc(s.mythLabel || 'MYTH ✗')}</span>
+          <div class="split-head" style="font-size:${s.mythPx || 72}px;margin:22px 0 16px">${rich(s.myth || s.headline || '')}</div>
+          ${s.mythBody ? `<p class="split-body" style="color:${C.cream}D9">${rich(s.mythBody)}</p>` : ''}
+        </div>
+        <div class="split-panel sach" style="min-height:${s.art ? 318 : 348}px;margin-top:-26px;padding-top:64px">
+          <span class="split-label sach">${esc(s.sachLabel || 'SACH ✓')}</span>
+          <div style="display:flex;gap:32px;align-items:flex-start">
+            <div style="flex:1;min-width:0">
+              <div class="split-head" style="font-size:${s.sachPx || 72}px;margin:22px 0 16px">${rich(s.sach || '')}</div>
+              ${s.body ? `<p class="split-body" style="color:${C.inkSoft}${s.stamp ? ';padding-right:285px' : '' }">${rich(s.body)}</p>` : ''}
+            </div>
+            ${s.art ? `<div class="artstrip" style="flex:none;width:300px;height:250px;margin-top:22px;transform:rotate(1.2deg)"><img src="${artURI(s.art)}" style="object-position:${s.artPos || 'center'}"></div>` : ''}
+          </div>
+          ${s.stamp ? `<div style="position:absolute;right:36px;bottom:30px;z-index:3"><span class="verdict-stamp" style="font-size:48px">${esc(s.stamp)}</span></div>` : ''}
+        </div>
+        <div class="split-vs">VS</div>
+      </div>
+      ${s.note ? `<p style="font-family:Caveat;font-weight:700;font-size:54px;color:${C.stampRed};margin-top:34px;transform:rotate(-1deg)">${rich(s.note)}</p>` : ''}
+    </div>`,
+    ``),
+  splitScore: (s, i, n) => chrome(s, i, n, `
+    <div style="margin:auto 0;position:relative;z-index:3">
+      ${s.tab ? `<div class="tab" style="margin-bottom:28px">${esc(s.tab)}</div>` : ''}
+      <h1 class="poster poster-light" style="font-size:${s.headlinePx || 96}px;margin-bottom:14px">${posterHl(s.headline)}</h1>
+      <div style="margin-bottom:22px">${splitPips(s, true)}</div>
+      <div>${(s.items || []).map(it => { const [claim, ...rest] = String(it).split('=');
+        return `<div class="score-row"><span class="claim"><span style="color:${C.stampRed}">✗</span> ${esc(claim.trim())}</span><span class="truth">→ ${rich(rest.join('=').trim())}</span></div>`; }).join('')}</div>
+      ${s.stamp ? `<div style="margin-top:40px;text-align:center"><span class="verdict-stamp" style="font-size:54px">${esc(s.stamp)}</span></div>` : ''}
+    </div>`,
+    `<div style="position:absolute;inset:0;background:${C.ink};z-index:0"></div>
+     <div class="halftone" style="right:0;top:140px;width:300px;height:300px;opacity:.3"></div>
+     ${doodle.asterisk(880, 920, 120, C.stampRed, -8)}`),
+  splitCta: (s, i, n) => chrome(s, i, n, `
+    <div style="position:relative;z-index:3">
+      ${s.kicker ? `<div class="case-tag">${esc(s.kicker)}</div>` : ''}
+      <h1 class="poster" style="font-size:${s.headlinePx || 104}px;margin:34px 0 30px">${posterHl(s.headline)}</h1>
+      ${s.body ? `<div><span class="stamp" style="font-size:46px">${esc(s.body)}</span></div>` : ''}
+      ${s.question ? `<div class="speech" style="margin-top:56px;max-width:860px;transform:rotate(.7deg)"><span class="who">${esc(s.questionWho || 'BATAO')}</span>${rich(s.question)}</div>` : ''}
+    </div>`,
+    `<img class="artbg" src="${artURI(s.art)}" style="object-position:${s.artPos || 'center 80%'}">
+     <div class="scrim-top"></div>
+     ${s.marquee ? `<div class="marquee" style="bottom:118px">${esc(s.marquee)}</div>` : ''}`),
+
+  // ---- v7 FORMAT FAMILY F: ticket / receipt (perforation, dotted leaders, barcode) ----
+  ticketCover: (s, i, n) => chrome(s, i, n, `
+    <div style="position:relative;z-index:3">
+      ${s.kicker ? `<div class="kicker" style="font-size:37px">${esc(s.kicker)}</div>` : ''}
+      <div class="ticket-paper" style="margin-top:44px;transform:rotate(-1.2deg);padding:0;display:flex;overflow:hidden">
+        <div style="flex:1;min-width:0;padding:48px 44px 44px 52px">
+          <div class="receipt-meta">${esc(s.serial || 'NO. 0001 ✂ ADMIT ONE')}</div>
+          <h1 class="ticket-head" style="font-size:${s.headlinePx || 104}px;margin:24px 0 20px">${posterHl(s.headline)}</h1>
+          ${s.sub ? `<p style="font-size:46px;font-weight:700;line-height:1.35;color:${C.inkSoft}">${rich(s.sub)}</p>` : ''}
+          <div class="barcode" style="margin-top:36px;height:88px"></div>
+        </div>
+        <div class="admit-stub"><div class="vert">${esc(s.stub || 'ADMIT ONE')}</div>
+          <div class="receipt-meta" style="font-size:32px">${esc(s.seat || 'ROW AI · SEAT 1')}</div></div>
+      </div>
+      ${s.starpill ? `<div style="margin-top:44px"><span class="starpill">${esc(s.starpill)}</span></div>` : ''}
+    </div>`,
+    `<img class="artbg" src="${artURI(s.art)}" style="object-position:${s.artPos || 'center 84%'}">
+     <div class="scrim-top"></div>
+     ${s.badge ? badge(s.badge, 790, 930) : ''}`),
+  ticketReceipt: (s, i, n) => chrome(s, i, n, `
+    <div style="margin:auto 0;position:relative">
+      <div class="ticket-paper" style="transform:rotate(${i % 2 ? .6 : -.6}deg)">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:24px">
+          ${s.tab ? `<div class="tab">${esc(s.tab)}</div>` : '<div></div>'}
+          <div class="receipt-meta">${esc(s.serial || 'NO. 0001')}</div>
+        </div>
+        <h1 class="ticket-head" style="font-size:${s.headlinePx || 72}px;margin:22px 0 6px">${posterHl(s.headline)}</h1>
+        ${s.meta ? `<div class="receipt-meta" style="margin-bottom:10px">${esc(s.meta)}</div>` : ''}
+        ${s.art ? `<div class="artstrip" style="height:${Math.min(s.artH || 140, 140)}px;margin:14px 0 4px;transform:rotate(-.6deg)"><img src="${artURI(s.art)}" style="object-position:${s.artPos || 'center'}"></div>` : ''}
+        <div class="tear-line">${doodle.scissors(0, -30)}</div>
+        ${receiptRows(s.items)}
+        ${s.total ? `<div class="receipt-total"><span>${esc(s.totalLabel || 'TOTAL')}</span><span class="val">${esc(s.total)}</span></div>` : ''}
+        ${s.body ? `<p class="body" style="font-size:40px;line-height:1.32;margin-top:14px">${rich(s.body)}</p>` : ''}
+        ${s.note ? `<div class="ink-note" style="margin-top:12px;font-size:46px">✎ ${esc(s.note)}</div>` : ''}
+        <div class="barcode" style="margin-top:18px;height:${(s.items||[]).length>=4||s.art?54:72}px"></div>
+        <div class="receipt-meta" style="text-align:center;margin-top:14px">${esc(s.footer || 'THANK YOU ✂ KEEP THIS RECEIPT')}</div>
+        ${s.stamp ? `<div style="position:absolute;right:150px;top:${s.art ? 500 : 395}px;z-index:3"><span class="verdict-stamp" style="font-size:52px">${esc(s.stamp)}</span></div>` : ''}
+      </div>
+    </div>`,
+    ``),
+  ticketTotal: (s, i, n) => chrome(s, i, n, `
+    <div style="margin:auto 0;text-align:center;position:relative;z-index:3">
+      ${s.kicker ? `<div class="kicker" style="font-size:38px">${esc(s.kicker)}</div>` : ''}
+      <div class="poster poster-light" style="font-size:${s.statPx || 235}px;margin:26px 0 4px">${esc(s.total || s.stat || '')}</div>
+      <h1 class="poster" style="font-size:82px;color:${C.yellow};text-shadow:6px 6px 0 ${C.stampRed}">${posterHl(s.headline)}</h1>
+      ${s.items ? `<div style="text-align:left;margin-top:30px;border-top:5px dashed ${C.cream}66;padding-top:16px">${receiptRows(s.items, true)}</div>` : ''}
+      ${s.body ? `<p style="font-size:45px;line-height:1.4;color:${C.cream};margin-top:22px;font-weight:600">${rich(s.body)}</p>` : ''}
+      ${s.stamp ? `<div style="margin-top:28px"><span class="verdict-stamp" style="font-size:52px">${esc(s.stamp)}</span></div>` : ''}
+    </div>`,
+    `<div style="position:absolute;inset:0;background:${C.ink};z-index:0"></div>
+     <div class="halftone" style="right:0;top:140px;width:320px;height:320px;opacity:.3"></div>
+     ${doodle.spark(80, 380, 96, C.yellow, 16)}
+     ${s.art ? `<img class="artbg" src="${artURI(s.art)}" style="opacity:.28;object-position:${s.artPos || 'center'}">` : ''}`),
+  ticketCta: (s, i, n) => chrome(s, i, n, `
+    <div style="position:relative;z-index:3">
+      ${s.kicker ? `<div class="tab" style="font-size:40px">${esc(s.kicker)}</div>` : ''}
+      <h1 class="ticket-head" style="font-size:${s.headlinePx || 100}px;margin:36px 0 32px;text-shadow:6px 6px 0 ${C.yellow}">${posterHl(s.headline)}</h1>
+      ${s.body ? `<div><span class="stamp" style="font-size:46px">${esc(s.body)}</span></div>` : ''}
+      ${s.question ? `<div class="speech" style="margin-top:56px;max-width:860px;transform:rotate(.7deg)"><span class="who">${esc(s.questionWho || 'BATAO')}</span>${rich(s.question)}</div>` : ''}
+      <div class="barcode" style="margin-top:52px;max-width:860px;height:84px"></div>
+    </div>`,
+    `<img class="artbg" src="${artURI(s.art)}" style="object-position:${s.artPos || 'center 80%'}">
+     <div class="scrim-top"></div>
+     ${s.marquee ? `<div class="marquee" style="bottom:118px">${esc(s.marquee)}</div>` : ''}`),
+
+  // ---- v8 FORMAT FAMILY G: diary journal (spiral binding, dotted page, mood dots) ----
+  diaryCover: (s, i, n) => chrome(s, i, n, `
+    <div style="position:relative;z-index:3;padding-left:56px;padding-right:170px">
+      ${s.kicker ? `<div class="kicker" style="font-size:37px">${esc(s.kicker)}</div>` : ''}
+      <h1 class="diary-head" style="font-size:${s.headlinePx || 104}px;margin:34px 0 28px;text-shadow:6px 6px 0 ${C.yellow}">${posterHl(s.headline)}</h1>
+      ${s.sub ? `<div class="sticky" style="max-width:720px">${rich(s.sub)}</div>` : ''}
+      ${s.starpill ? `<div style="margin-top:44px"><span class="starpill">${esc(s.starpill)}</span></div>` : ''}
+    </div>`,
+    `<img class="artbg" src="${artURI(s.art)}" style="object-position:${s.artPos || 'center 82%'}">
+     <div class="scrim-top"></div>${spiral(true)}
+     ${s.dateDay ? `<div class="date-badge" style="right:64px;top:330px"><div class="d">${esc(s.dateDay)}</div><div class="m">${esc(s.dateMon || 'DIARY')}</div></div>` : ''}
+     ${s.badge ? badge(s.badge, 720, 900) : ''}`),
+  diaryEntry: (s, i, n) => chrome(s, i, n, `
+    <div style="margin:auto 0;position:relative">
+      <div class="diary-page${s.dark ? ' night' : ''}" style="transform:rotate(${i % 2 ? .5 : -.5}deg)">${spiral()}
+        <div class="diary-date">
+          <div class="diary-day">${esc(s.date || s.tab || 'DIN 1')}</div>
+          <div class="diary-datesub">${esc(s.dateSub || '')}</div>
+          ${moodDots(s, !!s.dark)}
+        </div>
+        <h1 class="diary-head" style="font-size:${s.headlinePx || (s.art ? 72 : 88)}px;margin:30px 0 22px">${posterHl(s.headline)}</h1>
+        <p class="diary-hand2" style="font-size:${s.art || s.items ? 54 : 66}px;margin-top:8px">${rich(s.body)}</p>
+        ${s.art ? `<div class="diary-photo" style="height:${Math.min(s.artH || 250, 270)}px;margin-top:30px;transform:rotate(-1.4deg)">
+          <img src="${artURI(s.art)}" style="object-position:${s.artPos || 'center'}">
+          ${s.caption ? `<div class="cap">${esc(s.caption)}</div>` : ''}</div>` : ''}
+        ${s.items ? `<div style="margin-top:26px">${s.items.map(it => `<div class="diary-check"><span class="box">☑</span><span>${rich(it)}</span></div>`).join('')}</div>` : ''}
+        ${s.note ? `<div class="sticky" style="margin-top:auto;align-self:flex-start;max-width:760px">${rich(s.note)}</div>` : ''}
+        ${s.stamp ? `<div style="margin-top:auto;padding-top:34px;text-align:right"><span class="verdict-stamp" style="font-size:50px">${esc(s.stamp)}</span></div>` : ''}
+      </div>
+    </div>`,
+    `${s.dark ? `<div style="position:absolute;inset:0;background:${C.ink};z-index:0"></div>${doodle.spark(64, 148, 72, C.yellow, 14)}${doodle.asterisk(900, 1060, 110, C.yellow, -8)}` : doodle.spark(936, 1140, 70, C.yellow, -10)}`),
+  diaryRecap: (s, i, n) => chrome(s, i, n, `
+    <div style="margin:auto 0;position:relative">
+      <div class="diary-page night" style="transform:rotate(-.5deg)">${spiral()}
+        <div class="diary-date">
+          <div class="diary-day" style="font-size:76px">${esc(s.date || 'RECAP')}</div>
+          <div class="diary-datesub">${esc(s.dateSub || '')}</div>
+          ${moodDots(s, true)}
+        </div>
+        <h1 class="poster poster-light" style="font-size:${s.headlinePx || 80}px;margin:24px 0 14px">${posterHl(s.headline)}</h1>
+        <div>${(s.items || []).map(it => { const [day, ...rest] = String(it).split('=');
+          return `<div class="recap-row"><span class="day">${esc(day.trim())}</span><span class="lesson">${rich(rest.join('=').trim())}</span></div>`; }).join('')}</div>
+        ${s.moodTrail ? `<div style="margin-top:auto;padding-top:24px">
+          <div style="font-family:Bebas;font-size:36px;letter-spacing:4px;color:${C.cream}CC;margin-bottom:14px">${esc(s.moodTrailLabel || 'MOOD TRACKER')}</div>
+          <div class="mood-trail">${s.moodTrail.map((v, k) => `<div class="col"><div class="dotscol">${Array.from({ length: 5 }, (_, d) => `<i class="${d < v ? 'on' : ''}"></i>`).join('')}</div><div class="lbl">D${k + 1}</div></div>`).join('')}</div></div>` : ''}
+        ${s.stamp ? `<div style="margin-top:36px;text-align:center"><span class="verdict-stamp" style="font-size:52px">${esc(s.stamp)}</span></div>` : ''}
+      </div>
+    </div>`,
+    `<div style="position:absolute;inset:0;background:${C.ink};z-index:0"></div>
+     ${doodle.spark(84, 220, 88, C.yellow, 14)}${doodle.asterisk(892, 1040, 118, C.stampRed, -8)}`),
+  diaryCta: (s, i, n) => chrome(s, i, n, `
+    <div style="position:relative;z-index:3;padding-left:56px">
+      ${s.kicker ? `<div class="tab" style="font-size:40px">${esc(s.kicker)}</div>` : ''}
+      <div class="sticky" style="margin-top:44px;max-width:840px;transform:rotate(-1.2deg);padding:38px 44px">
+        <span class="diary-head" style="font-size:${s.headlinePx || 84}px;display:block">${posterHl(s.headline)}</span>
+      </div>
+      ${s.body ? `<div style="margin-top:48px"><span class="stamp" style="font-size:46px">${esc(s.body)}</span></div>` : ''}
+      ${s.question ? `<div class="speech" style="margin-top:56px;max-width:840px;transform:rotate(.7deg)"><span class="who">${esc(s.questionWho || 'BATAO')}</span>${rich(s.question)}</div>` : ''}
+    </div>`,
+    `<img class="artbg" src="${artURI(s.art)}" style="object-position:${s.artPos || 'center 82%'}">
+     <div class="scrim-top"></div>${spiral(true)}
+     ${s.marquee ? `<div class="marquee" style="bottom:118px">${esc(s.marquee)}</div>` : ''}`),
+
+  // ---- v8 FORMAT FAMILY H: before-after transformation slider (split-filter art) ----
+  baCover: (s, i, n) => chrome(s, i, n, `
+    <div style="position:relative;z-index:3">
+      ${s.kicker ? `<div class="case-tag">${esc(s.kicker)}</div>` : ''}
+      <h1 class="poster" style="font-size:${s.headlinePx || 124}px;margin:32px 0 26px">${posterHl(s.headline)}</h1>
+      ${s.sub ? `<p style="font-size:47px;font-weight:700;line-height:1.35;max-width:800px;background:${C.paper}E6;border:4px solid ${C.ink};box-shadow:8px 8px 0 ${C.ink};padding:20px 28px;transform:rotate(-.6deg)">${rich(s.sub)}</p>` : ''}
+      ${s.starpill ? `<div style="margin-top:36px"><span class="starpill">${esc(s.starpill)}</span></div>` : ''}
+    </div>`,
+    `${baSlider(s, 'position:absolute;inset:0;border:0;box-shadow:none;z-index:0', 920, 68)}
+     <div class="scrim-top" style="z-index:1;height:46%"></div>
+     ${s.badge ? badge(s.badge, 790, 940) : ''}`),
+  baPair: (s, i, n) => chrome(s, i, n, `
+    <div style="margin:auto 0;position:relative">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:22px">
+        ${s.tab ? `<div class="tab">${esc(s.tab)}</div>` : '<div></div>'}
+        ${s.progress !== undefined ? `<div style="flex:1;max-width:420px"><div class="ba-progress"><i style="width:${s.progress}%"></i></div>
+          ${s.progressLabel ? `<div style="font-family:Bebas;font-size:32px;letter-spacing:3px;color:${C.inkSoft};margin-top:8px;text-align:right">${esc(s.progressLabel)}</div>` : ''}</div>` : ''}
+      </div>
+      <h1 class="poster" style="font-size:${s.headlinePx || 74}px;margin-bottom:24px">${posterHl(s.headline)}</h1>
+      ${baSlider(s, `height:${s.artH || (s.note ? 282 : 322)}px;transform:rotate(${i % 2 ? .6 : -.6}deg)`)}
+      <div class="ba-panels" style="margin-top:32px">
+        <div class="ba-panel before"><h3>${esc(s.beforeLabel || 'BEFORE')} ✗</h3><p>${rich(s.before || '')}</p></div>
+        <div class="ba-panel after"><h3>${esc(s.afterLabel || 'AFTER')} ✓</h3><p>${rich(s.after || '')}</p></div>
+      </div>
+      ${s.metricFrom ? `<div class="ba-delta" style="margin-top:30px"><span class="from">${esc(s.metricFrom)}</span>
+        <span class="arr">→</span><span class="to">${esc(s.metricTo || '')}</span>
+        ${s.metricLabel ? `<span class="lbl">${esc(s.metricLabel)}</span>` : ''}</div>` : ''}
+      ${s.note ? `<p style="font-family:Caveat;font-weight:700;font-size:50px;color:${C.stampRed};margin-top:24px;transform:rotate(-1deg)">${rich(s.note)}</p>` : ''}
+    </div>`,
+    ``),
+  baDelta: (s, i, n) => chrome(s, i, n, `
+    <div style="margin:auto 0;text-align:center;position:relative;z-index:3">
+      ${s.kicker ? `<div class="kicker" style="font-size:38px">${esc(s.kicker)}</div>` : ''}
+      <div class="poster poster-light" style="font-size:${s.statPx || 230}px;margin:28px 0 4px">${esc(s.delta || s.stat || '')}</div>
+      <h1 class="poster" style="font-size:82px;color:${C.yellow};text-shadow:6px 6px 0 ${C.stampRed}">${posterHl(s.headline)}</h1>
+      ${s.items ? `<div style="margin-top:26px;border-top:5px dashed ${C.cream}66;padding-top:10px">${s.items.map(it => { const [what, ...rest] = String(it).split('=');
+        return `<div class="ba-row"><span class="what">${esc(what.trim())}</span><span class="vals">${rich(rest.join('=').trim())}</span></div>`; }).join('')}</div>` : ''}
+      ${s.body ? `<p style="font-size:43px;line-height:1.36;color:${C.cream};margin-top:20px;font-weight:600">${rich(s.body)}</p>` : ''}
+      ${s.stamp ? `<div style="margin-top:24px"><span class="verdict-stamp" style="font-size:50px">${esc(s.stamp)}</span></div>` : ''}
+    </div>`,
+    `<div style="position:absolute;inset:0;background:${C.ink};z-index:0"></div>
+     <div class="halftone" style="right:0;top:140px;width:320px;height:320px;opacity:.3"></div>
+     ${doodle.spark(80, 380, 96, C.yellow, 16)}
+     ${s.art ? `<img class="artbg" src="${artURI(s.art)}" style="opacity:.26;object-position:${s.artPos || 'center'}">` : ''}`),
+  baCta: (s, i, n) => chrome(s, i, n, `
+    <div style="position:relative;z-index:3">
+      ${s.kicker ? `<div class="case-tag">${esc(s.kicker)}</div>` : ''}
+      <h1 class="poster" style="font-size:${s.headlinePx || 102}px;margin:34px 0 30px">${posterHl(s.headline)}</h1>
+      ${s.body ? `<div><span class="stamp" style="font-size:46px">${esc(s.body)}</span></div>` : ''}
+      ${s.question ? `<div class="speech" style="margin-top:56px;max-width:860px;transform:rotate(.7deg)"><span class="who">${esc(s.questionWho || 'YOUR TURN')}</span>${rich(s.question)}</div>` : ''}
+    </div>`,
+    `${baSlider(s, 'position:absolute;inset:0;border:0;box-shadow:none;z-index:0', 920, 68)}
+     <div class="scrim-top" style="z-index:1;height:46%"></div>
+     ${s.marquee ? `<div class="marquee" style="bottom:118px">${esc(s.marquee)}</div>` : ''}`),
+
+  // ---- v9 FORMAT FAMILY I: timeline-story (route line, station nodes, year badges) ----
+  // NOTE: legacy poster-listicle template `timeline` (events list) is unrelated;
+  // timeline-story specs must use tlCover/tlStop/tlMap/tlCta (skeleton lint enforces).
+  tlCover: (s, i, n) => chrome(s, i, n, `
+    <div style="position:relative;z-index:3;padding-right:150px">
+      ${s.kicker ? `<div class="case-tag">${esc(s.kicker)}</div>` : ''}
+      <h1 class="poster" style="font-size:${s.headlinePx || 128}px;margin:32px 0 28px">${posterHl(s.headline)}</h1>
+      ${s.sub ? `<p style="font-size:47px;font-weight:700;line-height:1.35;max-width:760px;background:${C.paper}E6;border:4px solid ${C.ink};box-shadow:8px 8px 0 ${C.ink};padding:20px 28px;transform:rotate(-.6deg)">${rich(s.sub)}</p>` : ''}
+      ${s.yearFrom ? `<div style="margin-top:42px"><span class="tl-year" style="font-size:60px">${esc(s.yearFrom)} → ${esc(s.yearTo || '')}</span></div>` : ''}
+      ${s.starpill ? `<div style="margin-top:38px"><span class="starpill">${esc(s.starpill)}</span></div>` : ''}
+    </div>`,
+    `<img class="artbg" src="${artURI(s.art)}" style="object-position:${s.artPos || 'center 82%'}">
+     <div class="scrim-top" style="height:52%"></div><div class="tl-route cover"></div>
+     ${Array.from({ length: s.stops || 5 }, (_, k) => `<div class="tl-node${k === 0 ? ' on' : ''}" style="left:auto;right:92px;top:${250 + k * 205}px"></div>`).join('')}
+     ${s.badge ? badge(s.badge, 660, 950) : ''}`),
+  tlStop: (s, i, n) => chrome(s, i, n, `
+    <div style="margin:auto 0;position:relative;z-index:2">
+      ${tlStations(s)}
+      <div style="margin:${s.art?22:34}px 0 ${s.art?18:26}px 150px;display:flex;align-items:center;gap:30px">
+        <span class="tl-year">${esc(s.year || '')}</span>
+        ${s.era ? `<span class="tl-era"${s.dark?` style="color:${C.yellow}"`:""}>${esc(s.era)}</span>` : ''}
+      </div>
+      <div class="tl-card${s.dark ? ' dark' : ''}" style="transform:rotate(${i % 2 ? .6 : -.6}deg)">
+        <h1 class="tl-head" style="font-size:${s.headlinePx || (s.art?68:80)}px;margin-bottom:${s.art?14:22}px">${posterHl(s.headline)}</h1>
+        <p class="tl-body"${s.art?' style="font-size:42px"':''}>${rich(s.body || '')}</p>
+        ${s.art ? `<div class="artstrip" style="height:${Math.min(s.artH || 205, 225)}px;margin-top:22px;transform:rotate(-1deg)"><img src="${artURI(s.art)}" style="object-position:${s.artPos || 'center'}"></div>` : ''}
+        ${s.note ? `<p style="font-family:Caveat,'Baloo 2',cursive;font-weight:700;font-size:52px;line-height:1.15;color:${s.dark ? C.yellow : C.stampRed};margin-top:26px;transform:rotate(-1deg)">${rich(s.note)}</p>` : ''}
+      </div>
+      ${s.next ? `<div style="margin:${s.art?24:36}px 0 0 150px"><span class="tl-next">NEXT STOP → ${esc(s.next)}</span></div>` : ''}
+    </div>`,
+    `<div class="tl-route"></div>${tlNodes(s, 330, 158)}
+     ${s.dark ? `<div style="position:absolute;inset:0;background:${C.ink};z-index:0"></div>` : ''}
+     <div class="ghost" style="right:-24px;bottom:120px;font-size:300px">${esc(s.year || '')}</div>`),
+  tlMap: (s, i, n) => chrome(s, i, n, `
+    <div style="margin:auto 0;position:relative;z-index:3">
+      ${s.kicker ? `<div class="kicker" style="font-size:38px">${esc(s.kicker)}</div>` : ''}
+      <h1 class="poster poster-light" style="font-size:${s.headlinePx || 88}px;margin:26px 0 30px">${posterHl(s.headline)}</h1>
+      <div style="position:relative;margin-left:26px">
+        <div style="position:absolute;left:23px;top:18px;bottom:18px;width:12px;background:${C.cream};border-radius:7px"></div>
+        ${(s.items || []).map(it => { const [yr, ...rest] = String(it).split('=');
+          return `<div class="tl-row"><span class="yr">${esc(yr.trim())}</span><span class="what">${rich(rest.join('=').trim())}</span></div>`; }).join('')}
+      </div>
+      ${s.stamp ? `<div style="margin-top:36px;text-align:center"><span class="verdict-stamp" style="font-size:50px">${esc(s.stamp)}</span></div>` : ''}
+    </div>`,
+    `<div style="position:absolute;inset:0;background:${C.ink};z-index:0"></div>
+     <div class="halftone" style="right:0;top:140px;width:300px;height:300px;opacity:.3"></div>
+     ${doodle.spark(905, 215, 88, C.yellow, 14)}`),
+  tlCta: (s, i, n) => chrome(s, i, n, `
+    <div style="position:relative;z-index:3;padding-right:150px">
+      ${s.kicker ? `<div class="tl-terminus">${esc(s.kicker)}</div>` : ''}
+      <h1 class="poster" style="font-size:${s.headlinePx || 104}px;margin:38px 0 30px">${posterHl(s.headline)}</h1>
+      ${s.body ? `<div><span class="stamp" style="font-size:46px">${esc(s.body)}</span></div>` : ''}
+      ${s.question ? `<div class="speech" style="margin-top:56px;max-width:800px;transform:rotate(.7deg)"><span class="who">${esc(s.questionWho || 'YOUR TURN')}</span>${rich(s.question)}</div>` : ''}
+    </div>`,
+    `<img class="artbg" src="${artURI(s.art)}" style="object-position:${s.artPos || 'center 82%'}">
+     <div class="scrim-top" style="height:52%"></div><div class="tl-route cover"></div>
+     ${Array.from({ length: s.stops || 5 }, (_, k) => `<div class="tl-node${k === (s.stops || 5) - 1 ? ' on' : ' done'}" style="left:auto;right:92px;top:${250 + k * 205}px"></div>`).join('')}
+     ${s.marquee ? `<div class="marquee" style="bottom:118px">${esc(s.marquee)}</div>` : ''}`),
 };
 
 // ---- QA lint (spec level) ----
@@ -691,19 +1189,19 @@ const n = spec.slides.length;
 if (n < tokens.rules.slidesMin || n > tokens.rules.slidesMax) issues.push(`slide count ${n} outside ${tokens.rules.slidesMin}-${tokens.rules.slidesMax}`);
 // visible-word count: string values only (not JSON keys / art paths / type names).
 // Hard cap 55 incl. labels+chips; the <=38-word rule stays copy guidance for body text.
-const NON_VISIBLE = new Set(['type','art','artPos','device','cardStyle']);
+const NON_VISIBLE = new Set(['type','art','artPos','device','cardStyle','slider','mood','progress','moodTrail','dark','stop','stops']);
 const visibleWords = (o, k) => NON_VISIBLE.has(k) ? 0
   : typeof o === 'string' ? o.replace(/[*_~^]/g, '').split(/\s+/).filter(Boolean).length
   : Array.isArray(o) ? o.reduce((a, x) => a + visibleWords(x), 0)
   : o && typeof o === 'object' ? Object.entries(o).reduce((a, [kk, v]) => a + visibleWords(v, kk), 0) : 0;
-const COVER_TYPES = ['cover','coverArt','caseCover','comicCover','dictCover','ledgerCover'];
+const COVER_TYPES = ['cover','coverArt','caseCover','comicCover','dictCover','ledgerCover','splitCover','ticketCover','diaryCover','baCover','tlCover'];
 spec.slides.forEach((s, i) => {
   const words = visibleWords(s);
   if (words > 55) issues.push(`slide ${i + 1}: ${words} visible words (dense, cap 55)`);
   if (!T[s.type]) issues.push(`slide ${i + 1}: unknown template type "${s.type}" (known: ${Object.keys(T).join(', ')})`);
   if (COVER_TYPES.includes(s.type) && s.headline && s.headline.replace(/[*_~^]/g, '').split(/\s+/).filter(Boolean).length > tokens.rules.hookWordsMax)
     issues.push(`cover headline >${tokens.rules.hookWordsMax} words: "${s.headline}"`);
-  if (['coverArt','hero','ctaArt','caseCover','evidence','comicCover','comicDay','comicCta','dictCover','ledgerCover','ledgerCta'].includes(s.type) && !s.art) issues.push(`slide ${i + 1}: ${s.type} needs art`);
+  if (['coverArt','hero','ctaArt','caseCover','evidence','comicCover','comicDay','comicCta','dictCover','ledgerCover','ledgerCta','splitCover','splitCta','ticketCover','ticketCta','diaryCover','diaryCta','baCover','baPair','baCta','tlCover','tlCta'].includes(s.type) && !s.art) issues.push(`slide ${i + 1}: ${s.type} needs art`);
   if (s.art && !existsSync(resolve(specDir, s.art))) issues.push(`slide ${i + 1}: art file missing: ${s.art}`);
   if (i === 0 && s.type === 'cover' && (!spec.format || spec.format==='poster-listicle')) issues.push('cover: v3 requires coverArt (full-bleed art), plain cover banned');
   if (/comment\s+\w+\s+(to|for|and)/i.test(JSON.stringify(s))) issues.push(`slide ${i + 1}: comment-keyword bait banned`);
@@ -716,7 +1214,12 @@ const FAMILIES = { 'case-file': ['caseCover','evidence','interrogation','verdict
   'comic-strip': ['comicCover','comicDay','diary','comicCta'],
   'poster-listicle': ['coverArt','hero','window','darkStat','timeline','recap','ctaArt','list','comparison','stat','steps','cta'],
   'visual-dictionary': ['dictCover','dictEntry','dictCheatSheet','dictCta'],
-  'khata-bahi': ['ledgerCover','ledgerPage','ledgerCta'] };
+  'khata-bahi': ['ledgerCover','ledgerPage','ledgerCta'],
+  'split-screen': ['splitCover','splitRound','splitScore','splitCta'],
+  'ticket-receipt': ['ticketCover','ticketReceipt','ticketTotal','ticketCta'],
+  'diary': ['diaryCover','diaryEntry','diaryRecap','diaryCta'],
+  'before-after': ['baCover','baPair','baDelta','baCta'],
+  'timeline-story': ['tlCover','tlStop','tlMap','tlCta'] };
 // FAMILIES is the authority: a format named in tokens but not implemented here must
 // fail loudly at lint, never pass and crash on T[s.type] mid-render.
 if (!spec.format) issues.push('spec.format missing (anti-sameness: declare format family)');
@@ -728,7 +1231,7 @@ const contrast = (a, b) => (Math.max(lum(a), lum(b)) + .05) / (Math.min(lum(a), 
 for (const [fg, bg] of [[C.ink, C.cream], [C.inkSoft, C.paper], [C.cream, C.ink], [C.ink, C.yellow]])
   if (contrast(fg, bg) < tokens.rules.contrastMin) issues.push(`contrast ${fg} on ${bg} = ${contrast(fg, bg).toFixed(2)} < ${tokens.rules.contrastMin}`);
 
-const fatal = issues.filter(x => /unknown template type|unknown\/unimplemented format|not in .* family|art file missing/.test(x));
+const fatal = issues.filter(x => /unknown template type|unknown\/unimplemented format|not in .* family|art file missing|needs art/.test(x));
 if (fatal.length) { console.log('QA ISSUES (fatal, not rendered):\n- ' + issues.join('\n- ')); process.exit(1); }
 const chromium = await loadPlaywright();
 const browser = await chromium.launch({ executablePath: chromePath(), args: ['--no-sandbox', '--font-render-hinting=none'] });
@@ -739,7 +1242,7 @@ async function shoot(html, file) {
   await page.evaluate(() => document.fonts.ready);
   const overflow = await page.evaluate(() => {
     const bad = [];
-    document.querySelectorAll('p,.checkrow,.node,.dict-card,.ledger-paper,.amount-row,.cheat-row').forEach(el => {
+    document.querySelectorAll('p,.checkrow,.node,.dict-card,.ledger-paper,.amount-row,.cheat-row,.split-panel,.ticket-paper,.receipt-row,.score-row,.diary-page,.ba-panel,.ba-row,.recap-row,.sticky,.tl-card,.tl-row').forEach(el => {
       if (el.scrollHeight > el.clientHeight + 6 || el.scrollWidth > el.clientWidth + 6)
         bad.push(el.className + ':' + el.textContent.slice(0, 40));
     });
@@ -777,7 +1280,7 @@ try {
 } catch (e) { issues.push('contact sheet failed: ' + e.message); }
 
 writeFileSync(join(outDir, 'alt_text.txt'), spec.slides.map((s, i) =>
-  `Slide ${i + 1}: ${(s.headline || s.stat || '').replace(/[*_~]/g, '')} ${(s.body || s.sub || '').replace(/[*_~]/g, '')}`).join('\n'));
+  `Slide ${i + 1}: ${(s.headline || s.myth || s.stat || s.total || s.delta || s.year || '').replace(/[*_~]/g, '')} ${(s.sach || s.after || s.body || s.sub || '').replace(/[*_~]/g, '')}`).join('\n'));
 
 console.log(issues.length ? 'QA ISSUES:\n- ' + issues.join('\n- ') : 'QA PASS: no overflow, contrast ok, slide count ok, rhythm ok, no bait');
 process.exit(issues.length ? 1 : 0);

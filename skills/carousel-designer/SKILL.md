@@ -298,3 +298,130 @@ passing then crashing. Never declare an unimplemented format in a spec.
   — both 9 slides, QA PASS, contact sheets checked side by side (dictionary
   tabs vs ledger margin = genuinely different grammars). Noon run: generate
   fresh hero art, point spec `art` at it, re-render, then publish flow.
+
+## FORMAT FAMILIES v7 (2026-12-16 overnight wave 6A — split-screen + ticket/receipt implemented)
+Renderer now has **7 implemented families** (lint `FAMILIES` is the authority;
+tokens v6 `formatsImplemented` mirrors it): case-file, comic-strip,
+poster-listicle, visual-dictionary, khata-bahi, **split-screen**,
+**ticket-receipt**. Still planned only (lint fails them loudly): diary,
+before-after, timeline-story. Never declare an unimplemented format.
+- **split-screen** (`splitCover/splitRound/splitScore/splitCta`): myth-vs-sach
+  rounds. Cover = full-bleed art + MYTH ✗ / SACH ✓ mini-panels + VS medallion.
+  Round = dark hatched myth panel over torn seam, cream sach panel below, VS
+  medallion on the seam, tally pips (`rounds`, `mythWins`, `sachWins`) beside
+  the round tab; fields `myth/mythBody/sach/body/note/stamp`, optional `art`
+  thumb inside the sach panel, `mythLabel/sachLabel` override (e.g. BEFORE/
+  AFTER, GALAT/SAHI). `splitScore` = dark-drama scoreboard, `items` as
+  "claim = truth" (✗ claim → truth) — the screenshot/save slide. Best for
+  myth-vs-sach pillar, misconception busting, Hinglish desi beliefs. Keep
+  myth/sach heads short (≤6 words) — stamp sits bottom-right of sach panel
+  and body auto-pads around it.
+- **ticket-receipt** (`ticketCover/ticketReceipt/ticketTotal/ticketCta`):
+  perforated ticket/receipt paper (side punch holes, serrated top/bottom).
+  Cover = ticket card over full-bleed art with vertical ADMIT ONE stub
+  (`stub`, `seat`, `serial`), barcode. Receipt = serial + meta line, scissors
+  tear-line, dotted-leader rows (`items` as "Label = value"), double-rule
+  `total`/`totalLabel`, body, blue-ink `note`, barcode + `footer`, optional
+  PAID `stamp` and ≤140px `art` strip. `ticketTotal` = dark-drama giant
+  total + cream receipt rows + stamp. Best for free-stack/bill/itemised-cost,
+  "your AI bill", price-breakdown and admit-one event topics. Receipt copy
+  budget is tight: ≤4 rows + short body + note, visible words ≤55 incl.
+  serial/footer — trim footer/body first when lint flags density.
+- Lint v7: cover-headline ≤9 words and art-required now also cover
+  splitCover/splitCta/ticketCover/ticketCta; overflow check includes
+  split-panel/ticket-paper/receipt-row/score-row; index rail suppressed for
+  both new families (seam/perforation own the edges); alt text uses
+  myth→sach / total where headline/body are absent.
+- Proof (test only, placeholder art from 2026-12-15, NOT publishable):
+  goal `files/carousel-wave6-test/` — `spec_split.test.json` (HI myth-vs-sach,
+  terracotta-myth, 9 slides) + `spec_ticket.test.json` (EN free-stack receipt,
+  mint-money, 8 slides), both QA PASS, contact sheets viewed (torn seam/VS/
+  pips vs perforation/dotted leaders/barcode = genuinely different grammars,
+  neither a recolor of dict/ledger), regression re-render of wave-2A
+  visual-dictionary spec QA PASS. Noon run: fresh hero art before any publish.
+
+## FORMAT FAMILIES v8 (2026-12-16 overnight wave 8A — diary + before-after implemented)
+Renderer now has **9 implemented families** (lint `FAMILIES` is the authority;
+tokens v7 `formatsImplemented` mirrors it): case-file, comic-strip,
+poster-listicle, visual-dictionary, khata-bahi, split-screen, ticket-receipt,
+**diary**, **before-after**. Only `timeline-story` remains planned (lint fails
+it loudly). This supersedes the v6/v7 "diary, before-after planned" lines.
+Never declare an unimplemented format.
+- **diary** (`diaryCover/diaryEntry/diaryRecap/diaryCta`): personal journal —
+  spiral binding rings down the left gutter, dotted-grid page, date header
+  (`date` DIN 1, `dateSub` weekday/context, `mood` 1–5 dots + `moodLabel`),
+  Caveat handwritten `body`, sticky-note `note`/`sub`, polaroid `art`+`caption`
+  strip, handwritten ☑ `items`, circular date badge on cover
+  (`dateDay`/`dateMon`). `diaryEntry dark:true` = night entry (ink page,
+  yellow date) — use as the dark-drama slide; `diaryRecap` is always night:
+  `items` as "Din 1 = lesson" + `moodTrail` [2,3,4,3,5] dot columns — the
+  screenshot/save slide. Best for Hinglish desi journey/7-day story, student
+  diary, "maine try kiya" first-person arcs. Entry copy budget: headline
+  ≤2 lines + body ≤4 handwritten lines; pick ONE of art/items/sticky-note
+  stack (art+items+note overflows). NOTE: legacy comic-strip template also
+  named `diary` still exists inside comic-strip only — skeleton lint rejects
+  it in diary format; new diary specs must use diaryEntry etc.
+- **before-after** (`baCover/baPair/baDelta/baCta`): transformation slider —
+  the SAME art both sides, left grey/sepia "before", right vivid "after",
+  vertical slider line + ‹ › handle at `slider` % (18–82, default 50; vary
+  per slide so the slider visibly moves). Cover/CTA = full-bleed split-filter
+  art, BEFORE/AFTER chips + handle low (below text block). `baPair` = slider
+  frame + before ✗ / after ✓ panels + `metricFrom → metricTo` delta bar
+  (from struck through) + `progress`/`progressLabel` track + optional Caveat
+  `note` (frame auto-shrinks when note present). `baDelta` = dark-drama giant
+  `delta` + `items` as "Fix = before → after" — the screenshot slide. Art
+  required on baCover/baPair/baCta. Best for prompt fixes, workflow/tool
+  transformations, "same X, better Y" — metrics must be honest/qualitative
+  unless sourced; never invent % improvements. Distinct from split-screen:
+  split = two claims fighting (myth/sach panels, VS); before-after = one
+  thing transforming (slider, grey→colour, delta bar).
+- Lint v8: cover-headline ≤9 words + art-required cover diaryCover/baCover/
+  diaryCta/baPair/baCta; missing-art is now FATAL pre-Chrome for every family
+  (was render-then-fail); overflow check includes diary-page/ba-panel/ba-row/
+  recap-row/sticky; index rail suppressed for both families (spiral/slider
+  own the edges); alt text falls back to delta/after.
+- Proof (test only, placeholder art from 2026-12-15, NOT publishable):
+  goal `files/carousel-wave8-test/` — `spec_diary.test.json` (HI 5-din AI
+  diary, rose-student, 8 slides incl. night entry + mood-trail recap) +
+  `spec_beforeafter.test.json` (EN prompt fixes slider, aubergine-ai, 8
+  slides), both QA PASS, contact sheets viewed side by side (spiral/dotted
+  page/mood dots vs grey→colour slider/delta bar = genuinely different
+  grammars, neither a recolor of ledger/split), regression re-render of
+  wave-6A split-screen spec QA PASS, negative lint verified (timeline-story,
+  skeleton mismatch, missing art all fail fast). Noon run: fresh hero art
+  before any publish.
+
+## FORMAT FAMILIES v9 (2026-12-16 overnight wave 9A — timeline-story implemented, 10/10)
+Renderer now has **all 10 families implemented** (lint `FAMILIES` is the authority;
+tokens v8 `formatsImplemented` mirrors it): case-file, comic-strip,
+poster-listicle, visual-dictionary, khata-bahi, split-screen, ticket-receipt,
+diary, before-after, **timeline-story**. No planned-only formats remain; an
+unknown format still fails lint loudly. This supersedes the v6/v7/v8
+"timeline-story planned" lines.
+- **timeline-story** (`tlCover/tlStop/tlMap/tlCta`): route-line journey —
+  thick ink route line with station nodes (done=red, current=yellow enlarged,
+  upcoming=paper) down the left gutter (right edge on cover/CTA), station
+  progress track on top of each stop, giant Archivo Black `year` badge +
+  Bebas `era` label, tilted stop card, Caveat `note`, yellow NEXT STOP →
+  pill (`next`), ghost year bottom-right. Fields: `stop`/`stops` (1-based,
+  drive nodes+track), `yearFrom`/`yearTo` range badge on cover, optional
+  `art` strip on a stop (≤225px, headline/body auto-shrink), `dark:true`
+  stop = dark-drama slide. `tlMap` = always-dark route map, `items` as
+  "Year = what happened" on a cream line with yellow nodes — the
+  screenshot/save slide. `tlCta` = terminus sign (`kicker`) + all nodes done.
+  Best for history/evolution arcs ("75 years, 5 stops"), year-by-year tool
+  growth, roadmap stories. NOTE: legacy poster-listicle template `timeline`
+  (events list) still exists inside poster-listicle only — skeleton lint
+  rejects it in timeline-story; use tlStop. Dates/claims must be verified
+  like any fact; never invent a year milestone.
+- Lint v9: cover-headline ≤9 words + art-required cover tlCover/tlCta;
+  overflow check includes tl-card/tl-row; index rail suppressed (route line
+  owns the edge); alt text falls back to year.
+- Proof (test only, placeholder art from 2026-12-15, NOT publishable):
+  goal `files/carousel-wave9-test/` — `spec_timeline.test.json` (EN AI history
+  1950→2022, terracotta-myth, 8 slides incl. dark 2017 stop + route map),
+  QA PASS, contact sheet viewed (route line/station nodes/year badges =
+  genuinely different grammar from diary spiral / BA slider / ledger margin),
+  regression re-render of wave-8A diary spec QA PASS, negative lint verified
+  (legacy `timeline` skeleton mismatch + missing tlCover art fail fast).
+  Noon run: fresh hero art before any publish.

@@ -1,9 +1,12 @@
-# SFX subset — wyzowl/sfx-kit (licence verified, NOT yet vendored)
+# SFX subset — wyzowl/sfx-kit (CC0, VENDORED 2026-12-16)
 
-Status 2026-12-16 (wave 3A): licence verified from the repo itself;
-audio files deliberately **not** copied in yet (reason below).
-Renderer-synthesised SFX remain the live default/fallback until this
-subset is vendored and wired in.
+Status 2026-12-16: **vendored** after user approval (07:08 IST).
+27 WAV files flat in this folder (2,602,152 bytes total, 48 kHz/24-bit)
++ `LICENSE` (CC0 1.0 Universal), sparse-checkout only the manifest
+paths from wyzowl/sfx-kit commit
+92780e7ab0cdfb557497a988089c47f46e8c7412. `manifest.json` status is
+`vendored` with per-file bytes/sha256/channels/duration.
+Renderer-synthesised SFX remain the fallback if a file is missing.
 
 ## Licence verification (from repo text, read 2026-12-16)
 
@@ -19,26 +22,21 @@ subset is vendored and wired in.
 - Verdict: **truly CC0**, safe to vendor a subset with the LICENSE
   file kept alongside.
 
-## Why the files are not here yet
+## Mixing rule (wired into reel crons 2026-12-16)
 
-The sparse clone made for licence verification failed the runtime's
-execution-risk check on untrusted external content, which prohibits
-checking out / copying its files into the workspace without explicit
-user approval. So wave 3A stopped at verification + curation
-(`manifest.json`, 27 sounds mapped to our cue vocabulary:
-whoosh/pop/stamp/riser/tick/sting/paper). Estimated size of the
-subset: ~11.1 s of audio total, roughly 1.6–3.2 MB as 48 kHz/24-bit
-WAV (mono–stereo bound) — small.
+1. Cue types map to manifest `cue` field
+   (whoosh/pop/stamp/riser/tick/sting/paper); pick the file whose
+   `use` matches the beat.
+2. Placement: start each sound at `anchor_time - sync_at_s`
+   (anchor = the word/frame the cue lands on).
+3. Gain: storyboard cue `gain_db` (default −14, ticks −16);
+   SFX peak ≤ −12 dBFS under voice; final loudnorm −14 LUFS.
+4. Keep synthesised SFX as fallback if a file is missing; never
+   block publish on SFX.
 
-## To vendor (needs user go-ahead)
-
-1. Sparse-checkout only the 27 paths in `manifest.json` + `LICENSE`
-   from the repo (never the full 67 MB).
-2. Drop files flat into this folder, keep `LICENSE` here, flip
-   `manifest.json` status to `vendored` with per-file byte sizes.
-3. Placement rule (from kit README): start each sound at
-   `anchor_time - sync_at_s`; our gain rule still applies
-   (SFX peak ≤ −12 dBFS under voice, storyboard cue `gain_db`
-   default −14, ticks −16).
-4. Wire renderer cue types to manifest `cue` field; keep synthesised
-   SFX as fallback if a file is missing.
+## Repo snapshot note
+Audio WAVs are vendored in the live workspace but NOT in this GitHub
+snapshot (snapshot push is UTF-8-only and .gitignore excludes *.wav).
+Re-vendor: sparse-checkout only the 27 manifest source_paths + LICENSE
+from https://github.com/wyzowl/sfx-kit (commit in manifest.json),
+drop files flat into this folder, verify bytes/sha256 vs manifest.

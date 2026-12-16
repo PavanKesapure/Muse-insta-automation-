@@ -29,3 +29,9 @@ re-check commercial-use terms before monetization.
 ## Carousel fonts (downloaded by setup.sh, not vendored)
 Anton, Bebas Neue, Archivo, Noto Sans Devanagari — SIL Open Font License 1.1,
 from the official google/fonts repository (ofl/ families, OFL.txt alongside).
+
+Sound effects:
+- wyzowl/sfx-kit — CC0 1.0 Universal (no rights reserved). 27-sound
+  subset vendored live in reels-system/art/sfx/ with LICENSE kept
+  alongside; WAVs not in this snapshot, manifest + re-vendor steps
+  in reels-system/art/sfx/README.md.

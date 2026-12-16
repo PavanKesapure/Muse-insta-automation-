@@ -469,3 +469,192 @@ contains the full link/resource with no reply promise.
 - FALLBACK chain (voice.py handles, loud WARN): builtin fails -> Chatterbox (old locked settings) -> Kokoro. Report backend actually used per account; a fallback is noted, never hidden. If TTS substitutes a different voice ID, voice.py warns — check stderr and note it.
 - TIMING: voice is now ~15s per language, negligible RAM. Revised checkpoints: script+scoring+storyboard locked by +25min; both voices done by +30min; papercut render starts immediately after (long pole ~27min), paper-reel next (~6min); QA+SEO+self-recheck done 15min before publish. The old "voice eats the slot / Kokoro if first voice not done by +55min" rule is retired — use the saved ~40min for better research, art and QA, never for delaying publish. Renders still sequential.
 - Self-recheck voice item now reads: built-in TTS atlas voice both accounts (or named fallback + reason). All other rules unchanged.
+
+## OVERNIGHT v2 TOOLS (2026-12-16, waves 2–5 — docs wired wave 6B)
+
+Status note: ye section sirf tools/rules document karta hai. Crons is
+wave mein EDIT NAHI hue — cron bodies mein inhe wire karna parent ka
+decision hai. 2026-12-16 morning reels (pre-produced, ready-to-publish)
+untouched hain; neeche ka kuch bhi unpar retroactively apply nahi hota.
+Locked cheezein unchanged: EN @aionpaper.daily = papercut-explainer,
+HI @kagazparai = paper-reel, alag topic/design per account, atlas
+built-in TTS dono accounts, self-recheck auto-publish, comment-CTA rule.
+
+### 1. Script scoring v2 (`~/workspace/tools/reels-system/SCRIPT_SCORING.md`)
+- Rubric /100 (dono accounts alag score, voice/render se PEHLE):
+  Hook 0–2s /20, Send design + pain /15, Proof by 8s /15,
+  Structure/open loop /10, Clarity/mute test /10, CTA hierarchy /10,
+  Pace/length /10, Caption + SFX plan /10.
+- Hard caps (total kitna bhi ho, cap trigger = REVISE): generic hook
+  ≤10/20; named send-recipient nahi = ≤6/15; proof 12s ke baad ≤7/15;
+  last 6s mein 3+ spoken asks ya comment CTA missing = CTA ≤5/10,
+  fake bait = 0; >45s = pace ≤4/10; SFX cue sheet nahi = ≤5/10.
+- Length lanes: morning test lane 24–32s ≈ 60–75 words (judge watch
+  ratio + sends/reach par, raw views par nahi); evening repo lane
+  32–42s ≈ 75–95 words; overall band 24–45s. Word budget atlas ki
+  measured speed ~2.3 words/sec par (purana 2.5 nahi); voice badal kar
+  length fit kabhi nahi — words kaato.
+- CTA hierarchy: EK primary CTA (send; listicle/checklist mein save) +
+  comment CTA (genuine question ya delivered keyword) + specific
+  follow-reason; loop visual rhyme hai, spoken ask nahi. CTA stacking
+  ab marks kataata hai, pehle deta tha.
+- Text layers alag: headline ≤6 words (frame 0/payoff/CTA), caption
+  pages 2–4 words highlighted keyword/number ke saath — post caption
+  (`caption_en.txt`/`caption_hi.txt`) se alag.
+- Gate: ≥80 proceed, 65–79 revise+rescore, <65 rewrite; ek-revision
+  time guard 25-min script checkpoint ke andar. `script_score.md` mein
+  lazmi: per-criterion wajah + cap status, hook family + 3 variants
+  mein se chosen, named recipient + primary CTA type, proof-start
+  second, word count + estimated duration @2.3 w/s + lane.
+
+### 2. Caption alignment (`~/workspace/tools/reels-system/align_captions.py`)
+- faster-whisper word timestamps known script tokens par map hote hain;
+  ASR text kabhi caption text nahi banta. Output `captions.json`:
+  words[] (start/end, source aligned|interpolated|estimated, highlight),
+  pages[] (2–4 word pages), markers {hook_end_s, interrupt_start_s,
+  proof_start_s}, coverage + timing_source.
+- HI ke liye `--per-line` use karo: har line/scene apne proportional
+  ASR slice ke against align hoti hai, ek line ka drift/hallucination
+  baaki lines ko nahi kheenchta. HI mein `--language hi` default
+  NO initial_prompt hai (prompted HI hallucinate karta tha, wave-4B:
+  88 ASR vs 33 script words); `--prompt` sirf jaan-boojh kar force
+  karne ke liye. `--say-file` Devanagari say-text ke liye, display
+  text `--script` se line-wise.
+- Sanity gate har alignment par: ASR/script ratio >1.4, first word
+  >1.0s, zero-duration share >10%, ya paired-timestamp share >10% =
+  ASR timings reject; prompted run ek baar no-prompt retry, phir bhi
+  reject to estimated timing `timing_source="estimated"` flagged —
+  kabhi silent nahi. Estimated captions report mein note karo.
+- RAM guard: MemAvailable <700 MB (default `--min-free-mb`) par start
+  refuse; render/voice ke parallel mat chalao.
+
+### 3. Metrics v2 (`~/workspace/tools/reels-system/metrics.py`)
+- File: goal `hidden_files/reels_performance_v2.jsonl`, ek row per
+  (url, checkpoint); checkpoints 24h/72h/7d publish ke fixed age par
+  (±2h, off-window flagged, real age_hours rakha jata hai). Reels +
+  carousels ek hi file (`kind` field). v1 logs read-only history —
+  unmein append mat karo. Detail: reels-system README "Metrics v2".
+- Publish par: `metrics.py register --url <live-url> --kind reel|carousel
+  --account <acct> --date <YYYY-MM-DD> --slot morning|evening|carousel
+  --published-at <actual ISO+05:30> --from-runs` (pending row;
+  script_score/hook/CTA/voice run folders se join).
+- Checkpoint par insights connector se padhkar:
+  `metrics.py upsert --url <url> --checkpoint 24h|72h|7d --views …
+  --viewers … --shares … --saves …` (jo field nahi diya, stored value
+  rehta hai). Derived rates tool compute karta hai: sends/reach,
+  saves/reach, likes/reach, follows/reach, watch_ratio; reach =
+  viewers, sends = shares.
+- `metrics.py due` = abhi due/overdue checkpoint checks;
+  Sunday `metrics.py dashboard --week-end <Sunday>` = per-account
+  medians, previous-week comparison, decision flags, followers block,
+  checkpoint coverage. Minimum-n noise guard: <4 measured
+  posts/account ya median viewers <100 = NOISE, flags "would-flag
+  (suppressed)" — us data par format decision nahi. Hand edit ke baad
+  `metrics.py validate`; writes atomic (tmp+rename).
+
+### 4. QA v2 (`~/workspace/tools/reels-system/pipeline.py`)
+- `validate-storyboard` dono schemas accept karta hai: legacy
+  {start,end,voice} aur current {t:"0-3s",asset,on_screen,visual} —
+  schema drift par crash nahi.
+- `qa-video --video <mp4> --cover <jpg> --caption <txt> --account
+  <acct> --style <style> [--contact-sheet <jpg>] [--json]` checks:
+  1080x1920, h264, ~30fps, duration 24–50s, file size, video bitrate,
+  audio present/48kHz/A-V delta, style-mapping per account
+  (opus-kinetic = FAIL), frame-0 non-blank, black/freeze segments,
+  silence, loudness (target −14 LUFS, pass ±1, warn ±2), true-peak
+  ≤−1.0, cover exists + 1080x1920 + size, duplicate sha256 vs topic
+  log/sibling run files, caption hashtags 3–5 (WARN), caption length,
+  fake-bait.
+- Bait = fake promise only: genuine comment question allowed; keyword
+  CTA ("comment REPO") allowed SIRF jab promised link caption mein
+  sach mein delivered ho; promise bina delivery = FAIL.
+- Exit: PASS/WARN-only = exit 0 (WARN publishable lekin report mein
+  likho); koi bhi FAIL = exit 1 = HOLD, publish nahi. Self-recheck
+  checklist ka QA item ab isi qa-video output se satisfy hota hai.
+- qa-video motion gate (2026-12-16, overnight wave 7A, WARN-only):
+  thresholded frame-diff sampled 10fps at 108x192 gray; motion frame =
+  >=1.0% pixels changing by >16/255 (paper grain/idle drift alone pass
+  nahi karta). WARN agar motion frames <50% ya longest flat segment
+  >1.5s; measurement error bhi WARN, kabhi publish blocker nahi.
+  Tighten sirf ek week ke measured numbers ke baad. Paper-reel kit
+  idle-life (wave 8B, `skills/paper-reel/SKILL.md`): components breathe
+  by default (scraps drift, sign sway, mascot bob, chip/badge pulse,
+  clock second hand) — proof 65.8%→98.7% motion frames; authors idle
+  hand-animate na karein, word-cued sub-beats par effort dein.
+- pipeline.py ka publish/approval path LEGACY hai (pre-2026-12-14
+  model) — use mat karo; publish self-recheck + Instagram connector se.
+
+### 5. Encode settings (2026-12-16, proof-backed)
+- Paper-reel (HI) final encode: `libx264 -preset medium -crf 18
+  -tune animation` (purana slow/crf14 retired; 5s HI segment proof:
+  −22% encode time, −39% size, SSIM 0.994 vs crf14 master; Instagram
+  re-encode karta hi hai). `--no-captions` rakho — publish file par
+  kabhi 2nd-pass caption burn nahi. Export ke baad frames/ delete.
+- Papercut (EN) Remotion: `--concurrency=1 --image-format=png
+  --codec=h264 --crf=18 --x264-preset=fast` (explicit; purana implicit
+  medium/crf20 retired).
+- Carousel animated cover: libx264, yuv420p, crf 19, +faststart,
+  1080x1350 MP4 loop (Instagram direct GIF nahi leta).
+- Audio mastering unchanged: loudnorm −14 LUFS, TP −1, 48kHz
+  (voice.py). Har run timing log: frames/encode seconds + ms/frame +
+  output MB run folder ke state.json/timing.log mein — bina timing
+  log ke optimisation claim nahi.
+
+### 6. Carousel formats — 10 implemented families (wave 9A added timeline-story; 10/10)
+`~/workspace/tools/reels-system/carousel/` (render.mjs + tokens.json,
+1080x1350). `spec.format` lazmi hai; slide types usi family ke hone
+chahiye, warna lint fatal (unknown/unimplemented format ya skeleton
+mismatch render se pehle fail). Implemented (tokens
+`formatsImplemented` = render.mjs FAMILIES):
+1. `case-file` — caseCover/evidence/interrogation/verdict/darkStat
+   (detective case-file, dark editorial; noir-case palette).
+2. `comic-strip` — comicCover/comicDay/diary/comicCta (bright comic/
+   desi story; comic-pop palette).
+3. `poster-listicle` — coverArt/hero/window/darkStat/timeline/recap/
+   ctaArt/list/comparison/stat/steps/cta (coverArt full-bleed lazmi,
+   plain cover banned).
+4. `visual-dictionary` — dictCover/dictEntry/dictCheatSheet/dictCta
+   (A–Z tabs, entry cards).
+5. `khata-bahi` — ledgerCover/ledgerPage/ledgerCta (red margin,
+   amount column, ink notes).
+6. `split-screen` — splitCover/splitRound/splitScore/splitCta
+   (myth-vs-sach torn seam, VS medallion, tally pips; wave 6A).
+7. `ticket-receipt` — ticketCover/ticketReceipt/ticketTotal/ticketCta
+   (perforated ticket, dotted-leader receipt rows, barcode; wave 6A).
+8. `diary` — diaryCover/diaryEntry/diaryRecap/diaryCta (spiral-bound
+   personal journal, dotted-grid page, date/mood header, Caveat
+   handwritten body, sticky note, polaroid strip; night entry +
+   mood-trail recap = save slide; wave 8A, tokens v7).
+9. `before-after` — baCover/baPair/baDelta/baCta (same-art grey→vivid
+   transformation slider, before ✗/after ✓ panels, honest metric delta
+   bar, dark delta save slide; wave 8A, tokens v7).
+10. `timeline-story` — tlCover/tlStop/tlMap/tlCta (route-line journey,
+   station nodes, year badges, route-map save slide; wave 9A, tokens v8).
+Koi planned-only format nahi bacha; unknown format lint fail karega.
+Poori grammar `skills/carousel-designer/SKILL.md` "FORMAT FAMILIES v9"
+mein hai; missing-art har family ke liye FATAL pre-Chrome hai.
+V2 tools cron bodies mein wired hain (2026-12-16 user approved):
+metrics register/due, caption align (reels), QA v2, script v2,
+encode settings, 30 SVG, CC0 SFX mixing (27 vendored live). Rotation per account: dono accounts ka
+format + palette + topic alag (alag-topics/design rule); cover
+headline word cap, visible words ≤55/slide, art-required slide types
+par art lazmi, contrast lint, comment-keyword bait banned — sab
+render.mjs QA lint mein. Animated/static cover rotation aur
+save/share/question CTA rules upar wale carousel sections jaise hi.
+
+### 7. Art library — 30 SVG assets
+`~/workspace/tools/reels-system/art/` (README.md wahan authority hai):
+- `art/svg/` mein 30 code-drawn SVG (apni art, MIT repo ke saath;
+  index `art/svg/INDEX.md`): 7 Paper Robot mascot poses
+  (wave/point/point-down/celebrate/think/shrug/thumbs-up), 20 props
+  (generic star/bulb/scissors/chart/phone/magnifier/train/torn-bill/
+  rocket/gear; desi auto_rickshaw/chai_glass/metro_train/khata_book/
+  rupee_coin/phone_upi/exam_paper/cricket_bat; rough_underline/
+  rough_circle annotation devices), 3 scenes (halftone_cream/
+  burst_yellow/noir_board). Regenerate: `python3 make_svg_library.py`.
+  Palette fixed — per-palette recolor mat karo; rough marks ≤2/slide.
+- Priority stack unchanged: Muse native image generation hero art
+  (2–3/carousel-reel, textless, lower-half subject, view karke verify)
+  → SVG library (zero quota) → CSS scenes/Pillow → art bank fallback
+  crop → Antigravity optional sirf quota wapas aaye to, kabhi block
+  nahi. Plain cover banned rehta hai.
