@@ -35,3 +35,8 @@ jahan insights de. Jo metric na mile, invent mat karo.
 ## 2026-12-15 evening check (same ONE improvement, no stacking)
 - Morning metrics checked ~17:00 IST: EN Views 42, Viewers 36, Likes 3, Shares/Saves/Comments/Follows 0, Average watch time 5s, Reels skip rate 55.3%. HI Views 141, Viewers 119, Likes 1, Comments 1, Shares 8, Saves 2, Follows 0, Average watch time 6s, Reels skip rate 55.8%.
 - Read: HI human-pain/deadline + share-trigger worked (8 shares, best share count yet); skip still >55% both, avg watch low. Evening applies SAME improvement (human-pain hook frame 0 + comment CTA + specific share-trigger), no second variable: EN one-agent developer pain, HI creator voiceover pain. Hypothesis check 16 Dec morning.
+
+## 2026-12-16 morning check + ONE improvement
+- Evening 15 Dec metrics checked 04:58 IST: EN Views 46, Viewers 37, Likes 2, Comments 1, Shares/Saves/Follows 0, Avg watch 3s, Skip 71.8%. HI Views 143, Viewers 123, Likes 2, Shares 3, Saves 1, Comments/Follows 0, Avg watch 5s, Skip 50.0%.
+- Read: EN dev-repo hook worst skip yet (71.8%, 3s avg) — niche dev pain does not stop cold scroll. HI creator-pain repo better (50% skip, shares) but still weak watch.
+- Today's ONE improvement (already in pre-produced morning reels, applied): non-repo human-pain payoff frame 0 both accounts (mouse hands-off / ghar-se-office) + proof numbers by ~8s + atlas built-in voice both + captions trimmed to 5 hashtags. Hypothesis: broad human pain + early proof cuts EN skip from 71.8% toward <55% and lifts avg watch above 5s; check 17 Dec morning. Evening stays GitHub-repo slot per rule.
