@@ -658,3 +658,11 @@ save/share/question CTA rules upar wale carousel sections jaise hi.
   → SVG library (zero quota) → CSS scenes/Pillow → art bank fallback
   crop → Antigravity optional sirf quota wapas aaye to, kabhi block
   nahi. Plain cover banned rehta hai.
+
+## ACCOUNT SAFETY GUARDRAILS (added 2026-12-16 after @kagazparai flagged: CAPTCHA + mobile + selfie appeal submitted, review pending; @aionpaper.daily checked healthy same evening)
+Schedule, styles, atlas voice, topics and posting volume UNCHANGED. Official Instagram connector publishing only — NEVER switch to browser/cloud-browser upload to "look less automated" (different device/IP/session can look more suspicious).
+- BEFORE publishing each account, health-check via instagram-cli (`accounts` + `profile` for that account). If the account is missing from the linked list, or profile/publish returns HTTP 403 / "Account Action Required" / any restriction or verification demand: HOLD that account's publish for the slot, do NOT blind-retry, do NOT use browser upload or any unofficial uploader, and report to Pavan immediately with the exact error. The other account continues normally if healthy.
+- On ANY publish 403/restriction error: stop retries for that account that slot, verify profile state once, hold + report. Never repeated attempts, never retry-loop. Uncertain publish outcome: check profile once before any decision (existing rule).
+- NO automated follow/unfollow, mass likes/comments, or cold DMs. DM replies ONLY to people who messaged first (follow-first rule stays), reasonable volume; stop immediately on any warning, action block or rate limit (429 = hard stop for that account that run).
+- Original content only: no reposting others' videos, no fake engagement, no bought followers, no misleading claims (existing fact-verification rules reinforced). Captions/hashtags stay natural: 3-5 hashtags, no repeated identical caption blocks across accounts or days.
+- Log the account-health result for BOTH accounts in every run's logs/report (healthy / held + exact error), even when everything is fine.
