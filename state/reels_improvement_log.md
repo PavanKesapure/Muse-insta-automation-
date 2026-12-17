@@ -57,3 +57,11 @@ jahan insights de. Jo metric na mile, invent mat karo.
 - Evening applies SAME improvement as morning: low end of evening lane (78 words, ~36.6s total), proof stars line 2 (~2.7s), named recipient (Mac friend still clicking manually). Topic walidboulanouar/freefall, script 91/100.
 - Hypothesis: shorter + early proof + named recipient lifts watch ratio/sends vs 41-42s reels; check 18-19 Dec.
 - HI paused — @kagazparai disabled, English-only mode (user decision 2026-12-16).
+
+## 2026-12-17 nightly research (EN-only, Thu, no carousel)
+- Morning Duplex (target 07:00, actual 07:10 IST): 21 views, 18 viewers, avg watch 3s/33s, skip 55.6%, likes/comments/shares/saves/follows 0.
+- Evening Freefall repo (target 20:00, actual ~20:08 IST): 95 views in ~1.9h, 82 viewers, avg watch 4s/36s, skip 64.7%, likes 1, comments 1, shares/saves/follows 0. 96.8% non-followers.
+- Read: evening repo distribution >> morning news today, but watch ratio 9-11% and shares 0 dono par; noise guard (viewers <100) — koi format/time final decision nahi. Publish-time trial: Thu 07:10 vs 20:08 observation only, rotation unchanged.
+- ONE improvement applied+tested: motion gate ka 1% tier dono reels par 100% saturated tha (paper grain/parallax) — pipeline.py qa-video mein strong-motion tier add kiya (>=5% pixels changed, WARN-only <40%). Test: evening 75.1% strong (morning measured 72.5%), QA JSON mein report hota hai, publish block nahi karta. Hypothesis: discriminating motion number se flat/weak reels pakde jayenge jo 1% gate miss karta tha; measure: agle 7 din har reel ka strong_motion_pct vs skip/avg-watch log karke correlation dekho, phir threshold tighten/relax decide karo.
+- GitHub finds (license verified): AgriciDaniel/claude-shorts MIT 871 stars, updated 2026-12-17 — Remotion animated captions + segment scoring; borrow caption/scoring ideas only, engine switch nahi. itsjwill/vanta MIT 193 stars, updated 2026-12-17 — full Remotion engine, reject/defer (locked papercut engine change ka risk, third-party model licenses alag). Dono adopt nahi kiye, sirf test-candidate list.
+- HI paused — @kagazparai disabled, English-only mode.

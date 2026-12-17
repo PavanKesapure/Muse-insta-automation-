@@ -12,6 +12,15 @@ QA v2 (2026-12-16, overnight wave 2B):
   detection, duration 24-50s, cover exists+1080x1920, duplicate sha256 vs
   topic log / sibling run files, caption hashtag WARN >5, fake-bait check.
   PASS/WARN exit 0 (WARN-only still publishable, reported); any FAIL exit 1.
+- qa-video motion gate (2026-12-16, overnight wave 7A, WARN-only initially):
+  thresholded frame-diff on the rendered file, sampled 10fps at 108x192 gray
+  (ffmpeg raw frames + PIL histogram; pure-Python fallback without PIL).
+  A sampled interval is a motion frame when >=1.0% of pixels change by >16/255
+  (thresholding keeps paper grain / idle parallax drift from passing alone;
+  the raw >4/255 motion % and median changed-pixel % are reported alongside).
+  WARN if motion frames <50% or longest flat segment >1.5s; never FAIL yet,
+  and a measurement error is WARN, not a publish blocker. Tighten only after
+  a week of measured numbers (wave-6 research T1).
 - Bait = fake promise only. A genuine comment question ("comment mein apna
   station batao", "APNA STATION COMMENT KARO") is allowed, and a keyword CTA
   ("comment REPO") is allowed when the promised link is actually delivered
@@ -350,6 +359,95 @@ def _ffmpeg(args, timeout=240):
                           capture_output=True, text=True, timeout=timeout)
 
 
+# --- Measured motion gate (wave 7A, WARN-only) -------------------------------
+MOTION_SAMPLE_FPS = 10
+MOTION_W, MOTION_H = 108, 192
+MOTION_PIXEL_DIFF = 16        # per-pixel |diff| must exceed this (of 255)
+MOTION_CHANGED_FRAC = 0.01    # >=1.0% of pixels changed => motion interval
+MOTION_RAW_DIFF = 4           # low threshold, reported only (grain/drift)
+MOTION_WARN_PCT = 50.0        # WARN below this motion-frame %
+# 2026-12-17 nightly: 1% gate saturated at 100% on both reels (grain/parallax),
+# so also report strong motion (>=5% pixels changed; today 72.5%/75.1%).
+# WARN-only below 40% until a week of data; never blocks publish.
+STRONG_CHANGED_FRAC = 0.05
+STRONG_WARN_PCT = 40.0
+FLAT_WARN_S = 1.5             # WARN above this longest-flat length
+
+
+def measure_motion(path):
+    """Thresholded frame-diff motion on the rendered file (sampled, light).
+
+    Returns dict: motion_pct, raw_motion_pct, median_changed_pct,
+    longest_flat_s, flat_start_s, flat_end_s, intervals, sample_fps.
+    Raises on decode failure / too few frames; caller treats that as WARN.
+    """
+    r = subprocess.run(
+        ["ffmpeg", "-v", "error", "-nostdin", "-i", str(path), "-vf",
+         f"fps={MOTION_SAMPLE_FPS},scale={MOTION_W}:{MOTION_H},format=gray",
+         "-an", "-f", "rawvideo", "-"],
+        capture_output=True, timeout=240)
+    if r.returncode != 0:
+        raise ValueError(f"ffmpeg exit {r.returncode}: "
+                         f"{r.stderr.decode(errors='replace')[-300:]}")
+    frame_size = MOTION_W * MOTION_H
+    n_frames = len(r.stdout) // frame_size
+    if n_frames < 2:
+        raise ValueError(f"only {n_frames} sampled frame(s) decoded")
+    try:
+        from PIL import Image, ImageChops
+    except ImportError:
+        Image = ImageChops = None
+    changed, raw_changed = [], []  # per-interval changed-pixel fractions
+    prev_img = prev_bytes = None
+    for i in range(n_frames):
+        chunk = r.stdout[i * frame_size:(i + 1) * frame_size]
+        if Image is not None:
+            img = Image.frombytes("L", (MOTION_W, MOTION_H), chunk)
+            if prev_img is not None:
+                hist = ImageChops.difference(img, prev_img).histogram()
+                changed.append(sum(hist[MOTION_PIXEL_DIFF + 1:]) / frame_size)
+                raw_changed.append(
+                    sum(hist[MOTION_RAW_DIFF + 1:]) / frame_size)
+            prev_img = img
+        else:  # pure-Python fallback; same thresholds, just slower
+            if prev_bytes is not None:
+                n_diff = n_raw = 0
+                for cur_px, prev_px in zip(chunk, prev_bytes):
+                    d = cur_px - prev_px
+                    if d > MOTION_PIXEL_DIFF or d < -MOTION_PIXEL_DIFF:
+                        n_diff += 1
+                    if d > MOTION_RAW_DIFF or d < -MOTION_RAW_DIFF:
+                        n_raw += 1
+                changed.append(n_diff / frame_size)
+                raw_changed.append(n_raw / frame_size)
+            prev_bytes = chunk
+    motion = [c >= MOTION_CHANGED_FRAC for c in changed]
+    best = cur = 0
+    best_end = -1  # index of last interval in the longest flat run
+    for i, is_motion in enumerate(motion):
+        cur = 0 if is_motion else cur + 1
+        if cur > best:
+            best, best_end = cur, i
+    ordered = sorted(changed)
+    mid = len(ordered) // 2
+    median = (ordered[mid] if len(ordered) % 2
+              else (ordered[mid - 1] + ordered[mid]) / 2)
+    return {
+        "motion_pct": 100.0 * sum(motion) / len(motion),
+        "raw_motion_pct": 100.0 * sum(
+            c >= 0.001 for c in raw_changed) / len(raw_changed),
+        "median_changed_pct": 100.0 * median,
+        "strong_motion_pct": 100.0 * sum(
+            c >= STRONG_CHANGED_FRAC for c in changed) / len(changed),
+        "longest_flat_s": best / MOTION_SAMPLE_FPS,
+        "flat_start_s": (best_end - best + 1) / MOTION_SAMPLE_FPS
+                        if best else None,
+        "flat_end_s": (best_end + 1) / MOTION_SAMPLE_FPS if best else None,
+        "intervals": len(motion),
+        "sample_fps": MOTION_SAMPLE_FPS,
+    }
+
+
 def cmd_qa(a):
     v = Path(a.video)
     checks = []  # (status PASS|WARN|FAIL, name, detail)
@@ -458,6 +556,38 @@ def cmd_qa(a):
             f"longest {max(freezes):.1f}s" if freezes else "none >=1.5s")
     except Exception as e:
         add("FAIL", "black_freeze_detection", f"ffmpeg failed: {e}")
+
+    # Measured motion gate (wave 7A): WARN-only, never blocks publish yet.
+    motion_info = None
+    try:
+        motion_info = measure_motion(v)
+        add("WARN" if motion_info["motion_pct"] < MOTION_WARN_PCT else "PASS",
+            "motion_frames",
+            f"{motion_info['motion_pct']:.1f}% motion frames "
+            f"(WARN <{MOTION_WARN_PCT:.0f}%, WARN-only; sampled "
+            f"{MOTION_SAMPLE_FPS}fps {MOTION_W}x{MOTION_H} gray, pixel "
+            f"diff>{MOTION_PIXEL_DIFF}, >={MOTION_CHANGED_FRAC * 100:.1f}% "
+            f"pixels changed; raw diff>{MOTION_RAW_DIFF} motion "
+            f"{motion_info['raw_motion_pct']:.1f}%, median changed "
+            f"{motion_info['median_changed_pct']:.2f}%, "
+            f"{motion_info['intervals']} intervals; strong motion "
+            f"(>={STRONG_CHANGED_FRAC * 100:.0f}% pixels) "
+            f"{motion_info['strong_motion_pct']:.1f}%)")
+        add("WARN" if motion_info["strong_motion_pct"] < STRONG_WARN_PCT
+            else "PASS", "strong_motion_frames",
+            f"{motion_info['strong_motion_pct']:.1f}% strong-motion frames "
+            f"(WARN <{STRONG_WARN_PCT:.0f}%, WARN-only; 1% gate saturates "
+            f"on paper grain/parallax, strong tier discriminates)")
+        flat_detail = f"{motion_info['longest_flat_s']:.1f}s longest flat " \
+                      f"(WARN >{FLAT_WARN_S:.1f}s, WARN-only"
+        if motion_info["flat_start_s"] is not None:
+            flat_detail += (f"; approx {motion_info['flat_start_s']:.1f}-"
+                            f"{motion_info['flat_end_s']:.1f}s")
+        add("WARN" if motion_info["longest_flat_s"] > FLAT_WARN_S else "PASS",
+            "longest_flat_segment", flat_detail + ")")
+    except Exception as e:
+        add("WARN", "motion_frames",
+            f"motion measurement failed (WARN-only, not blocking): {e}")
 
     # Silence + loudness in one audio pass.
     if aus:
@@ -586,7 +716,7 @@ def cmd_qa(a):
     warns = [c for c in checks if c[0] == "WARN"]
     if a.json:
         print(json.dumps({"video": str(v), "duration_s": dur,
-                          "sha256": video_hash,
+                          "sha256": video_hash, "motion": motion_info,
                           "checks": [{"status": s, "name": n, "detail": d}
                                      for s, n, d in checks],
                           "result": "FAIL" if fails else
