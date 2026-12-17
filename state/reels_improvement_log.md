@@ -51,3 +51,9 @@ jahan insights de. Jo metric na mile, invent mat karo.
 - Read: skip improved below ~50% (broad pain + proof) but shares still 0 and watch ratio low on 41-42s reels.
 - Today's ONE improvement: enforce 24-32s morning lane (~33s with hold) + proof line 2 (#1 debut) + named send recipient (friend who talks over everyone), Gemini Live Duplex contrarian hook. Hypothesis: shorter + early proof lifts watch ratio and sends vs 41s reels; check 18 Dec.
 - HI paused — @kagazparai disabled, English-only mode (user decision 2026-12-16).
+
+## 2026-12-17 evening check (same ONE improvement, no stacking, EN-only)
+- Insights checked 16:56 IST: archify evening 53 views (was 22), Duplex morning 21 views so far, shares 0 on both. Noise guard applies (median viewers <100), no format decision.
+- Evening applies SAME improvement as morning: low end of evening lane (78 words, ~36.6s total), proof stars line 2 (~2.7s), named recipient (Mac friend still clicking manually). Topic walidboulanouar/freefall, script 91/100.
+- Hypothesis: shorter + early proof + named recipient lifts watch ratio/sends vs 41-42s reels; check 18-19 Dec.
+- HI paused — @kagazparai disabled, English-only mode (user decision 2026-12-16).
