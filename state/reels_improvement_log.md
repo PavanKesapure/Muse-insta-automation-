@@ -45,3 +45,9 @@ jahan insights de. Jo metric na mile, invent mat karo.
 - Previous evening (15 Dec) metrics checked ~17:10 IST: EN Views 71, Viewers 58, Likes 2, Comments 1, Shares/Saves/Follows 0, Average watch time 3s, Reels skip rate 72.1%. HI Views 152, Viewers 130, Likes 2, Shares 3, Saves 1, Follows 0, Average watch time 5s, Reels skip rate 52.3%.
 - Read: EN niche dev-repo hook still worst skip; HI creator-pain repo holds better with shares. metrics.py due: 15 Dec evening 24h checkpoints due 18:20 IST today; older overdue rows remain (noise guard: median viewers <100, no format decision).
 - Evening applies SAME one improvement as this morning, repo version: human-pain/number payoff frame0 (EN agent draws system / HI 89 free APIs bina card) + proof card/star counter by 8s + atlas voice + 5 hashtags. No second variable. Hypothesis: broad pain + early proof cuts EN skip from 72.1% toward <55% and lifts shares; check 17 Dec morning.
+
+## 2026-12-17 morning check + ONE improvement (EN-only)
+- EN 16 Dec morning Skydive: Views 126, Viewers 107, Avg watch 7s, skip 49.1%, Likes 1, Shares 0, Saves 1, Follows 0. Evening archify: Views 22, Viewers 16, Avg watch 6s, skip 50.0%, Likes 1, Shares/Saves/Follows 0.
+- Read: skip improved below ~50% (broad pain + proof) but shares still 0 and watch ratio low on 41-42s reels.
+- Today's ONE improvement: enforce 24-32s morning lane (~33s with hold) + proof line 2 (#1 debut) + named send recipient (friend who talks over everyone), Gemini Live Duplex contrarian hook. Hypothesis: shorter + early proof lifts watch ratio and sends vs 41s reels; check 18 Dec.
+- HI paused — @kagazparai disabled, English-only mode (user decision 2026-12-16).
