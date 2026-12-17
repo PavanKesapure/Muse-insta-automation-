@@ -676,3 +676,64 @@ This section OVERRIDES every "both accounts / dono account / Hinglish" instructi
 - Topic dedupe/design/pillar rules now apply vs EN account's own last 7/30 days and same-day EN slots; evening GitHub trending EN only.
 - Run report includes one line: "HI paused — @kagazparai disabled, English-only mode (user decision 2026-12-16)."
 - Do NOT auto-resume Hinglish. This section is removed only on Pavan's explicit instruction (e.g. new Hinglish account approved).
+
+## Schedule update 2026-12-16 (Pavan, 22:08 IST — supersedes fixed publish times + daily carousel above)
+Cron changes already done and verified live. English-only mode stays
+active: ONLY @aionpaper.daily (papercut-explainer, atlas voice);
+@kagazparai permanently disabled, no Hinglish production/publish, no
+new Hinglish account until Pavan explicitly decides. Account safety
+guardrails (health-check before publish, hold + report on
+403/restriction, no blind retry, no browser/unofficial upload, no
+automated follow/like/comment/cold DM) apply in all jobs.
+
+### Rotating publish times (security + viral-time trial; all IST)
+Production start times are fixed; PUBLISH target rotates by weekday.
+Fixed 07:00 / 13:00 / 19:00 publish lines above are superseded.
+
+Morning reel — `ai-tech-reels-morning`, production daily 05:00:
+| Mon | Tue | Wed | Thu | Fri | Sat | Sun |
+|---|---|---|---|---|---|---|
+| 07:00 | 06:30 | 07:30 | 07:00 | 08:00 | 09:00 | 10:00 |
+
+Carousel — `ai-tech-carousel-daily`, NOW 3x/week only (Mon/Wed/Fri),
+production 12:00 on those days (next run Fri 2026-12-18):
+| Mon | Wed | Fri |
+|---|---|---|
+| 13:00 | 12:30 | 13:30 |
+No carousel Tue/Thu/Sat/Sun.
+
+Evening GitHub-trending reel — `ai-tech-reels-evening`, production
+daily 17:00:
+| Mon | Tue | Wed | Thu | Fri | Sat | Sun |
+|---|---|---|---|---|---|---|
+| 19:00 | 19:30 | 18:30 | 20:00 | 19:00 | 18:00 | 19:30 |
+
+### Nightly improvement research — NEW `ai-tech-nightly-improvement-research`
+Daily 22:00 IST (next Thu 2026-12-17 22:00). Har raat: existing
+videos/engine/views ka research, better videos + views badhane ke
+tareeke, GitHub par improvement hunt; zyada se zyada EK tested
+low-risk improvement per night; har raat report. Publish slot ko
+kabhi disturb nahi — research/improvement only, koi extra publish
+nahi, locked style/voice/schedule bina approval change nahi.
+
+### Publish logging for the time trial
+Har publish par log karo: slot, weekday, target publish time (upar
+wali rotation table se), actual publish time (IST), aur live link —
+taaki baad mein weekday/time vs views/sends compare karke best time
+lock ho sake. Metrics register mein actual published-at hi jayega.
+
+### Bio note — manual update pending Pavan
+Bio abhi bhi fixed "7 AM & 7 PM" bolta hai, jo rotating times ke
+baad galat hai. Pavan ko Instagram app mein manually bio badalna
+hai: fixed times hata kar "New reels daily" (bina fixed time ke).
+Tool se bio change NAHI karna hai.
+
+### Fri 2026-12-18 carousel — held carousel decision (Pavan, 2026-12-17)
+Pavan ne confirm kiya ("As per your"): Fri 18 Dec carousel slot
+(12:00 production check, 13:30 IST publish target) mein 16 Dec ka
+held English carousel "Token? RAG? Agent?" (visual-dictionary,
+9 slides, static cover) use hoga, naya nahi banega. Caption:
+prepared caption with "New AI reels daily" (fixed times removed).
+Publish se pehle QA re-check + @aionpaper.daily health-check;
+restriction/403 par HOLD, no blind retry, no browser upload.
+Ye one-time hai — uske baad Mon/Wed/Fri normal new production.

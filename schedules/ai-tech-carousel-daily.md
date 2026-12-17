@@ -1,13 +1,14 @@
 ---
 id: ai-tech-carousel-daily
-title: AI tech carousel — daily dono account (12 PM banao, 1 PM publish)
+title: AI tech carousel — Mon/Wed/Fri English only (12 PM banao, rotating publish)
 enabled: true
 owner: goal:ai-tech-instagram-reels-channel
 mode: task
 schedule:
-  kind: daily
+  kind: weekly
   timezone: Asia/Kolkata
   time: 12:00:00
+  dow: [Mon, Wed, Fri]
 metadata:
   tags: [cron:exact-time]
   originating_chat_context_json: '{"chat_id":"<your-main-chat-id>","origin_provider":"main","chat_kind":"direct","event_kind":"message","require_mention":false,"device_id":"<device-id>"}'
@@ -101,3 +102,11 @@ This section OVERRIDES every "both accounts / dono account / Hinglish" instructi
 - Topic dedupe/design/pillar rules now apply vs EN account's own last 7/30 days and same-day EN slots; evening GitHub trending EN only.
 - Run report includes one line: "HI paused — @kagazparai disabled, English-only mode (user decision 2026-12-16)."
 - Do NOT auto-resume Hinglish. This section is removed only on Pavan's explicit instruction (e.g. new Hinglish account approved).
+
+## SCHEDULE UPDATE 2026-12-16 (22:08 IST — overrides fixed publish times + daily carousel above; EN-only + safety guardrails unchanged)
+- English-only: ONLY @aionpaper.daily; @kagazparai permanently disabled, no Hinglish, no new account until Pavan explicitly decides.
+- Account safety guardrails above apply in full (health-check, hold+report on 403/restriction, no blind retry, no browser/unofficial upload, no automated follow/like/comment/cold DM).
+- Publish logging (time trial): har publish par slot + weekday + target publish time + actual publish time (IST) + live link log karo; metrics register mein actual published-at.
+- Bio abhi fixed "7 AM & 7 PM" bolta hai — manual update to "New reels daily" (no fixed times) pending Pavan in Instagram app; tool se bio change nahi.
+- Carousel NOW 3x/week ONLY: production Mon/Wed/Fri 12:00 IST (next Fri 2026-12-18), no carousel Tue/Thu/Sat/Sun. Publish target: Mon 13:00, Wed 12:30, Fri 13:30. Daily/13:00 lines above are superseded.
+- ONE-TIME Fri 2026-12-18: held English carousel "Token? RAG? Agent?" (9 slides, static cover, 2026-12-16-carousel/en/) use karo, naya mat banao (Pavan decision 2026-12-17). Prepared caption ("New AI reels daily", fixed times removed). QA re-check + health-check pehle; publish Fri 13:30 IST direct via connector; restriction/403 par HOLD, no blind retry/browser upload. QA fail + fix na ho to hi naya banao, reason report mein. Section expires after 2026-12-18 run.
