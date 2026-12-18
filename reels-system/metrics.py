@@ -19,7 +19,8 @@ Schema (one JSON object per line):
   age_hours, off_window,
   hook_type, hook_text, cta_type (question|keyword|save_share|none|unknown),
   cta_keyword, script_score, voice_backend, cover_type, format, palette,
-  slides, duration_s,
+  slides, duration_s, strong_motion_pct (QA >=5%-pixels tier, 2026-12-18;
+  joins pipeline qa motion so strong-motion vs skip/watch is measurable),
   metrics{views,viewers,likes,comments,shares,saves,reposts,follows,
           profile_visits,avg_watch_s,skip_3s_pct},
   derived{reach, sends_per_reach, saves_per_reach, likes_per_reach,
@@ -67,7 +68,7 @@ META_FIELDS = ["kind", "date", "slot", "account", "lang", "topic", "pillar",
                "repo", "published_at", "published_at_source", "hook_type",
                "hook_text", "cta_type", "cta_keyword", "script_score",
                "voice_backend", "cover_type", "format", "palette", "slides",
-               "duration_s", "notes"]
+               "duration_s", "strong_motion_pct", "notes"]
 MIN_POSTS = 4
 MIN_MEDIAN_VIEWERS = 100
 
@@ -261,6 +262,16 @@ def scan_runs(runs_dir):
                         info["cta_type"], info["cta_keyword"] = "keyword", s["cta_keyword"]
                     elif s.get("cta_question"):
                         info["cta_type"] = "question"
+                except (json.JSONDecodeError, OSError):
+                    pass
+            qa = run / f"qa_{lang}.json"
+            if qa.exists():
+                try:
+                    q = json.loads(qa.read_text(encoding="utf-8"))
+                    info["strong_motion_pct"] = (
+                        q.get("motion") or {}).get("strong_motion_pct")
+                    if info.get("duration_s") is None:
+                        info["duration_s"] = q.get("duration_s")
                 except (json.JSONDecodeError, OSError):
                     pass
             cap = run / f"caption_{lang}.txt"
@@ -698,7 +709,8 @@ def main(argv=None):
         p.add_argument("--source")
         for f in META_FIELDS:
             p.add_argument("--" + f.replace("_", "-"),
-                           type=float if f in ("script_score", "duration_s")
+                           type=float if f in ("script_score", "duration_s",
+                                               "strong_motion_pct")
                            else int if f == "slides" else str)
         for f in METRIC_FIELDS:
             p.add_argument("--" + f.replace("_", "-"), type=float)
