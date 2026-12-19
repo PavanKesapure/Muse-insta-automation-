@@ -20,7 +20,22 @@ account, voice = built-in TTS `avocado_v2:atlas` dono accounts par
 
 | # | Criterion | Max | Full marks kab | Hard cap |
 |---|---|---|---|---|
-| 1 | **Hook (0-2s)** | 20 | Payoff object frame 0 par; headline ≤6 words, mute par 1s mein padh jaye; specific number/scene; 3 hook variants likhe + chosen hook family log ki | Generic claim ("ye tool amazing hai") = ≤10 |
+| 1 | **Hook (0-2s)** | 20 | Payoff object frame 0 par; headline ≤6 words, mute par 1s mein padh jaye; specific number/scene; 3 hook variants likhe + chosen hook family log ki; **cold-audience test pass** (neeche) | Generic claim ("ye tool amazing hai") = ≤10; **cold-audience test fail = ≤10 (hard cap, REVISE)** |
+
+### Cold-audience test (2026-12-19 nightly, data se)
+Wajah: 93-94 score wale plain-words hooks par bhi skip 63.8-87.1% aaya —
+rubric clarity check karta tha, ye nahi ki cold non-follower ko pehli
+line se lage "ye mere liye hai". Line 1 (spoken + headline, dono ek hi
+promise) tab pass jab inmein se kam se kam EK ho:
+(a) **universal pain** jo bina niche ke samjhe (PC slow, paisa, time,
+phone, job ki roz ki dikkat); ya
+(b) **bada specific number/curiosity** jo non-niche viewer ko bhi roke
+("8 hours audio, one request" type — apni ekmatra 6-share reel yahi thi).
+Niche topic (students/devs/designers) ho to line 1 pehle universal
+stakes bole, niche noun/proof line 2 se aaye. Sirf niche noun + "free"
+line 1 mein = fail. `script_score.md` mein `hook_audience_scope:
+universal|number-curiosity|niche` lazmi log karo taaki skip-rate scope
+ke hisaab se measure ho sake (review 2026-12-26, ~14 reels).
 | 2 | **Send design + pain** | 15 | Named recipient likhne se PEHLE ek line mein fix ("dost jiska kal exam hai"); spoken send line usi recipient ko naam se bole; topic recipient test pass kare; specific pain/fayda (student/job/paisa/exam) | Named recipient nahi = ≤6 |
 | 3 | **Proof by 8s** | 15 | Pehla verified number/demo beat ≤8s par START ho; honesty catch/limit beat hai; har claim fact map mein primary source ke saath | Proof 12s ke baad = ≤7 |
 | 4 | **Structure / open loop** | 10 | Loop hook mein khule, payoff par band ho; pattern interrupt ~3s; ek idea per beat; proof se pehle ka har beat stakes badhaye warna cut | — |
