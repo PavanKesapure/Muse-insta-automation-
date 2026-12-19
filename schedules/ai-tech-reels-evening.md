@@ -1,6 +1,6 @@
 ---
 id: ai-tech-reels-evening
-title: AI tech reels — shaam dono account (5 PM research, 7 PM publish)
+title: AI tech GitHub reel — shaam English only (5 PM banao, rotating publish time)
 enabled: true
 owner: goal:ai-tech-instagram-reels-channel
 mode: task
@@ -108,3 +108,13 @@ This section OVERRIDES every "both accounts / dono account / Hinglish" instructi
 - Topic dedupe/design/pillar rules now apply vs EN account's own last 7/30 days and same-day EN slots; evening GitHub trending EN only.
 - Run report includes one line: "HI paused — @kagazparai disabled, English-only mode (user decision 2026-12-16)."
 - Do NOT auto-resume Hinglish. This section is removed only on Pavan's explicit instruction (e.g. new Hinglish account approved).
+
+## SCHEDULE UPDATE 2026-12-16 (22:08 IST — overrides fixed publish times + daily carousel above; EN-only + safety guardrails unchanged)
+- English-only: ONLY @aionpaper.daily; @kagazparai permanently disabled, no Hinglish, no new account until Pavan explicitly decides.
+- Account safety guardrails above apply in full (health-check, hold+report on 403/restriction, no blind retry, no browser/unofficial upload, no automated follow/like/comment/cold DM).
+- Publish logging (time trial): har publish par slot + weekday + target publish time + actual publish time (IST) + live link log karo; metrics register mein actual published-at.
+- Bio abhi fixed "7 AM & 7 PM" bolta hai — manual update to "New reels daily" (no fixed times) pending Pavan in Instagram app; tool se bio change nahi.
+- Production daily 17:00 IST (GitHub-trending reel). Publish target ROTATES by weekday: Mon 19:00, Tue 19:30, Wed 18:30, Thu 20:00, Fri 19:00, Sat 18:00, Sun 19:30. Fixed 19:00 publish lines above are superseded.
+
+## HYBRID PROOF-DEMO TEST (Pavan Option A 2026-12-20, dated test not permanent)
+- Test reel 2 Sun 2026-12-20 evening repo result-first (publish 19:30 IST), then expires. Papercut wrapper stays; frame0 repo result/before-after, proof-card verified stars/licence/result + honesty catch, hook ≤11 words universal pain/big number, repo name line2, named send-recipient, 35-55s earned only, cold-audience cap, QA v2, health-check. Target skip<55% + sends>0. Permanent switch only after verdict + Pavan decision.

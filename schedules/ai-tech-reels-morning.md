@@ -1,6 +1,6 @@
 ---
 id: ai-tech-reels-morning
-title: AI tech reels — subah dono account (5 AM research, 7 AM publish)
+title: AI tech reel — subah English only (5 AM banao, rotating publish time)
 enabled: true
 owner: goal:ai-tech-instagram-reels-channel
 mode: task
@@ -107,3 +107,13 @@ This section OVERRIDES every "both accounts / dono account / Hinglish" instructi
 - Topic dedupe/design/pillar rules now apply vs EN account's own last 7/30 days and same-day EN slots; evening GitHub trending EN only.
 - Run report includes one line: "HI paused — @kagazparai disabled, English-only mode (user decision 2026-12-16)."
 - Do NOT auto-resume Hinglish. This section is removed only on Pavan's explicit instruction (e.g. new Hinglish account approved).
+
+## SCHEDULE UPDATE 2026-12-16 (22:08 IST — overrides fixed publish times + daily carousel above; EN-only + safety guardrails unchanged)
+- English-only: ONLY @aionpaper.daily; @kagazparai permanently disabled, no Hinglish, no new account until Pavan explicitly decides.
+- Account safety guardrails above apply in full (health-check, hold+report on 403/restriction, no blind retry, no browser/unofficial upload, no automated follow/like/comment/cold DM).
+- Publish logging (time trial): har publish par slot + weekday + target publish time + actual publish time (IST) + live link log karo; metrics register mein actual published-at.
+- Bio abhi fixed "7 AM & 7 PM" bolta hai — manual update to "New reels daily" (no fixed times) pending Pavan in Instagram app; tool se bio change nahi.
+- Production daily 05:00 IST. Publish target ROTATES by weekday: Mon 07:00, Tue 06:30, Wed 07:30, Thu 07:00, Fri 08:00, Sat 09:00, Sun 10:00. Fixed 07:00 publish lines above are superseded.
+
+## HYBRID PROOF-DEMO TEST (Pavan Option A 2026-12-20, dated test not permanent)
+- Test reel 1 Sun 2026-12-20 morning (publish 10:00 IST) + test reel 3 Mon 2026-12-21 morning (publish 07:00 IST), then expires. Papercut wrapper stays; frame0 result/before-after, exact prompt/tool proof-demo honest proof-card (no fake demo), hook ≤11 words universal pain/big number, niche noun line2, named send-recipient, 35-55s earned only, cold-audience cap scoring, QA v2, health-check. Target skip<55% + sends>0 vs baseline 71 views/57.4% skip. Permanent switch only after verdict + Pavan decision.
