@@ -86,3 +86,14 @@ jahan insights de. Jo metric na mile, invent mat karo.
 - GitHub finds: hozanBaydu/animated-explainer-shorts MIT, 2 stars, updated 2026-12-10 — hooks/pacing/synced captions skill + Remotion template; borrow hook/pacing checklist ideas only, tiny repo, no engine switch. AgriciDaniel/claude-shorts MIT now 888 stars (was 871), updated today — still caption/scoring borrow candidate only. Retention-analysis repos found were 0-1 stars, stale — rejected.
 - Proposal for Pavan (not applied): bio still says "7 AM & 7 PM IST / 40 seconds" while times rotate and reels are 30-36s — manual app fix pending per his earlier list; also consider hook rule tightening (plain-words payoff, no jargon noun in line 1) as tomorrow's single variable if he approves stacking over motion measurement.
 - HI paused — @kagazparai disabled, English-only mode.
+
+## 2026-12-19 morning check + ONE improvement (EN-only, Sat)
+- Insights 04:58 IST: Claude morning 79 views, 0 likes/comments/shares; dsh-Go evening 17 views, 13 viewers, avg watch 2s, skip 76.9%, interactions 0. metrics.py due: many overdue checkpoints; noise guard median viewers <100, no format decision.
+- Today's ONE improvement: plain-words student-pain hook, zero jargon in line 1 ("Your textbook can quiz you now, free"), proof line 2 (hundreds free) + line 3 (S Chand/OpenStax India), named recipient a student before exams. Locked topic Gemini Notebook free textbooks (user choice 2026-12-18), script 94/100, 62 words. Hypothesis: plain payoff + exam recipient cuts skip vs jargon repo hook (76.9%) and lifts sends; check 20-21 Dec. Strong-motion measurement continues, no second format variable.
+- HI paused — @kagazparai disabled, English-only mode (user decision 2026-12-16).
+
+## 2026-12-19 evening check (same ONE improvement, no stacking, EN-only)
+- Insights 17:00 IST: Gemini Notebook morning 37 views, 28 viewers, avg watch 3s, skip 80%, likes 1, saves 1, shares/comments/follows 0. dsh-Go evening prior check 17 views/76.9% skip. metrics.py due: many overdue; noise guard median viewers <100, no format decision. Account health: @aionpaper.daily linked, profile OK, post_count 17, followers 2.
+- Evening applies SAME improvement as morning: plain-words pain hook zero jargon line1 ("Your PC got slow. This free tool rewinds time."), proof line2 (30 days vs 60 seconds), named recipient (someone whose PC slows for no reason). Topic Ray-lea/Argus (shortlist recommended, no pick received), script 93/100, 73 words.
+- Hypothesis: plain payoff + universal PC pain + named recipient cuts skip vs jargon/student hooks and lifts sends; check 20-21 Dec. Strong-motion measurement continues.
+- HI paused — @kagazparai disabled, English-only mode (user decision 2026-12-16).
