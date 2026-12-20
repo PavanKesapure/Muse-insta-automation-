@@ -663,7 +663,7 @@ save/share/question CTA rules upar wale carousel sections jaise hi.
 Schedule, styles, atlas voice, topics and posting volume UNCHANGED. Official Instagram connector publishing only — NEVER switch to browser/cloud-browser upload to "look less automated" (different device/IP/session can look more suspicious).
 - BEFORE publishing each account, health-check via instagram-cli (`accounts` + `profile` for that account). If the account is missing from the linked list, or profile/publish returns HTTP 403 / "Account Action Required" / any restriction or verification demand: HOLD that account's publish for the slot, do NOT blind-retry, do NOT use browser upload or any unofficial uploader, and report to Pavan immediately with the exact error. The other account continues normally if healthy.
 - On ANY publish 403/restriction error: stop retries for that account that slot, verify profile state once, hold + report. Never repeated attempts, never retry-loop. Uncertain publish outcome: check profile once before any decision (existing rule).
-- NO automated follow/unfollow, mass likes/comments, or cold DMs. DM replies ONLY to people who messaged first (follow-first rule stays), reasonable volume; stop immediately on any warning, action block or rate limit (429 = hard stop for that account that run).
+- NO automated follow/unfollow, mass likes/comments, or cold DMs. DM replies ONLY to people who messaged first (follow-first rule above stays), reasonable volume; stop immediately on any warning, action block or rate limit (429 = hard stop for that account that run).
 - Original content only: no reposting others' videos, no fake engagement, no bought followers, no misleading claims (existing fact-verification rules reinforced). Captions/hashtags stay natural: 3-5 hashtags, no repeated identical caption blocks across accounts or days.
 - Log the account-health result for BOTH accounts in every run's logs/report (healthy / held + exact error), even when everything is fine.
 
@@ -737,3 +737,24 @@ prepared caption with "New AI reels daily" (fixed times removed).
 Publish se pehle QA re-check + @aionpaper.daily health-check;
 restriction/403 par HOLD, no blind retry, no browser upload.
 Ye one-time hai — uske baad Mon/Wed/Fri normal new production.
+
+## HINGLISH DECODE-STYLE @aionpaper.daily (Pavan decision 2026-12-21 00:28 IST — supersedes English-only + papercut locks above)
+Pavan ne decide kiya: **Hinglish videos @aionpaper.daily par hi chalengi**,
+@letsdecode.shivam grammar par (11/11 reels frame-by-frame study
+2026-12-20), hamara character **Aarav + Piku** locked, voice **ElevenLabs
+Viraj Energetic, Eleven v4 emotion tags** locked (stability 0.40,
+similarity 0.75, Hindi; "Perfect voice"). English-only mode is account ke
+liye khatam; papercut/hybrid type band (2026-12-20 order). @kagazparai
+permanently disabled — touch/login/retry nahi, naya account nahi.
+Skill: `~/workspace/custom-skills/decode-style-reel/SKILL.md`; engine
+`~/workspace/tools/decode-reel-studio/`; launch plan
+`~/workspace/your_files/letsdecode_shivam_study/LAUNCH_PLAN.md`
+(1 reel/day proposal, 60–75s, 12–16 beats, topic-riding + real lead
+magnet, credits 8,996 ≈ 8 videos @~1,000/video).
+**Production STILL PAUSED:** morning/evening crons disabled; resume sirf
+Pavan ke proof/first-publish approval + explicit resume order par.
+Safety unchanged: health-check, self-recheck, rotating publish times,
+403 par hold+profile verify, no blind retry/browser upload, no fake
+bait, lead magnet sirf real file, DM follow-first Hinglish mein.
+Carousel decision pending — cron Mon/Wed/Fri 12:00 abhi enabled hai
+(aaj Mon 2026-12-21 run chalega jab tak Pavan na bole).

@@ -1,6 +1,6 @@
 ---
 id: ai-tech-reels-morning
-title: PAUSED — AI tech reel — subah English only (5 AM banao, rotating publish time)
+title: PAUSED — AI tech reel — subah Hinglish decode-style PAUSED (5 AM banao, rotating publish time)
 enabled: false
 owner: goal:ai-tech-instagram-reels-channel
 mode: task
@@ -16,6 +16,15 @@ metadata:
   originating_chat_context_json: '{"chat_id":"<your-main-chat-id>","origin_provider":"main","chat_kind":"direct","event_kind":"message","require_mention":false,"device_id":"<device-id>"}'
   presentation_locale: en-US
 ---
+## DECISION UPDATE (Pavan, 2026-12-21 00:28 IST) — PAUSE ABHI BHI LAGU
+Hinglish decode-style videos @aionpaper.daily par hi chalengi (Aarav+Piku,
+ElevenLabs Viraj emotion voice locked; English-only lock superseded).
+**Ye slot abhi bhi PAUSED/disabled hai** — resume sirf Pavan ke
+proof/first-publish approval + explicit resume order par. Skill:
+skills/decode-style-reel/SKILL.md, plan channel/LAUNCH_PLAN.md.
+Safety: health-check, self-recheck, rotating publish time, 403 hold+verify,
+no fake bait, DM follow-first Hinglish. @kagazparai disabled, naya account nahi.
+
 # PAUSED — DO NOT PRODUCE OR PUBLISH (Pavan, Sun 2026-12-20 22:00 IST)
 
 STOP: Instagram reel production and publishing for @aionpaper.daily in this morning slot are PAUSED immediately. Pavan said stop making the current type of videos; the new reference is @letsdecode.shivam. Do NOT produce, render, schedule, or publish any reel in the old papercut / hybrid proof-demo type. Hybrid Test3 (Mon 2026-12-21 05:00 production / 07:00 publish) must NOT happen in the old type. Do NOT publish the held Test2 cinetic reel (~/workspace/goals/ai-tech-instagram-reels-channel/files/2026-12-20-evening/video_en_papercut.mp4).

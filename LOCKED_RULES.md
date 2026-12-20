@@ -153,3 +153,11 @@ Pavan 2026-12-20 09:17 IST: "Ye aupar se add mat karo video mai assetss hai ause
 - Floating UI cards / big white panels pasted OVER the video (overlay) covering the mascot or scene are BANNED. Do not add assets "aupar se" (on top) — build them into the scene assets themselves.
 - Everything else in the TOPIC ASSETS RULE stays: readable rows/totals/proof data, EXAMPLE label on illustrations, grey placeholder lines banned, frame-0 readable.
 - Self-recheck adds: contact sheet must show topic assets IN-SCENE (integrated, paper-cutout style), not as overlay cards, and the mascot must not be covered by the asset in any scene; fail = fix/hold, never publish.
+
+## HINGLISH DECODE-STYLE @aionpaper.daily (Pavan, 2026-12-21 00:28 IST)
+Hinglish videos @aionpaper.daily par hi chalengi, decode-style
+(@letsdecode.shivam grammar study), character Aarav+Piku locked, voice
+ElevenLabs Viraj Energetic v4 emotion tags locked. English-only lock
+superseded for this account. @kagazparai disabled, no new account.
+Production PAUSED until Pavan approves proof/first publish + explicit
+resume. Safety locks unchanged. Plan: channel/LAUNCH_PLAN.md.
