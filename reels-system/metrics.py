@@ -544,8 +544,13 @@ def dashboard(rows, end_date):
     start = end_date - timedelta(days=6)
     prev_start, prev_end = start - timedelta(days=7), start - timedelta(days=1)
 
+    def row_date(r):
+        # Legacy rows may lack "date"; fall back to published_at's IST date part.
+        return r.get("date") or (r.get("published_at") or "")[:10] or None
+
     def in_window(r, a, b):
-        return r.get("date") and a.isoformat() <= r["date"] <= b.isoformat()
+        d = row_date(r)
+        return d and a.isoformat() <= d <= b.isoformat()
 
     latest = latest_per_post(rows)
     week = [r for r in latest if in_window(r, start, end_date)]
@@ -614,11 +619,11 @@ def dashboard(rows, end_date):
             "| Date | Account | Kind | Topic | Score | Hook | CTA | CP | Age h | "
             "Viewers | Watch | Skip | Sends/r | Saves/r | Follows |",
             "|---|---|---|---|---:|---|---|---|---:|---:|---:|---:|---:|---:|---:|"]
-    for r in sorted(week, key=lambda x: (x["date"], x["account"], x["kind"])):
+    for r in sorted(week, key=lambda x: (row_date(x) or '', x.get('account') or '', x.get('kind') or '')):
         m, d = r["metrics"], r["derived"]
         topic = (r.get("topic") or "").replace("|", "/")[:48]
         out.append(
-            f"| {r['date']} | @{r['account']} | {r['kind']} | [{topic}]({r['url']}) | "
+            f"| {row_date(r)} | @{r.get('account')} | {r.get('kind')} | [{topic}]({r['url']}) | "
             f"{num(r.get('script_score'))} | {r.get('hook_type') or r.get('hook_text') or '—'} | "
             f"{r.get('cta_type') or '—'} | {r['checkpoint']} | {num(r.get('age_hours'), 1)} | "
             f"{num(m.get('viewers'))} | {pct(d.get('watch_ratio'), 1)} | "
@@ -630,7 +635,8 @@ def dashboard(rows, end_date):
     out += ["## Checkpoint coverage / data quality", "",
             f"- Rows total {len(rows)}; posts {len({r['url'] for r in rows})}; "
             f"pending (published, no metrics yet) {len(pending)}"
-            + (": " + ", ".join(f"{r['date']} @{r['account']} {r['kind']}"
+            + (": " + ", ".join(f"{row_date(r) or '?'} @{r.get('account') or '?'} "
+                                f"{r.get('kind') or '?'}"
                                 for r in pending) if pending else "") + ".",
             f"- Legacy-bucketed rows {len(legacy)}: migrated v1 checks taken at "
             "varying ages, bucketed to nearest checkpoint with real age_hours "
