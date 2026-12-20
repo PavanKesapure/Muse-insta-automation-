@@ -126,3 +126,10 @@ Pavan 2026-12-20: "Jis topic ka videos hai aus topic ke assets bhi add karo vide
 - Grey placeholder lines / generic blank document cards / lorem-style bars BANNED as proof or topic asset.
 - Frame 0 before/after readable at frame 0 — no fade-in hiding proof.
 - Self-recheck adds: contact sheet scene-by-scene, topic asset present + readable in EVERY scene; fail = fix/hold, never publish.
+
+## TOPIC ASSETS INTEGRATION AMENDMENT (Pavan 2026-12-20 09:17 IST)
+Pavan 2026-12-20 09:17 IST: "Ye aupar se add mat karo video mai assetss hai ause mai add karo" — after the Test 1 hybrid reel fix pasted big white UI cards ON TOP of the papercut video. This amends/strengthens the TOPIC ASSETS RULE above; applies to hybrid test reels and ALL future reels until Pavan changes it.
+- Topic assets must be INTEGRATED INTO the video's existing scene assets/composition — paper-cutout style elements inside the papercut scene (e.g. a pinned/taped paper sheet on the scene wall/desk, mascot visible and interacting with it, shadows/tape/pins, same illustration style as the scene).
+- Floating UI cards / big white panels pasted OVER the video (overlay) covering the mascot or scene are BANNED. Do not add assets "aupar se" (on top) — build them into the scene assets themselves.
+- Everything else in the TOPIC ASSETS RULE stays: readable rows/totals/proof data, EXAMPLE label on illustrations, grey placeholder lines banned, frame-0 readable.
+- Self-recheck adds: contact sheet must show topic assets IN-SCENE (integrated, paper-cutout style), not as overlay cards, and the mascot must not be covered by the asset in any scene; fail = fix/hold, never publish.
