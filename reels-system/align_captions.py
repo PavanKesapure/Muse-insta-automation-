@@ -19,10 +19,33 @@ Script input, one of:
                        (voice) + say + hook/interrupt/proof flags
 
 Output captions.json: words[] (display token, start/end s, source
-aligned|interpolated, highlight flag), pages[] (2-4 word caption pages),
-markers {hook_end_s, interrupt_start_s, proof_start_s, method},
-coverage stats, timing_source: aligned (or estimated if coverage is so
-low the timings are mostly interpolation -- flagged, never silent).
+aligned|interpolated|estimated, highlight flag), pages[] (2-4 word
+caption pages), markers {hook_end_s, interrupt_start_s, proof_start_s,
+method}, coverage stats, timing_source: aligned (or estimated --
+flagged, never silent -- if coverage is so low the timings are mostly
+interpolation, or if the ASR alignment fails the sanity gate below).
+
+Wave 5 (2026-12-16), from the wave-4B HI test: with the script as
+initial_prompt, HI ASR hallucinated repetitions (88 ASR words vs 33
+script, first word at 2.7 s, 36% zero-duration words) yet coverage
+read 100%; --no-prompt was clean (34/33, first word 0.0 s). So:
+  * --language hi defaults to NO initial_prompt (--prompt forces it;
+    other languages keep the prompt default, --no-prompt disables).
+  * Sanity gate on every alignment; any failure rejects the ASR
+    timings: ASR/script word ratio > 1.4, first word start > 1.0 s,
+    zero-duration share > 10%, paired-timestamp share > 10%
+    (adjacent words sharing identical start+end).
+  * A rejected prompted run retries once without the prompt (unless
+    --prompt was forced); a still-rejected alignment falls back to
+    estimated timing (letter-weighted over the audio duration),
+    timing_source="estimated", reasons in warnings + sanity block.
+  * --per-line aligns each script line/scene separately against its
+    proportional slice of the ASR word sequence, so drift or a
+    hallucinated stretch in one line cannot pull later lines' timings.
+  * DP merge moves (1 script = 2 ASR, 2 script = 1 ASR) now require
+    similarity >= 0.45 and carry a heavier penalty: at similarity ~0
+    (e.g. Devanagari say-text vs Urdu-script HI ASR output) merges
+    used to win over plain 1-1 mapping, pairing up timestamps.
 
 Environment gotchas (wave-1 proof, handled here):
   * proxy env vars break huggingface_hub -> stripped before import, and
@@ -159,14 +182,20 @@ def align_tokens(script_norm, asr_norm):
             if i < n and j < m:  # 1-1
                 s = _sim(script_norm[i], asr_norm[j])
                 upd(i + 1, j + 1, cur + (2.0 * s - 0.6), "11")
+            # Merge moves only on real similarity, with a penalty that
+            # loses to plain 1-1 (+skip) at sim ~0 -- otherwise
+            # cross-script HI (sim 0 everywhere) pairs up timestamps
+            # instead of mapping sequentially (wave-4B/5).
             if i < n and j + 1 < m:  # 1 script = 2 asr
                 s = _sim(script_norm[i],
                          asr_norm[j] + " " + asr_norm[j + 1])
-                upd(i + 1, j + 2, cur + (2.0 * s - 0.75), "12")
+                if s >= 0.45:
+                    upd(i + 1, j + 2, cur + (2.0 * s - 1.6), "12")
             if i + 1 < n and j < m:  # 2 script = 1 asr
                 s = _sim(script_norm[i] + " " + script_norm[i + 1],
                          asr_norm[j])
-                upd(i + 2, j + 1, cur + (2.0 * s - 0.75), "21")
+                if s >= 0.45:
+                    upd(i + 2, j + 1, cur + (2.0 * s - 1.6), "21")
             if i < n:  # script token unheard
                 upd(i + 1, j, cur - 0.9, "10")
             if j < m:  # asr token extra
@@ -221,6 +250,131 @@ def interpolate_times(words, duration):
             w["end"] = words[a]["start"]
             w["start"] = round(max(0.0, w["end"] - 0.35), 3)
         w["source"] = "interpolated"
+
+
+# ------------------------------------------------------------- sanity
+# Wave-5 gate thresholds (wave-4B HI hallucination: ratio 2.67,
+# first word 2.7 s, zero-duration 36%, paired 34%; clean runs:
+# ratio ~1.0, first 0.0 s, zero 0%, paired ~0% after the DP fix).
+SANITY_MAX_RATIO = 1.4
+SANITY_MAX_FIRST_START_S = 1.0
+SANITY_MAX_ZERO_SHARE = 0.10
+SANITY_MAX_PAIRED_SHARE = 0.10
+
+
+def sanity_check(say_words, asr_words, script_count):
+    """Judge an ASR alignment before trusting its timings.
+
+    say_words must already have interpolated times filled. Returns
+    (passed, checks dict, reject_reasons list)."""
+    n = len(say_words)
+    ratio = len(asr_words) / max(script_count, 1)
+    first_start = asr_words[0]["start"] if asr_words else None
+    zero = sum(1 for w in say_words if w["end"] <= w["start"])
+    zero_share = zero / max(n, 1)
+    paired = sum(1 for a, b in zip(say_words, say_words[1:])
+                 if (a["start"], a["end"]) == (b["start"], b["end"]))
+    paired_share = paired / max(n - 1, 1)
+    checks = {
+        "asr_script_ratio": round(ratio, 3),
+        "first_word_start_s": first_start,
+        "zero_duration_share": round(zero_share, 3),
+        "paired_timestamp_share": round(paired_share, 3),
+        "thresholds": {
+            "max_ratio": SANITY_MAX_RATIO,
+            "max_first_word_start_s": SANITY_MAX_FIRST_START_S,
+            "max_zero_duration_share": SANITY_MAX_ZERO_SHARE,
+            "max_paired_timestamp_share": SANITY_MAX_PAIRED_SHARE,
+        },
+    }
+    reasons = []
+    if ratio > SANITY_MAX_RATIO:
+        reasons.append(f"ASR/script word ratio {ratio:.2f} > "
+                       f"{SANITY_MAX_RATIO} (hallucinated repetitions?)")
+    if first_start is not None and first_start > SANITY_MAX_FIRST_START_S:
+        reasons.append(f"first ASR word starts at {first_start:.2f}s > "
+                       f"{SANITY_MAX_FIRST_START_S}s")
+    if zero_share > SANITY_MAX_ZERO_SHARE:
+        reasons.append(f"zero-duration word share {zero_share:.0%} > "
+                       f"{SANITY_MAX_ZERO_SHARE:.0%}")
+    if paired_share > SANITY_MAX_PAIRED_SHARE:
+        reasons.append(f"paired-timestamp share {paired_share:.0%} > "
+                       f"{SANITY_MAX_PAIRED_SHARE:.0%}")
+    return not reasons, checks, reasons
+
+
+def estimated_times(words, duration):
+    """Letter-weighted timing over the full audio duration -- the
+    flagged fallback when ASR alignment is sanity-rejected. Sentence
+    punctuation earns a small pause weight."""
+    weights = []
+    for w in words:
+        wt = max(len(norm(w["text"]).replace(" ", "")), 2)
+        if w["text"].rstrip().endswith((".", "?", "!")):
+            wt += 3
+        elif w["text"].rstrip().endswith(","):
+            wt += 1
+        weights.append(wt)
+    total = sum(weights) or 1
+    t = 0.0
+    for w, wt in zip(words, weights):
+        span = duration * wt / total
+        w["start"], w["end"] = round(t, 3), round(t + span, 3)
+        w["source"] = "estimated"
+        t += span
+    if words:
+        words[-1]["end"] = round(duration, 3)
+
+
+def map_say_words(say_tokens, say_seg, asr_words, segments, per_line):
+    """DP-map script (say) tokens onto ASR words -> say_words with
+    aligned/interpolated times (interpolation filled by caller).
+
+    per_line: partition the ASR sequence among segments in proportion
+    to their token counts and align each segment inside its slice, so
+    one line's drift/hallucination cannot shift later lines."""
+    script_norm = [norm(t) for t in say_tokens]
+    asr_norm = [norm(w["text"]) for w in asr_words]
+    if per_line and len(segments) > 1:
+        mapping = [None] * len(say_tokens)
+        # segment token ranges in say_tokens order
+        seg_ranges, pos = [], 0
+        for seg in segments:
+            seg_ranges.append((pos, pos + len(seg["say"])))
+            pos += len(seg["say"])
+        total = max(len(say_tokens), 1)
+        bounds = [round(len(asr_words) * end / total)
+                  for _, end in seg_ranges]
+        a0 = 0
+        for (s0, s1), a1 in zip(seg_ranges, bounds):
+            a1 = max(a1, a0)
+            sub = align_tokens(script_norm[s0:s1], asr_norm[a0:a1])
+            for k, m in enumerate(sub):
+                if m:
+                    mapping[s0 + k] = (a0 + m[0], a0 + m[1])
+            a0 = a1
+    else:
+        mapping = align_tokens(script_norm, asr_norm)
+    say_words = []
+    for k, tok in enumerate(say_tokens):
+        m = mapping[k]
+        if m:
+            a, b = m
+            say_words.append({
+                "text": tok, "segment": say_seg[k],
+                "start": asr_words[a]["start"],
+                "end": asr_words[b - 1]["end"],
+                "source": "aligned",
+                "asr_text": " ".join(w["text"] for w in asr_words[a:b]),
+                "probability": min(w["probability"]
+                                   for w in asr_words[a:b]),
+            })
+        else:
+            say_words.append({"text": tok, "segment": say_seg[k],
+                              "start": None, "end": None,
+                              "source": "interpolated",
+                              "asr_text": None, "probability": None})
+    return say_words
 
 
 def make_pages(words):
@@ -385,7 +539,16 @@ def main():
     ap.add_argument("--keep-proxy", action="store_true",
                     help="do not strip proxy env vars")
     ap.add_argument("--no-prompt", action="store_true",
-                    help="do not bias ASR with the script as initial_prompt")
+                    help="do not bias ASR with the script as "
+                         "initial_prompt (default for --language hi: "
+                         "prompted HI hallucinates, wave-4B)")
+    ap.add_argument("--prompt", action="store_true",
+                    help="force script as initial_prompt even for hi "
+                         "(disables the no-prompt retry on sanity "
+                         "reject; estimated fallback still applies)")
+    ap.add_argument("--per-line", action="store_true",
+                    help="align each line/scene separately against its "
+                         "proportional slice of the ASR words")
     ap.add_argument("--highlight", default="",
                     help="comma-separated extra highlight words")
     ap.add_argument("--min-free-mb", type=int, default=700,
@@ -414,49 +577,92 @@ def main():
     model_path = resolve_model(args.model, args.allow_download)
     model = WhisperModel(model_path, device="cpu", compute_type="int8",
                          cpu_threads=2, num_workers=1)
-    prompt = None if args.no_prompt else " ".join(say_tokens)[:800]
-    seg_iter, info = model.transcribe(
-        audio, language=args.language, word_timestamps=True,
-        beam_size=5, temperature=0.0, vad_filter=False,
-        condition_on_previous_text=False, initial_prompt=prompt)
-    asr_words = []
-    for seg in seg_iter:
-        for w in (seg.words or []):
-            txt = w.word.strip()
-            if txt:
-                asr_words.append({"text": txt, "start": round(w.start, 3),
-                                  "end": round(w.end, 3),
-                                  "probability": round(w.probability, 3)})
-    if not asr_words:
-        sys.exit("ASR produced no words; check the dry voice file")
+    if args.prompt and args.no_prompt:
+        sys.exit("--prompt and --no-prompt are mutually exclusive")
+    # Wave-5: HI defaults to no initial_prompt (prompted HI ASR
+    # hallucinated repetitions in wave-4B); other languages keep the
+    # prompt, which measurably helps EN token splits.
+    use_prompt = args.prompt or (
+        not args.no_prompt and args.language.lower() != "hi")
 
-    mapping = align_tokens([norm(t) for t in say_tokens],
-                          [norm(w["text"]) for w in asr_words])
-    say_words = []
-    for k, tok in enumerate(say_tokens):
-        m = mapping[k]
-        if m:
-            a, b = m
-            say_words.append({
-                "text": tok, "segment": say_seg[k],
-                "start": asr_words[a]["start"],
-                "end": asr_words[b - 1]["end"],
-                "source": "aligned",
-                "asr_text": " ".join(w["text"] for w in asr_words[a:b]),
-                "probability": min(w["probability"]
-                                   for w in asr_words[a:b]),
-            })
-        else:
-            say_words.append({"text": tok, "segment": say_seg[k],
-                              "start": None, "end": None,
-                              "source": "interpolated",
-                              "asr_text": None, "probability": None})
-    interpolate_times(say_words, duration)
+    def run_asr(with_prompt):
+        prompt = " ".join(say_tokens)[:800] if with_prompt else None
+        seg_iter, _info = model.transcribe(
+            audio, language=args.language, word_timestamps=True,
+            beam_size=5, temperature=0.0, vad_filter=False,
+            condition_on_previous_text=False, initial_prompt=prompt)
+        out_words = []
+        for seg in seg_iter:
+            for w in (seg.words or []):
+                txt = w.word.strip()
+                if txt:
+                    out_words.append({
+                        "text": txt, "start": round(w.start, 3),
+                        "end": round(w.end, 3),
+                        "probability": round(w.probability, 3)})
+        return out_words
+
+    def attempt(with_prompt):
+        """ASR + align + sanity. Returns dict, or None if no ASR words."""
+        asr = run_asr(with_prompt)
+        if not asr:
+            return None
+        say = map_say_words(say_tokens, say_seg, asr, segments,
+                            args.per_line)
+        interpolate_times(say, duration)
+        passed, checks, reasons = sanity_check(say, asr,
+                                               len(say_tokens))
+        return {"asr_words": asr, "say_words": say, "passed": passed,
+                "checks": checks, "reasons": reasons,
+                "prompt_used": with_prompt}
+
+    result = attempt(use_prompt)
+    if result is None:
+        sys.exit("ASR produced no words; check the dry voice file")
+    attempts = [{"prompt_used": result["prompt_used"],
+                 "passed": result["passed"],
+                 "reject_reasons": result["reasons"],
+                 "checks": result["checks"]}]
+    if not result["passed"] and use_prompt and not args.prompt:
+        # Prompted run hallucinated (the wave-4B failure shape):
+        # one retry without the prompt before giving up on ASR timing.
+        warnings.append(
+            "sanity reject on prompted ASR (" +
+            "; ".join(result["reasons"]) +
+            "); retrying without initial_prompt")
+        retry = attempt(False)
+        if retry is not None:
+            attempts.append({"prompt_used": False,
+                             "passed": retry["passed"],
+                             "reject_reasons": retry["reasons"],
+                             "checks": retry["checks"]})
+            result = retry
+
+    asr_words = result["asr_words"]
+    say_words = result["say_words"]
     matched = sum(1 for w in say_words if w["source"] == "aligned")
     coverage = matched / len(say_words)
-    if coverage < 0.6:
+    sanity_ok = result["passed"]
+    estimated = not sanity_ok or coverage < 0.6
+    if not sanity_ok:
+        warnings.append(
+            "sanity reject: " + "; ".join(result["reasons"]) +
+            " -- ASR timings discarded, estimated timing used")
+        estimated_times(say_words, duration)
+        matched = 0
+        coverage = 0.0  # final timings use no ASR words
+    elif coverage < 0.6:
         warnings.append(f"low alignment coverage {coverage:.0%}; "
-                        "check language/say-text match")
+                        "check language/say-text match -- timings "
+                        "flagged estimated")
+    sanity = {
+        "passed": sanity_ok,
+        "checks": result["checks"],
+        "reject_reasons": result["reasons"],
+        "prompt_used": result["prompt_used"],
+        "alignment_mode": "per-line" if args.per_line else "whole",
+        "attempts": attempts,
+    }
 
     # display words: per segment, partition say timings over display
     # tokens (1-1 when counts match, proportional ranges otherwise --
@@ -478,7 +684,13 @@ def main():
                 b = say_idx[min(len(say_idx) - 1,
                                 int((di + 1) * len(say_idx) / len(disp)))]
                 start, end = say_words[a]["start"], say_words[b]["end"]
-                source, prob = "aligned", say_words[a]["probability"]
+                # propagate the weakest source in the covered range
+                srcs = {say_words[k]["source"]
+                        for k in say_idx if a <= k <= b}
+                source = ("estimated" if "estimated" in srcs else
+                          "interpolated" if "interpolated" in srcs
+                          else "aligned")
+                prob = say_words[a]["probability"]
             words.append({
                 "i": len(words), "text": dtok, "segment": seg["id"],
                 "start": start, "end": end, "source": source,
@@ -518,7 +730,8 @@ def main():
 
     out = {
         "schema_version": 1,
-        "timing_source": "aligned" if coverage >= 0.6 else "estimated",
+        "timing_source": "estimated" if estimated else "aligned",
+        "sanity": sanity,
         "audio": args.audio,
         "duration_s": round(duration, 3),
         "language": args.language,
@@ -537,7 +750,10 @@ def main():
     Path(args.out).write_text(json.dumps(out, ensure_ascii=False, indent=2),
                               encoding="utf-8")
     print(f"captions -> {args.out}: {len(words)} words, "
-          f"{len(out['pages'])} pages, coverage {coverage:.0%} "
+          f"{len(out['pages'])} pages, timing={out['timing_source']} "
+          f"prompt={'yes' if sanity['prompt_used'] else 'no'} "
+          f"mode={sanity['alignment_mode']} "
+          f"coverage {coverage:.0%} "
           f"({matched}/{len(say_tokens)}), duration {duration:.2f}s, "
           f"hook_end={markers['hook_end_s']}s "
           f"interrupt={markers['interrupt_start_s']}s "

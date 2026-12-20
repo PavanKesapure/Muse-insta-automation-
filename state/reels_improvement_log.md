@@ -113,3 +113,11 @@ jahan insights de. Jo metric na mile, invent mat karo.
 - Measure: test_reel 1/2/3 logged in metrics + this log, hook_audience_scope, fixed-age 24h/72h. Baseline median 71 views / 57.4% skip / shares ~0. Target per test skip<55% + sends>0.
 - Sunday GPT-Live/Canva shortlist unpicked, superseded as news topics; use only if genuine result-first proof-demo.
 - HI paused — @kagazparai disabled, English-only mode.
+
+## 2026-12-20 morning TEST REEL 1 (EN-only, Sun, publish 10:00 IST)
+- Insights 04:58 IST: Sat morning textbook 41 views/33 viewers/avg3s/skip88.2%/likes1/saves1/shares0/follows0. Sat evening Argus 118 views/106 viewers/avg4s/skip63.6%/likes1/shares0/follows1. Followers 3, posts 18, account healthy.
+- metrics.py due: many overdue legacy checkpoints; noise guard median viewers <100. Sunday dashboard command crashed KeyError 'date' on legacy rows — noted, manual summary in run report.
+- TEST1: receipt photo -> clean table exact-prompt proof-demo, frame0 EXAMPLE table, hook "Stop typing bills by hand" (universal, 5 words), niche noun line3, named recipient whoever types expense bills, script 90/100, 78 words ~39.6s, pillar prompt tricks. test_reel=1, hook_audience_scope=universal, proof type exact-prompt before/after illustration (labelled EXAMPLE, not live screenshot).
+- Hypothesis: result-first proof-demo cuts skip <55% and sends >0 at 24h vs baseline median 71 views/57.4% skip/shares ~0; 72h confirm. No permanent switch without verdict + Pavan decision.
+- HI paused — @kagazparai disabled, English-only mode (user decision 2026-12-16).
+- TEST1 FIX 2026-12-20 09:08 IST: Pavan said topic assets missing (grey placeholder lines). Fixed version replaced publish file before 10:00: readable EXAMPLE receipt+table frame0 (Fresh Mart items/qty/₹ prices/total ₹216), phone capture, upload UI, exact prompt card, readable table/spreadsheet/unclear/blurry/total-check/send assets every scene. QA PASS_WARN motion 99.3% strong 66.8%. LEARNING WIRED: topic-specific readable assets every scene, grey placeholder lines banned (morning+evening crons).

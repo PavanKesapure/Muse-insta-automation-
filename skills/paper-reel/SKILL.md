@@ -62,6 +62,16 @@ Installed 2026-12-13 from https://github.com/haiderfarooq3/paper-reel (MIT; vend
    Kit API + layout grid: repo `SKILL.md` and `references/style.md`.
    Gotcha: `prCounter` does not shrink long numbers - keep values <=3 digits
    (e.g. label `SUNS x10000`, count to 100).
+   Motion/idle life (2026-12-16 wave 8B): kit components breathe by default
+   (wall scraps drift + panel/streak crawl, sign sway, mascot bob/squash/lean,
+   counter rock, chip sway + active-word pulse, badge pulse, note/folder/receipt
+   sway, clock second hand, stamp settle) — authors do NOT need to hand-animate
+   idle; spend scene effort on word-cued sub-beats instead (hero prop beat every
+   ≤1.2s). Opt-outs if a scene must be still: `prWall {scraps:false,drift:false}`,
+   `prSign {sway:false}`, `clawd {idle:0}`, `prCounter/prReceipt/prFolder {idle:false}`,
+   `prClock {sec:false}`. Proof (8s idle-heavy scene, pipeline motion gate):
+   65.8%→98.7% motion frames, median changed 1.37%→2.97%. Custom backgrounds
+   that skip `prWall` get no scraps — call `prScraps(seed)` directly.
 5. Check stills, then export (sequential, RAM-tight VM; 3 workers):
    ```bash
    node $REPO/tools/build.mjs <project>
