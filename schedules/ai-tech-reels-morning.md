@@ -117,3 +117,11 @@ This section OVERRIDES every "both accounts / dono account / Hinglish" instructi
 
 ## HYBRID PROOF-DEMO TEST (Pavan Option A 2026-12-20, dated test not permanent)
 - Test reel 1 Sun 2026-12-20 morning (publish 10:00 IST) + test reel 3 Mon 2026-12-21 morning (publish 07:00 IST), then expires. Papercut wrapper stays; frame0 result/before-after, exact prompt/tool proof-demo honest proof-card (no fake demo), hook ≤11 words universal pain/big number, niche noun line2, named send-recipient, 35-55s earned only, cold-audience cap scoring, QA v2, health-check. Target skip<55% + sends>0 vs baseline 71 views/57.4% skip. Permanent switch only after verdict + Pavan decision.
+
+## TOPIC ASSETS RULE (Pavan 2026-12-20)
+Pavan 2026-12-20: "Jis topic ka videos hai aus topic ke assets bhi add karo videos missing hai" — after the Test 1 receipt reel had grey placeholder lines instead of topic assets. Applies to hybrid test reels 2/3 and ALL future reels until Pavan changes it; strengthens the asset-density rule, overrides any weaker asset line.
+- Every scene must carry a TOPIC-SPECIFIC named asset beyond text/background/mascot — the actual object/UI/data of the topic (receipt/table/phone/prompt card/spreadsheet; repo UI/terminal/output), named per scene in the storyboard.
+- Proof assets show READABLE real-looking example data (items, quantities, prices, totals, code, output rows) large enough to read muted on a phone; labelled EXAMPLE when illustration, never fake claim of real user result/live screenshot.
+- Grey placeholder lines / generic blank document cards / lorem-style bars BANNED as proof or topic asset.
+- Frame 0 before/after readable at frame 0 — no fade-in hiding proof.
+- Self-recheck adds: contact sheet scene-by-scene, topic asset present + readable in EVERY scene; fail = fix/hold, never publish.
