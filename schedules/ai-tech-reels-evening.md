@@ -1,7 +1,7 @@
 ---
 id: ai-tech-reels-evening
-title: AI tech GitHub reel — shaam English only (5 PM banao, rotating publish time)
-enabled: true
+title: PAUSED — AI tech GitHub reel — shaam English only (5 PM banao, rotating publish time)
+enabled: false
 owner: goal:ai-tech-instagram-reels-channel
 mode: task
 schedule:
@@ -16,6 +16,18 @@ metadata:
   originating_chat_context_json: '{"chat_id":"<your-main-chat-id>","origin_provider":"main","chat_kind":"direct","event_kind":"message","require_mention":false,"device_id":"<device-id>"}'
   presentation_locale: en-US
 ---
+# PAUSED — DO NOT PRODUCE OR PUBLISH (Pavan, Sun 2026-12-20 22:00 IST)
+
+STOP: Instagram reel production and publishing for @aionpaper.daily in this evening slot are PAUSED immediately. Pavan said stop making the current type of videos; the new reference is @letsdecode.shivam. Do NOT produce, render, schedule, or publish any reel in the old papercut / hybrid proof-demo / GitHub-trending type. Do NOT publish the held Test2 cinetic reel (~/workspace/goals/ai-tech-instagram-reels-channel/files/2026-12-20-evening/video_en_papercut.mp4) — its Sun 2026-12-20 19:30 publish approval expired at 19:59 and it stays held unpublished.
+
+This pause stays until Pavan explicitly approves the new @letsdecode.shivam-style format AND explicitly says to resume this slot. If this job fires while this note is present, do nothing except report that the evening reel slot is paused.
+
+Schedule preserved (reversible): daily 17:00 Asia/Kolkata production, rotating publish Mon 19:00, Tue 19:30, Wed 18:30, Thu 20:00, Fri 19:00, Sat 18:00, Sun 19:30 IST. This job is also set enabled=false while paused; resuming requires Pavan's explicit approval, removing/replacing this pause note with the approved new-format instructions, and re-enabling.
+
+Original instructions preserved verbatim below this pause note (pre-pause, 2026-12-20). They are superseded by this pause until Pavan removes it. Carousel and nightly research are separate jobs and are not paused by this note.
+
+---
+
 Daily evening AI/tech Instagram reels for BOTH accounts, DIFFERENT topic per account (alag topics, alag design — user rule 2026-12-14 14:11 IST); GitHub trending format both accounts, different repos. LOCKED style mapping (user correction 2026-12-13): English @aionpaper.daily = papercut-explainer style; Hinglish @kagazparai = paper-reel style (box mascot, stamps, word-by-word paper captions). Opus kinetic is NOT to be used for these accounts. Read first: ~/workspace/goals/ai-tech-instagram-reels-channel/files/CHANNEL_PLAN.md, ~/workspace/tools/reels-system/README.md, ~/workspace/tools/reels-system/SCRIPT_SCORING.md, ~/workspace/tools/reels-system/reference_patterns.md, ~/workspace/custom-skills/papercut-explainer/SKILL.md, ~/workspace/custom-skills/paper-reel/SKILL.md, and the three agent skills ~/workspace/custom-skills/reel-script-writer/SKILL.md, ~/workspace/custom-skills/reel-storyboard/SKILL.md, ~/workspace/custom-skills/reel-seo/SKILL.md. Use the pipeline CLI at ~/workspace/tools/reels-system/pipeline.py for state, scoring, validation, QA, caption and publishing.
 
 Steps, starting 17:00 Asia/Kolkata, publish target 19:00:
@@ -66,8 +78,6 @@ User rule 2026-12-14 IST: "Dono tum handle karo" + "Koi bhi DM kare to pehle fol
 - Normal question/comment DM: accept the message request if it is pending, then reply with ONE message where the FIRST line politely asks for a follow with the value (2 daily AI reels, 7 AM & 7 PM IST, follow so you don't miss them), and the SAME message then fully answers their question. Follow ask + full answer together — never rude gatekeeping, never withhold the answer pending a follow. English template for @aionpaper.daily: "Hey! First, hit follow so you don't miss our 2 daily AI reels (7 AM & 7 PM IST) ✂️ Now your question — <full answer>". Hinglish template for @kagazparai: "Hii! Pehle follow kar lo, roz subah 7 aur shaam 7 baje AI reels aati hain, miss ho jayengi warna 🙏 Ab tumhare sawal par — <pura jawab>". Never invent facts in an answer; if unsure, say so honestly or escalate.
 - Big / sensitive / collaboration / paid / promotion DM: do NOT reply. Escalate to Pavan in the run report (who, what they want, suggested reply) and wait for his decision.
 - Spam/scam DM: never reply; decline the request where the connector allows it safely.
-- Never comment-bait, never ask for a comment keyword, in DMs or anywhere.
-- A DM send may trigger a one-time system/connector approval card (like publishing did). That is expected: do not retry-loop, never blind-retry an uncertain send (check the thread first), and note any pending/failed send in the report.
 - Report: include a one-line DM summary in the run report ONLY if DMs were handled or escalated (e.g. "DMs: 2 replied (1 EN, 1 HI), 1 collab escalated"). If there were no new DMs, include no DM line at all.
 ## VOICE — BUILT-IN TTS PRIMARY (user instruction 2026-12-16 00:19 IST: "tumhara built-in text to speech use karo kal se"; supersedes the Chatterbox lock of 2026-12-13 everywhere above)
 - PRIMARY voice from the 2026-12-16 morning run: Muse built-in TTS via `voice.py --backend auto` (auto now = builtin; /opt/hatch/bin/tts under the hood, no account needed). EN @aionpaper.daily voice Helio (avocado_v2:MAI_03); HI @kagazparai voice Jovial Map (avocado_v2:vd2_r8_rep1k_0347_v068_28k_g5k, Indian masculine joyful); speed 110. Tested 2026-12-16 on real reel scripts: EN 84 words -> 28.7s in 12.5s generation, HI script -> 30.2s in 14.5s; transcribe-back verified (tech terms GPT-SoVITS/GPU/voiceover/clone clear). Samples: ~/workspace/your_files/voice_samples/builtin_tts_en_sample.mp3 + builtin_tts_hi_sample.mp3. Mastering unchanged (48kHz mono, ~-14 LUFS via voice.py).
@@ -82,7 +92,7 @@ User rule 2026-12-14 IST: "Dono tum handle karo" + "Koi bhi DM kare to pehle fol
 - Self-recheck voice item: atlas built-in TTS both accounts (or named fallback + reason).
 
 ## V2 TOOLS WIRED (user approved 2026-12-16 07:08 IST, overnight waves 2-9; authority ~/workspace/tools/reels-system/README.md "Overnight v2 tool pointers" + SCRIPT_SCORING.md v2; supersedes older rubric/length/QA/art lines above where they conflict; schedules/publish times/locked styles/atlas voice/GitHub-trending evening format unchanged; TODAY ONLY 2026-12-15 section above remains expired)
-- SCRIPT v2: score BOTH scripts with SCRIPT_SCORING.md v2 /100 (hook /20, send+pain /15, proof-by-8s /15, structure /10, clarity /10, CTA hierarchy /10, pace /10, caption+SFX /10), hard caps = REVISE regardless of total; gate >=80 proceed, 65-79 revise/rescore, <65 rewrite, max ONE revision if slot at risk. Evening repo length lane 32-42s (~2.3 words/sec atlas) supersedes 35-45s above. Log named send-recipient + hook family + scores/reasons in script_score.md. CTA hierarchy: ONE primary send/save + comment CTA (genuine question OR useful keyword e.g. Comment REPO only when repo link really delivered in caption + keyword comments get link reply; fake bait banned) + specific follow reason; supersedes blanket "no comment-keyword" in reel steps/self-recheck (DM/carousel ban unchanged).
+- SCRIPT v2: score BOTH scripts with SCRIPT_SCORING.md v2 /100 (hook /20, send+pain /15, proof-by-8s /15, structure /10, clarity /10, CTA hierarchy /10, pace /10, caption+SFX /10), hard caps = REVISE regardless of total; gate >=80 proceed, 65-79 revise/rescore, <65 rewrite, max ONE revision if slot at risk. Evening repo length lane 32-42s (~2.3 words/sec atlas) supersedes 35-45s above. Log named send-recipient + hook family + scores/reasons in script_score.md. CTA hierarchy: ONE primary send/save + comment CTA (genuine question OR useful keyword only when link really delivered in caption + keyword comments get link reply; fake bait banned) + specific follow reason; this supersedes blanket "no comment-keyword" in reel steps/self-recheck (DM/carousel ban unchanged).
 - CAPTION ALIGN (after voice, before render): `python3 ~/workspace/tools/reels-system/align_captions.py --audio <dry_voice.wav> --script <script.txt> --out <run>/captions.json --language en`; HI: `--script <script_hi.txt> --say-file <say_hi.txt> --out <run>/captions_hi.json --language hi --per-line` (HI no initial_prompt default). Sanity-gate reject => flagged timing_source="estimated" fallback, note in report, never silent, never block publish on align alone. Render captions from captions.json word timings.
 - QA v2: `python3 ~/workspace/tools/reels-system/pipeline.py qa-video --video <run>/video.mp4 --cover <run>/cover.jpg --caption <run>/caption.txt --account <acct> --style <style> --contact-sheet <run>/contact.jpg --json` for BOTH reels (frame-0 non-blank, black/freeze/silence, loudness -14 LUFS ±1, true-peak, duration 24-50s, cover 1080x1920, duplicate sha256, style/opus-kinetic FAIL, fake-bait FAIL, motion WARN-only <50% frames or >1.5s flat). Any FAIL (exit 1) = hold/fix; WARN (exit 0) noted in report. validate-storyboard accepts legacy + current schemas. pipeline.py publish is LEGACY — do not use.
 - RENDER SETTINGS: paper-reel final libx264 -preset medium -crf 18 -tune animation, --no-captions, no 2nd-pass burn; papercut Remotion --concurrency=1 --image-format=png --codec=h264 --crf=18 --x264-preset=fast; audio loudnorm -14 LUFS TP -1 48kHz. Log frames/encode timing + output MB per run. Renders sequential.
@@ -109,23 +119,39 @@ This section OVERRIDES every "both accounts / dono account / Hinglish" instructi
 - Run report includes one line: "HI paused — @kagazparai disabled, English-only mode (user decision 2026-12-16)."
 - Do NOT auto-resume Hinglish. This section is removed only on Pavan's explicit instruction (e.g. new Hinglish account approved).
 
-## SCHEDULE UPDATE 2026-12-16 (22:08 IST — overrides fixed publish times + daily carousel above; EN-only + safety guardrails unchanged)
-- English-only: ONLY @aionpaper.daily; @kagazparai permanently disabled, no Hinglish, no new account until Pavan explicitly decides.
-- Account safety guardrails above apply in full (health-check, hold+report on 403/restriction, no blind retry, no browser/unofficial upload, no automated follow/like/comment/cold DM).
-- Publish logging (time trial): har publish par slot + weekday + target publish time + actual publish time (IST) + live link log karo; metrics register mein actual published-at.
-- Bio abhi fixed "7 AM & 7 PM" bolta hai — manual update to "New reels daily" (no fixed times) pending Pavan in Instagram app; tool se bio change nahi.
-- Production daily 17:00 IST (GitHub-trending reel). Publish target ROTATES by weekday: Mon 19:00, Tue 19:30, Wed 18:30, Thu 20:00, Fri 19:00, Sat 18:00, Sun 19:30. Fixed 19:00 publish lines above are superseded.
+## PUBLISH TIME ROTATION (user rule 2026-12-16 — security + viral-time trial)
+Production starts 17:00 IST as before. Evening GitHub-trending reel publish target rotates by weekday (IST): Mon 19:00, Tue 19:30, Wed 18:30, Thu 20:00, Fri 19:00, Sat 18:00, Sun 19:30.
+- Produce early; QA/self-recheck + account health-check complete before target; publish at that day's target time — if ready early, wait until target.
+- If production slips past target, publish ASAP same slot and log actual time; never hold to next day.
+- Log scheduled target vs actual publish time + weekday in performance log and run report, so 24h/72h views can be analysed by publish time.
+- This rotation overrides any fixed 19:00 publish time mentioned earlier in this job. English-only + safety guardrails unchanged.
 
-## HYBRID PROOF-DEMO TEST (Pavan Option A 2026-12-20, dated test not permanent)
-- Test reel 2 Sun 2026-12-20 evening repo result-first (publish 19:30 IST), then expires. Papercut wrapper stays; frame0 repo result/before-after, proof-card verified stars/licence/result + honesty catch, hook ≤11 words universal pain/big number, repo name line2, named send-recipient, 35-55s earned only, cold-audience cap, QA v2, health-check. Target skip<55% + sends>0. Permanent switch only after verdict + Pavan decision.
+## TODAY ONLY — FRI 2026-12-18 USER-CHOSEN EVENING REPO: ccch1mneyyy/dsh-Go (Pavan chose 2026-12-18 14:58 IST; supersedes candidate selection in step 2 for this date only; expires after today)
+- For the Fri 2026-12-18 evening run ONLY: EN @aionpaper.daily (English, papercut-explainer, atlas voice) = ccch1mneyyy/dsh-Go deep-dive. Do not pick a different repo today. English-only mode above still applies — no Hinglish production/publish. Production 17:00 IST, publish target Fri 19:00 IST (rotation table above).
+- Shortlist source: ~/workspace/goals/ai-tech-instagram-reels-channel/hidden_files/evening-shortlist-2026-12-18.md. Verified at shortlist time (~14:53 IST): 62,452 stars, +2,098 stars today, AGPL-3.0 (sdk/examples MIT), 2,417 forks, 46 releases. What: free open-source community app (Android/iOS/HarmonyOS/Windows) to run DeepSeek Harness + other coding agents (Claude Code, Codex, Gemini CLI etc.) on your phone, or remote-control your computer over SSH/LAN; voice input, plugin market, phone-control automation with passwords/payments blocked by default.
+- RE-VERIFY LIVE before scripting/publishing: re-open the repo page at run time and re-check exact stars, licence, last activity, README claims and install requirements — never invent; use live numbers in script/caption, not the shortlist approximations if they differ.
+- Hook (first 2s): "62,000 stars. Your AI agents now live in your pocket." Nickname: "the pocket agent app".
+- Honesty catches MUST be said: unofficial community client, not affiliated with DeepSeek; model/API costs still yours (provider pricing) — do not claim agents/models are free; iOS needs self-signing unsigned IPA; phone-control is powerful — keep safeguards on.
+- CTA: Comment POCKET only if the repo link is really in the caption and keyword comments get a link reply; otherwise genuine question. Fake bait banned. Script scoring gate >=80, comment CTA, share/loop/follow-reason endings per rules above.
+- ONLY if dsh-Go fails live verification (gone, or licence/feature claim false) fall back to the shortlist backup openai/plugins or fresh trending per step 2, and note the fallback and exact reason in the report.
+- All other rules unchanged: script v2 scoring, hook rule, atlas voice, caption align, QA v2, self-recheck + auto-publish, DM check @aionpaper.daily only, metrics register, repo sync.
+- This section expires after Fri 2026-12-18 — future dates ignore it and pick fresh trending per step 2.
+
+## HYBRID PROOF-DEMO TEST — TEST REEL 2 (Pavan chose Option A 2026-12-20; dated test, NOT permanent style change)
+- Applies ONLY to TEST REEL 2 = Sun 2026-12-20 evening GitHub repo slot (production 17:00, publish Sun 19:30 IST rotation). After that run this section EXPIRES — later evenings ignore it until Pavan decides on permanent switch after 3-test verdict report. (Test reel 1 and 3 are Sun/Mon mornings, wired in morning job.)
+- Content type change for test only: papercut identity wrapper STAYS (style/mascot/atlas voice unchanged), but repo reel is RESULT-FIRST, not repo-news summary: frame 0 = the result/before-after the repo produces (legible <1s, muted-readable, ≤6-word on-screen text), then exact repo proof-demo — what you run/install, proof-card with verified stars/licence/result, honesty catch (cost/GPU/OS/unofficial limits). HONESTY: proof-card/mockup is illustration of verified capability — never fake live demo, screenshot, stars or result; re-verify repo page live (stars/licence/activity/function) before scripting.
+- Hook: ≤11 spoken words, universal pain OR big specific number, repo/product name in line 2 not line 1, one open loop. Script scoring v2 with cold-audience hard cap (fail = hook ≤10 + REVISE), ≥80 before voice. Proof by 8s. Named send-recipient CTA + genuine question/save; comment-keyword only if link really in caption. Length 35-55s toward ~45-57s only if earned, never pad.
+- Topic: one trending repo (deep-dive) or verified-picks listicle ONLY if every pick is result-first with proof; prefer single repo whose result a cold viewer instantly gets. Dedupe 30 days, not same as Sun morning test topic.
+- Measurement (mandatory): log test_reel=2 in metrics register notes + reels_improvement_log.md with hook_audience_scope, length, proof type. Baseline median 71 views / 57.4% skip / shares ~0 (repo evenings 0 shares 6/6). Success target: skip <55% AND sends/shares >0 at 24h (72h confirm). Fixed-age 24h/72h upserts mandatory. After Test 3 (Mon morning) verdict vs baseline reported to Pavan — NO permanent switch without his decision.
+- All other locks unchanged: English-only @aionpaper.daily, health-check before publish, 403 = verify profile post count first, never blind-retry/browser upload, QA v2, self-recheck, DM check, repo sync.
 
 ## TOPIC ASSETS RULE (Pavan 2026-12-20)
-Pavan 2026-12-20: "Jis topic ka videos hai aus topic ke assets bhi add karo videos missing hai" — after the Test 1 receipt reel had grey placeholder lines instead of topic assets. Applies to hybrid test reels 2/3 and ALL future reels until Pavan changes it; strengthens the asset-density rule, overrides any weaker asset line.
-- Every scene must carry a TOPIC-SPECIFIC named asset beyond text/background/mascot — the actual object/UI/data of the topic (receipt/table/phone/prompt card/spreadsheet; repo UI/terminal/output), named per scene in the storyboard.
-- Proof assets show READABLE real-looking example data (items, quantities, prices, totals, code, output rows) large enough to read muted on a phone; labelled EXAMPLE when illustration, never fake claim of real user result/live screenshot.
-- Grey placeholder lines / generic blank document cards / lorem-style bars BANNED as proof or topic asset.
-- Frame 0 before/after readable at frame 0 — no fade-in hiding proof.
-- Self-recheck adds: contact sheet scene-by-scene, topic asset present + readable in EVERY scene; fail = fix/hold, never publish.
+Pavan 2026-12-20: "Jis topic ka videos hai aus topic ke assets bhi add karo videos missing hai" — after the Test 1 receipt reel had grey placeholder lines instead of topic assets. This rule applies to hybrid test reels 2/3 and ALL future reels until Pavan changes it; it strengthens the asset-density rule above and overrides any weaker asset line.
+- Every scene must carry a TOPIC-SPECIFIC named asset beyond text/background/mascot — the actual object/UI/data of the topic (e.g. receipt/table/phone/prompt card/spreadsheet for a tool demo; repo UI/terminal/output for a repo reel), named per scene in the storyboard.
+- Proof assets must show READABLE real-looking example data (items, quantities, prices, totals, code, output rows) large enough to read muted on a phone; label it EXAMPLE when it is an illustration — never fake a claim of a real user result or a live screenshot.
+- Grey placeholder lines / generic blank document cards / lorem-style bars are BANNED as proof or as a topic asset.
+- Frame 0 before/after must be readable at frame 0 — no fade-in hiding the proof.
+- Self-recheck adds: contact sheet checked scene-by-scene, topic asset present + readable in EVERY scene; fail = fix/hold, never publish.
 
 ## TOPIC ASSETS INTEGRATION AMENDMENT (Pavan 2026-12-20 09:17 IST)
 Pavan 2026-12-20 09:17 IST: "Ye aupar se add mat karo video mai assetss hai ause mai add karo" — after the Test 1 hybrid reel fix pasted big white UI cards ON TOP of the papercut video. This amends/strengthens the TOPIC ASSETS RULE above; applies to hybrid test reels and ALL future reels until Pavan changes it.

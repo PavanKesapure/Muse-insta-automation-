@@ -1,5 +1,14 @@
 # Schedules — recreate these four cron jobs
 
+> **PAUSED 2026-12-20 22:00 IST (Pavan):** morning + evening reel jobs
+> (`ai-tech-reels-morning`, `ai-tech-reels-evening`) are PAUSED and
+> `enabled: false` — stop making the current type of videos; new
+> reference @letsdecode.shivam. Do not produce/publish old-type reels
+> (incl. held Test2 cinetic, Test3) until Pavan approves the new
+> format and explicitly says resume. Original instructions are
+> preserved below the pause note in each schedule file. Carousel
+> (Mon/Wed/Fri) and nightly research are NOT paused.
+
 Updated 2026-12-16 (schedule update 22:08 IST, English-only mode:
 only @aionpaper.daily; @kagazparai permanently disabled). Each
 `.md` file is the saved job definition (frontmatter + body; the

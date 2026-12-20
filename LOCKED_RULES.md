@@ -1,5 +1,18 @@
 # Locked rules — do not change without user approval
 
+## PAUSED — reel production (Pavan, 2026-12-20 22:00 IST)
+- Morning + evening Instagram reel production/publishing for
+  @aionpaper.daily PAUSED immediately: stop making the current
+  (papercut / hybrid proof-demo) type; new reference
+  @letsdecode.shivam.
+- Held Test2 cinetic reel stays unpublished; Test3 must not happen
+  in the old type. Resume only after Pavan approves the new
+  @letsdecode.shivam-style format and explicitly says resume.
+- Cron jobs `ai-tech-reels-morning` (05:00) and
+  `ai-tech-reels-evening` (17:00) carry the PAUSED hold and are
+  `enabled: false`; schedules/original instructions preserved
+  (schedules/*.md). Carousel + nightly research not paused.
+
 ## Accounts & styles (locked 2026-12-13)
 - English **@aionpaper.daily** (AI on Paper) = **papercut-explainer** style
 - Hinglish **@kagazparai** (Kagaz Par AI) = **paper-reel** style
